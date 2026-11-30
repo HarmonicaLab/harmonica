@@ -198,7 +198,7 @@ body.dark .diap-box{border-color:var(--border)}
 /* --- prova design --- */
 .work{display:flex;flex-direction:column}
 .col-l,.col-r{display:contents}
-#keyCard{order:1}#tunerCard{order:2}#gridCard{order:3}#tabCard{order:4}
+#keyCard{order:1}#tunerCard{order:2}#gridCard{order:3}#tabCard{order:4}#spCard{order:5}#recCard{order:6}#metroCard{order:7}#sessCard{order:8}
 .tb-groups{display:flex;flex-direction:column;align-items:stretch;gap:10px}
 .tb-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tb-group+.tb-group{padding-top:10px;border-top:1px solid var(--border)}
@@ -215,14 +215,17 @@ body.dark .diap-box{border-color:var(--border)}
 @media (min-width:1100px){
  body{padding-left:28px;padding-right:28px}
  .wrap{max-width:1260px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;align-items:start;
-   grid-template-areas:"top top" "head head" "work work" "sp rec" "metro cof" "sess sess" "foot foot"}
+   grid-template-areas:"top top" "head head" "work work" "cof cof" "foot foot"}
  #workBox{grid-area:work;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;align-items:stretch}
  .col-l,.col-r{display:block;min-width:0}
  #workBox .card{margin-bottom:16px}
  #gridCard.pinned{max-height:calc(100vh - 28px)}
  .wrap>.card{margin-bottom:16px}
  .top-bar{grid-area:top} header{grid-area:head} #keyCard{grid-area:key} #tunerCard{grid-area:tuner} #gridCard{grid-area:grid}
- #tabCard{grid-area:tab} #spCard{grid-area:sp} #recCard{grid-area:rec} #metroCard{grid-area:metro} #cofCard{grid-area:cof} #sessCard{grid-area:sess} #footBox{grid-area:foot}
+   #cofCard{grid-area:cof}  #footBox{grid-area:foot}
+ #cofCard{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);column-gap:28px;align-items:center}
+ #cofCard>.section-label,#cofCard>.cof-subtitle{grid-column:1/-1}
+ #cofCard .cof-wrap{margin-bottom:0}
 }
 :root{--hl-black:#111111;--hl-gold:#BF8C3A;--hl-red:#A02818}
 body:not(.dark){
@@ -542,43 +545,6 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
   </div>
   <div class="harp-scroll" id="harpVisual"></div>
 </div>
-</div>
-<div class="col-r">
-<div class="card" id="tunerCard">
-  <div class="tuner-inner">
-    <div class="pitch-big" id="pitchBig">—</div>
-    <div class="freq-sub" id="freqSub"></div>
-    <div class="cents-wrap">
-      <div class="cents-fill" id="cFill" style="left:50%;width:0"></div>
-      <div class="cents-mid"></div>
-    </div>
-    <div class="cents-lbl" id="cLbl">— ct</div><br>
-    <span class="badge idle" id="badge"></span>
-    <div class="mic-row">
-      <button class="mic-btn" id="micBtn" onclick="toggleMic()"><span class="mic-dot"></span><span id="micLbl"></span></button>
-      <button class="mic-btn" id="autoBtn" onclick="toggleAuto()"><span class="mic-dot"></span><span id="autoLbl">Auto</span></button>
-    </div>
-    <div class="auto-hint" id="autoHint"></div>
-    <div style="margin-top:16px;padding:12px 16px;background:var(--surface2);border-radius:12px;border:1px solid var(--border)">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-        <span style="font-size:.72rem;color:var(--muted);font-family:'Montserrat',sans-serif;letter-spacing:.06em;text-transform:uppercase" id="sensLbl">Sensibilità microfono</span>
-        <span style="font-size:.72rem;font-family:'Montserrat',sans-serif;color:var(--accent)" id="sensVal">5</span>
-      </div>
-      <input type="range" id="sensSlider" min="1" max="10" value="5" step="1"
-        style="-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:3px;background:var(--border);outline:none;cursor:pointer"
-        oninput="setSens(this.value)">
-      <div style="display:flex;justify-content:space-between;margin-top:5px">
-        <span style="font-size:.62rem;color:var(--muted);font-family:'Montserrat',sans-serif" id="sensLow">− meno</span>
-        <span style="font-size:.62rem;color:var(--muted);font-family:'Montserrat',sans-serif" id="sensHigh">più +</span>
-      </div>
-      <div style="margin-top:12px;font-size:.6rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase" id="lvlLbl"></div>
-      <div style="position:relative;height:8px;border-radius:4px;background:var(--border);margin-top:5px;overflow:hidden">
-        <div id="lvlFill" style="height:100%;width:0;background:var(--accent2);transition:width .06s"></div>
-        <div id="lvlThr" style="position:absolute;top:0;bottom:0;width:3px;background:#A02818;left:50%"></div>
-      </div>
-    </div>
-  </div>
-</div>
 <div class="card" id="tabCard">
   <h2 class="section-label" id="tabTitle"></h2>
   <div class="toolbar tb-groups">
@@ -638,6 +604,41 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
   </div>
 </div>
 </div>
+<div class="col-r">
+<div class="card" id="tunerCard">
+  <div class="tuner-inner">
+    <div class="pitch-big" id="pitchBig">—</div>
+    <div class="freq-sub" id="freqSub"></div>
+    <div class="cents-wrap">
+      <div class="cents-fill" id="cFill" style="left:50%;width:0"></div>
+      <div class="cents-mid"></div>
+    </div>
+    <div class="cents-lbl" id="cLbl">— ct</div><br>
+    <span class="badge idle" id="badge"></span>
+    <div class="mic-row">
+      <button class="mic-btn" id="micBtn" onclick="toggleMic()"><span class="mic-dot"></span><span id="micLbl"></span></button>
+      <button class="mic-btn" id="autoBtn" onclick="toggleAuto()"><span class="mic-dot"></span><span id="autoLbl">Auto</span></button>
+    </div>
+    <div class="auto-hint" id="autoHint"></div>
+    <div style="margin-top:16px;padding:12px 16px;background:var(--surface2);border-radius:12px;border:1px solid var(--border)">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:.72rem;color:var(--muted);font-family:'Montserrat',sans-serif;letter-spacing:.06em;text-transform:uppercase" id="sensLbl">Sensibilità microfono</span>
+        <span style="font-size:.72rem;font-family:'Montserrat',sans-serif;color:var(--accent)" id="sensVal">5</span>
+      </div>
+      <input type="range" id="sensSlider" min="1" max="10" value="5" step="1"
+        style="-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:3px;background:var(--border);outline:none;cursor:pointer"
+        oninput="setSens(this.value)">
+      <div style="display:flex;justify-content:space-between;margin-top:5px">
+        <span style="font-size:.62rem;color:var(--muted);font-family:'Montserrat',sans-serif" id="sensLow">− meno</span>
+        <span style="font-size:.62rem;color:var(--muted);font-family:'Montserrat',sans-serif" id="sensHigh">più +</span>
+      </div>
+      <div style="margin-top:12px;font-size:.6rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase" id="lvlLbl"></div>
+      <div style="position:relative;height:8px;border-radius:4px;background:var(--border);margin-top:5px;overflow:hidden">
+        <div id="lvlFill" style="height:100%;width:0;background:var(--accent2);transition:width .06s"></div>
+        <div id="lvlThr" style="position:absolute;top:0;bottom:0;width:3px;background:#A02818;left:50%"></div>
+      </div>
+    </div>
+  </div>
 </div>
 <div class="card" id="spCard">
   <h2 class="section-label" id="spTitle"></h2>
@@ -759,18 +760,20 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
     <input type="range" id="metroVol" min="0" max="100" step="1" value="100" aria-label="Volume metronomo"><b id="metroVolVal">100%</b>
   </div>
 </div>
-<div class="card" id="cofCard">
-  <h2 class="section-label" id="cofTitle"></h2>
-  <p class="cof-subtitle" id="cofSubtitle"></p>
-  <div class="cof-wrap"><svg id="cofSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circolo delle quinte"></svg></div>
-  <div class="cof-info" id="cofInfo"></div>
-</div>
 <div class="card" id="sessCard">
   <div class="sess-hdr">
     <h2 id="sessTitle"></h2>
     <button class="btn primary" onclick="newSession()" id="newSessBtn"></button>
   </div>
   <div class="sess-list" id="sessList"></div>
+</div>
+</div>
+</div>
+<div class="card" id="cofCard">
+  <h2 class="section-label" id="cofTitle"></h2>
+  <p class="cof-subtitle" id="cofSubtitle"></p>
+  <div class="cof-wrap"><svg id="cofSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circolo delle quinte"></svg></div>
+  <div class="cof-info" id="cofInfo"></div>
 </div>
 <div id="footBox" style="margin-top:24px;text-align:center;font-family:'Montserrat',sans-serif;font-size:.62rem;color:var(--muted);padding:0 16px;line-height:1.6">
   © 2026 <strong style="color:var(--accent)">HarmonicaLab</strong> — Tutti i diritti riservati.<br>
