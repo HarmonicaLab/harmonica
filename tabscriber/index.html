@@ -199,6 +199,8 @@ body.dark .diap-box{border-color:var(--border)}
 .work{display:flex;flex-direction:column}
 .col-l,.col-r{display:contents}
 #keyCard{order:1}#tunerCard{order:2}#gridCard{order:3}#tabCard{order:4}#spCard{order:5}#recCard{order:6}#metroCard{order:7}#sessCard{order:8}
+.tuner-keys{padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid var(--border)}
+.tuner-keys .key-row{justify-content:center}
 .tb-groups{display:flex;flex-direction:column;align-items:stretch;gap:10px}
 .tb-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tb-group+.tb-group{padding-top:10px;border-top:1px solid var(--border)}
@@ -516,12 +518,6 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
 </header>
 <div class="work" id="workBox">
 <div class="col-l">
-<div class="card" id="keyCard">
-  <div class="key-row">
-    <span class="key-lbl" id="keyLbl"></span>
-    <div class="key-btns" id="keyBtns"></div>
-  </div>
-</div>
 <div class="card" id="gridCard">
   <div class="grid-head"><h2 class="section-label" id="gridTitle"></h2><button class="btn pin-btn" type="button" id="pinBtn" onclick="togglePin()"><svg viewBox="0 0 24 24"><path d="M16 3H8v2h1v6l-3 3v2h5v5l1 1 1-1v-5h5v-2l-3-3V5h1z"/></svg><span id="pinLbl"></span></button></div>
   <details class="leg-det" id="legDet"><summary id="legSum"></summary>
@@ -603,9 +599,20 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
     <button class="btn primary" onclick="saveSession()" id="saveBtn"></button>
   </div>
 </div>
+<div class="card" id="sessCard">
+  <div class="sess-hdr">
+    <h2 id="sessTitle"></h2>
+    <button class="btn primary" onclick="newSession()" id="newSessBtn"></button>
+  </div>
+  <div class="sess-list" id="sessList"></div>
+</div>
 </div>
 <div class="col-r">
 <div class="card" id="tunerCard">
+  <div class="tuner-keys"><div class="key-row">
+    <span class="key-lbl" id="keyLbl"></span>
+    <div class="key-btns" id="keyBtns"></div>
+  </div></div>
   <div class="tuner-inner">
     <div class="pitch-big" id="pitchBig">—</div>
     <div class="freq-sub" id="freqSub"></div>
@@ -759,13 +766,6 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
     <span class="metro-row-lbl" id="metroVolLbl">Volume:</span>
     <input type="range" id="metroVol" min="0" max="100" step="1" value="100" aria-label="Volume metronomo"><b id="metroVolVal">100%</b>
   </div>
-</div>
-<div class="card" id="sessCard">
-  <div class="sess-hdr">
-    <h2 id="sessTitle"></h2>
-    <button class="btn primary" onclick="newSession()" id="newSessBtn"></button>
-  </div>
-  <div class="sess-list" id="sessList"></div>
 </div>
 </div>
 </div>
@@ -960,7 +960,7 @@ var BASE_OD=[null,null,null,null,null,null,13,null,20,25];
 var KEYS=[
   {name:'C',root:60},{name:'D',root:62},{name:'E',root:64},{name:'F',root:65},
   {name:'G',root:67},{name:'A',root:57},{name:'Bb',root:58},{name:'Ab',root:56},
-  {name:'F#',root:66},{name:'Low F',root:53},{name:'Low D',root:50},{name:'Low C',root:48}
+  {name:'F#',root:66},{name:'Low F',root:53}
 ];
 var currentKey=KEYS[0],HMAP=[];
 
