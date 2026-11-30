@@ -63,7 +63,7 @@ header p{font-size:.82rem;color:var(--muted);font-weight:300;letter-spacing:.06e
 #gridCard.pinned{position:sticky;top:8px;z-index:60;max-height:70vh;overflow-y:auto;background:rgba(242,238,230,.95) !important;box-shadow:0 14px 36px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.7) !important;padding:14px 16px !important}
 body.dark #gridCard.pinned{background:rgba(17,17,17,.95) !important;box-shadow:0 14px 36px rgba(0,0,0,.55) !important}
 #gridCard.pinned .grid-head{margin-bottom:8px}
-#gridCard.pinned .leg-row,#gridCard.pinned #scaleSel,#gridCard.pinned #scaleLeg,#gridCard.pinned #gridHint{display:none !important}
+#gridCard.pinned .leg-det,#gridCard.pinned .leg-row,#gridCard.pinned #scaleSel,#gridCard.pinned #scaleLeg,#gridCard.pinned #gridHint{display:none !important}
 #gridCard.pinned .diap-row{margin:0 0 8px}
 #gridCard.pinned .diap-row:not(.diap-live){display:none}
 #gridCard.pinned .hcell{height:36px}
@@ -196,6 +196,9 @@ body.dark .diap-box{border-color:var(--border)}
 
 /* ===== HL CRISTALLO: nero / oro / rosso ===== */
 /* --- prova design --- */
+.work{display:flex;flex-direction:column}
+.col-l,.col-r{display:contents}
+#keyCard{order:1}#tunerCard{order:2}#gridCard{order:3}#tabCard{order:4}
 .tb-groups{display:flex;flex-direction:column;align-items:stretch;gap:10px}
 .tb-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tb-group+.tb-group{padding-top:10px;border-top:1px solid var(--border)}
@@ -212,14 +215,14 @@ body.dark .diap-box{border-color:var(--border)}
 @media (min-width:1100px){
  body{padding-left:28px;padding-right:28px}
  .wrap{max-width:1260px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;align-items:start;
-   grid-template-areas:"top top" "head head" "key key" "work work" "sp rec" "metro cof" "sess sess" "foot foot"}
- #workBox{grid-area:work;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;align-items:start;grid-template-areas:"grid tuner" "grid tab"}
- #workBox>.card{margin-bottom:16px}
+   grid-template-areas:"top top" "head head" "work work" "sp rec" "metro cof" "sess sess" "foot foot"}
+ #workBox{grid-area:work;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;align-items:stretch}
+ .col-l,.col-r{display:block;min-width:0}
+ #workBox .card{margin-bottom:16px}
+ #gridCard.pinned{max-height:calc(100vh - 28px)}
  .wrap>.card{margin-bottom:16px}
  .top-bar{grid-area:top} header{grid-area:head} #keyCard{grid-area:key} #tunerCard{grid-area:tuner} #gridCard{grid-area:grid}
  #tabCard{grid-area:tab} #spCard{grid-area:sp} #recCard{grid-area:rec} #metroCard{grid-area:metro} #cofCard{grid-area:cof} #sessCard{grid-area:sess} #footBox{grid-area:foot}
- #gridCard,#gridCard.pinned{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto}
- #pinBtn{display:none !important}
 }
 :root{--hl-black:#111111;--hl-gold:#BF8C3A;--hl-red:#A02818}
 body:not(.dark){
@@ -508,13 +511,39 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
   <h1>Harmonica Lab <span class="tool">Tab Transcriber</span></h1>
   <p id="subTitle"></p>
 </header>
+<div class="work" id="workBox">
+<div class="col-l">
 <div class="card" id="keyCard">
   <div class="key-row">
     <span class="key-lbl" id="keyLbl"></span>
     <div class="key-btns" id="keyBtns"></div>
   </div>
 </div>
-<div class="work" id="workBox">
+<div class="card" id="gridCard">
+  <div class="grid-head"><h2 class="section-label" id="gridTitle"></h2><button class="btn pin-btn" type="button" id="pinBtn" onclick="togglePin()"><svg viewBox="0 0 24 24"><path d="M16 3H8v2h1v6l-3 3v2h5v5l1 1 1-1v-5h5v-2l-3-3V5h1z"/></svg><span id="pinLbl"></span></button></div>
+  <details class="leg-det" id="legDet"><summary id="legSum"></summary>
+  <div class="leg-row">
+    <div class="leg"><div class="leg-sq" style="border-color:rgba(74,232,180,.6);background:rgba(74,232,180,.1)"></div><span id="legBlow"></span></div>
+    <div class="leg"><div class="leg-sq" style="border-color:rgba(232,200,74,.6);background:rgba(232,200,74,.1)"></div><span id="legDraw"></span></div>
+    <div class="leg"><div class="leg-sq" style="border-color:rgba(232,140,50,.6);background:rgba(232,140,50,.1)"></div><span id="legBend1"></span></div>
+    <div class="leg"><div class="leg-sq" style="border-color:rgba(232,74,74,.6);background:rgba(232,74,74,.1)"></div><span id="legBend2"></span></div>
+    <div class="leg"><div class="leg-sq" style="border-color:rgba(139,90,43,.6);background:rgba(139,90,43,.1)"></div><span id="legBend3"></span></div>
+    <div class="leg"><div class="leg-sq" style="border-color:rgba(153,51,238,.6);background:rgba(153,51,238,.1)"></div><span id="legOB"></span></div>
+    <div class="leg"><div class="leg-sq" style="border-color:rgba(34,153,221,.6);background:rgba(34,153,221,.1)"></div><span id="legOD"></span></div>
+    <div class="leg"><div class="leg-sq" style="border:1.5px dashed rgba(214,140,40,.75);background:rgba(214,140,40,.1)"></div><span id="legMB"></span></div>
+  </div>
+  </details>
+  <div class="scale-sel" id="scaleSel"></div>
+  <div class="scale-leg" id="scaleLeg"></div>
+  <div class="grid-hint" id="gridHint"></div>
+  <div class="diap-row" id="diapRow">
+    <button class="btn diap-btn" type="button" id="diapBtn" onclick="toggleDiap()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 2v8a3 3 0 0 0 6 0V2"/><path d="M12 13v9"/><path d="M9 22h6"/></svg><span id="diapLbl">Diapason</span></button>
+    <div class="diap-box" id="diapBox"><span class="diap-note" id="diapNote">&ndash;</span><span class="diap-hz" id="diapHz"></span><button class="diap-play" type="button" id="diapPlay" onclick="diapToggleTone()"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
+  </div>
+  <div class="harp-scroll" id="harpVisual"></div>
+</div>
+</div>
+<div class="col-r">
 <div class="card" id="tunerCard">
   <div class="tuner-inner">
     <div class="pitch-big" id="pitchBig">—</div>
@@ -549,29 +578,6 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
       </div>
     </div>
   </div>
-</div>
-<div class="card" id="gridCard">
-  <div class="grid-head"><h2 class="section-label" id="gridTitle"></h2><button class="btn pin-btn" type="button" id="pinBtn" onclick="togglePin()"><svg viewBox="0 0 24 24"><path d="M16 3H8v2h1v6l-3 3v2h5v5l1 1 1-1v-5h5v-2l-3-3V5h1z"/></svg><span id="pinLbl"></span></button></div>
-  <details class="leg-det" id="legDet"><summary id="legSum"></summary>
-  <div class="leg-row">
-    <div class="leg"><div class="leg-sq" style="border-color:rgba(74,232,180,.6);background:rgba(74,232,180,.1)"></div><span id="legBlow"></span></div>
-    <div class="leg"><div class="leg-sq" style="border-color:rgba(232,200,74,.6);background:rgba(232,200,74,.1)"></div><span id="legDraw"></span></div>
-    <div class="leg"><div class="leg-sq" style="border-color:rgba(232,140,50,.6);background:rgba(232,140,50,.1)"></div><span id="legBend1"></span></div>
-    <div class="leg"><div class="leg-sq" style="border-color:rgba(232,74,74,.6);background:rgba(232,74,74,.1)"></div><span id="legBend2"></span></div>
-    <div class="leg"><div class="leg-sq" style="border-color:rgba(139,90,43,.6);background:rgba(139,90,43,.1)"></div><span id="legBend3"></span></div>
-    <div class="leg"><div class="leg-sq" style="border-color:rgba(153,51,238,.6);background:rgba(153,51,238,.1)"></div><span id="legOB"></span></div>
-    <div class="leg"><div class="leg-sq" style="border-color:rgba(34,153,221,.6);background:rgba(34,153,221,.1)"></div><span id="legOD"></span></div>
-    <div class="leg"><div class="leg-sq" style="border:1.5px dashed rgba(214,140,40,.75);background:rgba(214,140,40,.1)"></div><span id="legMB"></span></div>
-  </div>
-  </details>
-  <div class="scale-sel" id="scaleSel"></div>
-  <div class="scale-leg" id="scaleLeg"></div>
-  <div class="grid-hint" id="gridHint"></div>
-  <div class="diap-row" id="diapRow">
-    <button class="btn diap-btn" type="button" id="diapBtn" onclick="toggleDiap()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 2v8a3 3 0 0 0 6 0V2"/><path d="M12 13v9"/><path d="M9 22h6"/></svg><span id="diapLbl">Diapason</span></button>
-    <div class="diap-box" id="diapBox"><span class="diap-note" id="diapNote">&ndash;</span><span class="diap-hz" id="diapHz"></span><button class="diap-play" type="button" id="diapPlay" onclick="diapToggleTone()"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
-  </div>
-  <div class="harp-scroll" id="harpVisual"></div>
 </div>
 <div class="card" id="tabCard">
   <h2 class="section-label" id="tabTitle"></h2>
@@ -630,6 +636,7 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
     <button class="btn" onclick="exportPDF()"><svg class="tbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg> <span id="pdfLbl"></span></button>
     <button class="btn primary" onclick="saveSession()" id="saveBtn"></button>
   </div>
+</div>
 </div>
 </div>
 <div class="card" id="spCard">
