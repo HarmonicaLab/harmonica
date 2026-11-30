@@ -331,7 +331,7 @@ footer,body > .wrap > div:last-child{font-family:'Montserrat',sans-serif !import
 .chip{position:relative}
 .tbb{position:absolute;top:-8px;right:-7px;background:var(--red);color:#fff;font-family:'Montserrat',sans-serif;font-size:.55rem;font-weight:900;font-style:italic;letter-spacing:.04em;line-height:1;padding:3px 6px;border-radius:999px;box-shadow:0 2px 6px rgba(160,40,24,.35);pointer-events:none}
 .tbt{color:var(--red) !important;font-weight:900;font-style:italic;font-size:.8em;margin-left:3px}
-#tbBtn{color:var(--red);font-weight:900 !important}
+#tbBtn{font-weight:900 !important}
 .chip.trill .nn{color:var(--red) !important;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.06em}
 .trill-panel .btn.primary{background:var(--cta) !important;color:#111 !important;border-color:transparent !important;box-shadow:0 6px 18px rgba(185,143,46,.35),inset 0 1px 0 rgba(255,255,255,.5) !important}
 .btn.on{background:var(--pill-active) !important;color:var(--pill-active-text) !important;border-color:transparent !important}
@@ -496,6 +496,91 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
 .cof-info strong{color:var(--text);font-size:.9rem;font-weight:800;font-style:italic}
 .cof-info b{color:var(--text)}
 .cof-info .na{display:block;margin-top:6px;color:var(--red);font-style:italic}
+
+/* ── v1.9 prova: caselle leggibili (contrasto) ── */
+body:not(.dark) .hcell.blow{color:#0B7A5C !important;background:rgba(15,157,118,.12);border-color:rgba(15,157,118,.45)}
+body:not(.dark) .hcell.draw{color:#86601C !important;background:rgba(191,140,58,.14);border-color:rgba(191,140,58,.5)}
+body:not(.dark) .hbend.blowbend1,body:not(.dark) .hbend.drawbend1{color:#A4560B;background:rgba(214,120,30,.13);border-color:rgba(214,120,30,.5)}
+body:not(.dark) .hbend.blowbend2,body:not(.dark) .hbend.drawbend2{color:#B32F25;background:rgba(200,55,45,.11);border-color:rgba(200,55,45,.45)}
+body:not(.dark) .hbend.drawbend3{color:#7A4E24;background:rgba(139,90,43,.13);border-color:rgba(139,90,43,.5)}
+body:not(.dark) .hbend.overblow{color:#7420C2;background:rgba(130,40,210,.10);border-color:rgba(130,40,210,.42)}
+body:not(.dark) .hbend.overdraw{color:#156FA6;background:rgba(21,111,166,.10);border-color:rgba(21,111,166,.42)}
+body:not(.dark) .hbend.drawmicro{color:#9A5C0C}
+/* casella accesa: pieno nel colore della nota, si vede da lontano */
+#harpVisual .hcell.active,#harpVisual .hbend.active{transform:scale(1.08) !important;border-color:transparent !important;box-shadow:0 6px 16px rgba(0,0,0,.22) !important;z-index:1;position:relative}
+#harpVisual .hcell.blow.active{background:#0B7A5C !important;color:#fff !important}
+#harpVisual .hcell.draw.active{background:#BF8C3A !important;color:#111 !important}
+#harpVisual .hbend.blowbend1.active,#harpVisual .hbend.drawbend1.active{background:#D9781E !important;color:#111 !important}
+#harpVisual .hbend.blowbend2.active,#harpVisual .hbend.drawbend2.active{background:#B32F25 !important;color:#fff !important}
+#harpVisual .hbend.drawbend3.active{background:#7A4E24 !important;color:#fff !important}
+#harpVisual .hbend.overblow.active{background:#7420C2 !important;color:#fff !important}
+#harpVisual .hbend.overdraw.active{background:#156FA6 !important;color:#fff !important}
+#harpVisual .hbend.drawmicro.active{background:#C47A12 !important;color:#111 !important}
+.hbend.drawmicro .mbl{font-size:.5rem}
+/* ── v1.9 prova: griglia su telefono ── */
+.harp-lbl .ls{display:none}
+@media (max-width:520px){
+ .harp-row{gap:4px}
+ .harp-cells{gap:3px}
+ .harp-lbl{width:30px !important;min-width:30px !important;padding-right:2px !important;font-size:.72rem !important;font-weight:800;color:var(--text) !important;letter-spacing:-.02em}
+ .harp-lbl .lf{display:none}
+ .harp-lbl .ls{display:inline}
+ .hcell{height:46px}
+ .hcell,.hbend{border-radius:10px !important;font-size:.74rem !important}
+ .hbend{font-size:.66rem !important}
+ #gridCard{padding-left:14px !important;padding-right:14px !important}
+}
+/* ── v1.9 prova: microfono primario, Auto come interruttore ── */
+.mic-row{flex-direction:column;align-items:center;gap:8px}
+#micBtn:not(.on){background:var(--cta) !important;color:#111 !important;border-color:transparent !important;box-shadow:0 6px 18px rgba(185,143,46,.35),inset 0 1px 0 rgba(255,255,255,.5) !important}
+#micBtn{padding:12px 28px;font-size:.92rem !important}
+#micBtn.on{background:var(--hl-red) !important;color:#fff !important;border-color:transparent !important;box-shadow:0 6px 18px rgba(160,40,24,.4),inset 0 1px 0 rgba(255,255,255,.25) !important}
+#autoBtn,#autoBtn.auto-on{background:none !important;border:none !important;box-shadow:none !important;backdrop-filter:none !important;padding:6px 10px !important;color:var(--text) !important;font-size:.82rem !important;gap:10px}
+#autoBtn .mic-dot{width:34px;height:20px;border-radius:999px;background:var(--tint);border:1px solid var(--border);position:relative;animation:none !important;transition:background .2s ease-out}
+#autoBtn .mic-dot::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s ease-out}
+#autoBtn.auto-on .mic-dot{background:var(--hl-gold);border-color:var(--hl-gold)}
+#autoBtn.auto-on .mic-dot::after{transform:translateX(14px)}
+#autoBtn:focus-visible,#micBtn:focus-visible{outline:2px solid var(--hl-gold);outline-offset:3px}
+
+/* ── v1.9 prova: passo 1 Tonalità, passo 2 Microfono ── */
+.tuner-keys .key-row{flex-direction:column;gap:12px}
+#keyLbl,.step-lbl{display:inline-flex;align-items:center;gap:10px;font-family:'Montserrat',sans-serif !important;font-weight:800 !important;font-style:italic;font-size:.95rem !important;letter-spacing:0 !important;text-transform:none !important;color:var(--text) !important;white-space:normal;text-align:center}
+#keyLbl::before,.step-lbl::before{content:"1";flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--cta);color:#111;font-family:'Anton',sans-serif;font-style:normal;font-weight:400;font-size:.9rem;box-shadow:0 3px 8px rgba(185,143,46,.35)}
+.step-lbl::before{content:"2"}
+.step-lbl{display:flex;justify-content:center;margin-top:20px}
+.step-lbl+.mic-row{margin-top:10px}
+#keyBtns{justify-content:center;gap:6px}
+#keyBtns .key-btn{padding:8px 13px !important;font-size:.86rem !important;min-height:38px}
+#keyBtns .key-btn:focus-visible{outline:2px solid var(--hl-gold);outline-offset:2px}
+.tuner-keys{padding-bottom:20px !important;margin-bottom:20px !important}
+@media (max-width:520px){#keyBtns .key-btn{padding:8px 13px !important;font-size:.84rem !important}}
+
+/* ── v1.9 prova: striscia ultime note ── */
+.tab-strip{display:none;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:18px;background:var(--glass-in);border:1px solid var(--glass-edge);cursor:pointer;overflow:hidden}
+body.dark .tab-strip{border-color:var(--border)}
+.tab-strip.on{display:flex}
+.tab-strip:hover{border-color:var(--hl-gold)}
+.ts-lbl{flex:none;font-size:.7rem;font-weight:800;font-style:italic;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ts-notes{flex:1;min-width:0;display:flex;gap:8px;align-items:center;overflow:hidden;white-space:nowrap;justify-content:flex-end;font-weight:800;font-size:.95rem}
+.ts-n:last-child{padding:2px 8px;border-radius:999px;background:var(--tint)}
+.ts-sep{color:var(--muted)}
+.ts-count{flex:none;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:var(--pill-active);color:var(--pill-active-text);font-size:.72rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+#gridCard.pinned .tab-strip{margin-top:8px;padding:6px 12px}
+@media (max-width:520px){.ts-lbl{display:none}.ts-notes{justify-content:flex-start}}
+/* bozza */
+.draft-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:var(--pill-active);color:var(--pill-active-text);font-family:'Montserrat',sans-serif;font-weight:800;font-style:italic;font-size:.85rem;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:999;transition:opacity .5s ease-out,transform .5s ease-out}
+.draft-toast.out{opacity:0;transform:translate(-50%,8px)}
+/* ── v1.9 prova: regole HL ── */
+header h1{font-family:'Anton',sans-serif !important;font-weight:400 !important;font-style:italic !important;letter-spacing:.01em !important}
+.tbi.ln{fill:none !important;width:16px;height:16px}
+.toggle-pill button .tbi.ln{width:15px;height:15px;vertical-align:-3px}
+#replaceBtn{color:var(--text) !important}
+/* ── v1.9 prova: tema Notte, marrone e viola più chiari ── */
+body.dark .hbend.drawbend3{color:#D2A374 !important;border-color:rgba(210,163,116,.45) !important;background:rgba(210,163,116,.10) !important}
+body.dark .hbend.overblow{color:#C291F5 !important;border-color:rgba(194,145,245,.45) !important;background:rgba(194,145,245,.10) !important}
+body.dark .cn.drawbend3,body.dark .chip.drawbend3 .arr{color:#D2A374 !important}
+body.dark .cn.overblow,body.dark .chip.overblow .arr,body.dark .chip.overblow .hn,body.dark .chip.overblow .nn{color:#C291F5 !important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}}
 </style>
 </head>
 <body>
@@ -507,8 +592,8 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
     <button id="btnEN" onclick="setLang('en')">EN</button>
   </div>
   <div class="toggle-pill">
-    <button id="themeLight" class="active" onclick="setTheme('light')">☀️</button>
-    <button id="themeDark" onclick="setTheme('dark')">🌙</button>
+    <button id="themeLight" class="active" onclick="setTheme('light')" aria-label="Tema chiaro" title="Cristallo"><svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button id="themeDark" onclick="setTheme('dark')" aria-label="Tema scuro" title="Notte"><svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
   </div>
 </div>
 <header>
@@ -540,24 +625,25 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
     <div class="diap-box" id="diapBox"><span class="diap-note" id="diapNote">&ndash;</span><span class="diap-hz" id="diapHz"></span><button class="diap-play" type="button" id="diapPlay" onclick="diapToggleTone()"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
   </div>
   <div class="harp-scroll" id="harpVisual"></div>
+  <div class="tab-strip" id="tabStrip" onclick="document.getElementById('tabCard').scrollIntoView({behavior:'smooth',block:'start'})" title=""><span class="ts-lbl" id="tsLbl"></span><span class="ts-notes" id="tsNotes"></span><span class="ts-count" id="tsCount"></span></div>
 </div>
 <div class="card" id="tabCard">
   <h2 class="section-label" id="tabTitle"></h2>
   <div class="toolbar tb-groups">
    <div class="tb-group">
     <button class="btn primary" id="addBtn" onclick="addNote()" disabled></button>
-    <button class="btn" id="replaceBtn" onclick="replaceNote()" style="display:none;border-color:#8855dd;color:#8855dd">⟳ <span id="replaceLbl"></span></button>
+    <button class="btn" id="replaceBtn" onclick="replaceNote()" style="display:none"><svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4.5L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4.5L20 15"/><path d="M20 20v-5h-5"/></svg> <span id="replaceLbl"></span></button>
     <button class="btn" id="chordBtn" onclick="toggleChordMode()" style="border-color:var(--purple);color:var(--purple)"><svg class="tbi" viewBox="0 0 24 24"><circle cx="8" cy="6" r="2.6"/><circle cx="8" cy="12" r="2.6"/><circle cx="8" cy="18" r="2.6"/><path d="M12 6h8M12 12h8M12 18h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="chordLbl">Accordo</span></button>
     <button class="btn" id="addChordBtn" onclick="addChord()" style="display:none;border-color:var(--purple);color:var(--purple)">+ <span id="addChordLbl">Aggiungi accordo</span></button>
-    <button class="btn" id="trillBtn" onclick="toggleTrillPanel()">〰 <span id="trillLbl"></span></button>
-    <button class="btn" id="dualBtn" onclick="toggleDualPanel()">∥ <span id="dualLbl"></span></button>
+    <button class="btn" id="trillBtn" onclick="toggleTrillPanel()"><svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg> <span id="trillLbl"></span></button>
+    <button class="btn" id="dualBtn" onclick="toggleDualPanel()"><svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="6" height="14" rx="1.5"/><rect x="14" y="5" width="6" height="14" rx="1.5"/></svg> <span id="dualLbl"></span></button>
     <button class="btn" id="octBtn" onclick="toggleOctPanel()">8<sup>va</sup> <span id="octLbl"></span></button>
    </div>
    <div class="tb-group">
-    <button class="btn" id="longBtn" onclick="toggleLong()" style="color:var(--red)">→ <span id="longLbl"></span></button>
+    <button class="btn" id="longBtn" onclick="toggleLong()"><svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h15"/><path d="M14 7l5 5-5 5"/></svg> <span id="longLbl"></span></button>
     <button class="btn" id="tbBtn" onclick="toggleTB()" title="Tongue block">TB</button>
-    <button class="btn" onclick="addSeparator()"><span style="pointer-events:none;display:block;width:100%;text-align:center">| <span id="sepLbl"></span></span></button>
-    <button class="btn" onclick="addNewline()"><span style="pointer-events:none;display:block;width:100%;text-align:center">↵ <span id="nlLbl"></span></span></button>
+    <button class="btn" onclick="addSeparator()"><span style="pointer-events:none;display:block;width:100%;text-align:center"><svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/></svg> <span id="sepLbl"></span></span></button>
+    <button class="btn" onclick="addNewline()"><span style="pointer-events:none;display:block;width:100%;text-align:center"><svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v6a3 3 0 0 1-3 3H6"/><path d="M10 10l-4 4 4 4"/></svg> <span id="nlLbl"></span></span></button>
    </div>
    <div class="tb-group tb-edit">
     <button class="btn" id="undoBtn" onclick="undo()" disabled></button>
@@ -595,7 +681,7 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
   <div class="txt-out" id="txtOut">—</div>
   <div class="btm-row">
     <button class="btn" id="copyBtn" onclick="copyTab()"></button>
-    <button class="btn" onclick="exportPDF()"><svg class="tbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg> <span id="pdfLbl"></span></button>
+    <button class="btn" id="pdfBtn" onclick="exportPDF()"><svg class="tbi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></svg> <span id="pdfLbl"></span></button>
     <button class="btn primary" onclick="saveSession()" id="saveBtn"></button>
   </div>
 </div>
@@ -622,9 +708,10 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
     </div>
     <div class="cents-lbl" id="cLbl">— ct</div><br>
     <span class="badge idle" id="badge"></span>
+    <div class="step-lbl" id="micStep"></div>
     <div class="mic-row">
       <button class="mic-btn" id="micBtn" onclick="toggleMic()"><span class="mic-dot"></span><span id="micLbl"></span></button>
-      <button class="mic-btn" id="autoBtn" onclick="toggleAuto()"><span class="mic-dot"></span><span id="autoLbl">Auto</span></button>
+      <button class="mic-btn" id="autoBtn" role="switch" aria-checked="false" onclick="toggleAuto()"><span class="mic-dot"></span><span id="autoLbl">Auto</span></button>
     </div>
     <div class="auto-hint" id="autoHint"></div>
     <div style="margin-top:16px;padding:12px 16px;background:var(--surface2);border-radius:12px;border:1px solid var(--border)">
@@ -784,7 +871,7 @@ body.dark .cof-info{border-color:var(--border);border-left-color:var(--hl-gold)}
 <script>
 var lang='it';
 var TX={
-  it:{sub:'Armonica diatonica in',key:'Tonalità:',grid:'Griglia note',tab:'Tablatura',
+  it:{sub:'Armonica diatonica in',tsLbl:'Ultime note',tsGo:'vai alla tablatura',draftBack:'Bozza ripristinata',key:'Scegli la tonalità',stepMic:'Accendi il microfono',grid:'Griglia note',tab:'Tablatura',
     micOn:'Attiva microfono',micOff:'Stop',idle:'in attesa',silence:'silenzio',intune:'in tune',
     high:'troppo alta',low:'troppo bassa',blowbend:'blow bend',drawbend:'bend rilevato',
     overblow:'overblow',overdraw:'overdraw',oob:'fuori range',
@@ -793,7 +880,7 @@ var TX={
     rowOB:'↑ Overblow',rowOD:'↓ Overdraw',
     rowBB2:"↑'' bend",rowBB:"↑' bend",rowBlow:'↑ Soffia',rowDraw:'↓ Aspira',rowDB1:"↓' bend",rowDB2:"↓'' bend",rowDB3:"↓''' bend",
     add:'+ Aggiungi',replace:'Sostituisci',insReplace:'⟳ Sostituisci',insBefore:'+ Inserisci prima',insAfter:'+ Inserisci dopo',insBeforeHint:'Tocca le note nella griglia (oppure suonale e premi Aggiungi): vengono inserite prima della nota selezionata.',insAfterHint:'Tocca le note nella griglia (oppure suonale e premi Aggiungi): vengono inserite dopo la nota selezionata, una dopo l\'altra.',replaceHint:'Per sostituirla tocca la nota giusta nella griglia, oppure suonala e premi Sostituisci.',sep:'Battuta',nl:'A capo',
-    undo:'↩ Annulla',redo:'↪ Ripristina',clearAll:'Cancella tutto',selected:'selezionate',del:'Elimina',
+    undo:'Annulla',redo:'Ripristina',clearAll:'Cancella tutto',selected:'selezionate',del:'Elimina',
     copy:'Copia testo',pdf:'Esporta PDF',save:'Salva sessione',
     metro:'Metronomo',metroTime:'Tempo:',metroSnd:'Suono:',metroVolL:'Volume:',sndWood:'Legno',
     sessions:'Sessioni salvate',newSess:'+ Nuova sessione',noSess:'Nessuna sessione',noNotes:'Nessuna nota ancora',
@@ -802,7 +889,7 @@ var TX={
     copied:'Copiato!',pdfLeg:'Legenda',pdfGraph:'Tablatura grafica',pdfTxt:'Tablatura testo',pdfFoot:'Generato con Harmonica Lab Tab Transcriber',
     gridHint:'Clicca una nota per aggiungerla alla tablatura',diap:'Diapason',legSum:'Legenda colori',pinOn:'Bloccato',pinOff:'Blocca',pinTip:'Tieni la griglia sempre in vista mentre scorri la pagina',scaleNone:'Nessuna',scaleMajor:'Maggiore',scalePenta:'Pentatonica',scaleBlues:'Blues',scaleMinor:'Minore nat.',scaleMixo:'Mixolydian',diapHint:'Diapason attivo: tocca una nota per ascoltarla (non viene scritta in tablatura)',diapPick:'Tocca una nota',
     chord:'Accordo',chordOn:'Accordo ON',addChord:'Aggiungi accordo',cofTitle:'Circolo delle quinte',cofSub:'Tocca una tonalità per scegliere l\'armonica. La chiave evidenziata è quella attiva.',ytOr:'oppure',ytVol:'Volume',ytFixed:'Questo video accetta solo le velocità fisse: ho scelto la più vicina.',ytPh:'Incolla qui un link YouTube',ytGo:'Apri',ytSpeed:'Velocità',ytLoop:'Loop A-B',ytBad:'Link non valido: incolla un indirizzo di un video YouTube.',ytLoading:'Carico il video…',ytNet:'Non riesco a collegarmi a YouTube. Controlla la connessione.',ytEmbed:'Questo video non si può riprodurre fuori da YouTube (lo ha bloccato chi lo ha caricato). Prova un altro video o carica il file.',ytGone:'Video non trovato o privato.',ytNote:'Con un link YouTube hai velocità, loop A-B e salti di 5 secondi. Intonazione, riconoscimento della tonalità e forma d\'onda funzionano solo caricando un file. Se registri, il brano entra solo attraverso le casse.',spTitle:'Brano · Tempo, intonazione e loop',spKeyOrig:'Tonalità del brano',spKeyNow:'Tonalità ora',spKeyEst:'stimata, puoi correggerla',spKeyAnalyzing:'analizzo…',spKeyMaj:'maggiore',spKeyMin:'minore',spHarpTitle:'Armonica consigliata',spPos1:'1ª posizione',spPos2:'2ª posizione (cross harp, blues)',spPos3:'3ª posizione (minore)',spUse:'Usa',spInUse:'in uso',spChoose:'Scegli un file audio',spHint:'MP3, WAV, M4A e video MP4 (si usa solo l\'audio). Il brano resta sul tuo dispositivo: non viene caricato su internet.',spTempo:'Tempo',spPitch:'Intonazione',spLoop:'Loop',spSnap:'Scatta a semitono',spLoading:'Carico il brano…',spTapAgain:'se non senti nulla, premi di nuovo Play',spErr:'Non riesco a leggere questo file. Se è un video, prova con un MP4 o esporta l\'audio in MP3.',recSync:'Sincronizza',recSyncL:'◀ Anticipa armonica',recSyncR:'Ritarda armonica ▶',recSyncHint:'Al centro (0) la registrazione resta com\'è. Se l\'armonica arriva dopo il brano sposta il cursore a sinistra, se arriva prima spostalo a destra. Con cuffie Bluetooth di solito serve molto più anticipo (250-600 ms).',recMix:'Includi il brano nella registrazione',recMixHint:'Usa le cuffie, così il microfono non registra anche il brano che esce dalle casse.',recTitle:'Registra audio',recStart:'Registra',recStop:'Stop',recHint:'Suona e registrati: puoi riascoltarti e scaricare l\'audio. Le registrazioni restano qui finché non chiudi o ricarichi la pagina, quindi scaricale per tenerle.',recTake:'Registrazione',recPrep:'Preparo l\'MP3',recName:'Nome della registrazione',recDownload:'Scarica',recDelete:'Elimina',recErr:'Microfono non disponibile.',autoHint:'Modalità Auto: suona e tieni la nota per almeno 1-2 secondi per inserirla.',lng:'Nota lunga',dual:'2 fori',addDual:'Aggiungi 2 fori',dualChip:'due fori',oct:'Ottava',addOct:'Aggiungi ottava',octLow:'Foro basso',octHigh:'Foro alto',octClosed:'Chiusi con la lingua:',octSpan:'Scegli due fori con almeno un foro in mezzo da chiudere con la lingua.',trill:'Trillo',addTrill:'Aggiungi trillo',trillA:'Foro A',trillB:'Foro B',trillBlow:'Soffiata ↑',trillDraw:'Aspirata ↓',trillSame:'Scegli due fori diversi per il trillo.',dualSame:'Scegli due fori diversi.'},
-  en:{sub:'Diatonic harmonica in',key:'Key:',grid:'Note grid',tab:'Tab',
+  en:{sub:'Diatonic harmonica in',tsLbl:'Last notes',tsGo:'go to tablature',draftBack:'Draft restored',key:'Choose your key',stepMic:'Turn on the microphone',grid:'Note grid',tab:'Tab',
     micOn:'Enable microphone',micOff:'Stop',idle:'waiting',silence:'silence',intune:'in tune',
     high:'too sharp',low:'too flat',blowbend:'blow bend',drawbend:'bend detected',
     overblow:'overblow',overdraw:'overdraw',oob:'out of range',
@@ -811,7 +898,7 @@ var TX={
     rowOB:'↑ Overblow',rowOD:'↓ Overdraw',
     rowBB2:"↑'' bend",rowBB:"↑' bend",rowBlow:'↑ Blow',rowDraw:'↓ Draw',rowDB1:"↓' bend",rowDB2:"↓'' bend",rowDB3:"↓''' bend",
     add:'+ Add',replace:'Replace',insReplace:'⟳ Replace',insBefore:'+ Insert before',insAfter:'+ Insert after',insBeforeHint:'Tap notes in the grid (or play them and press Add): they are inserted before the selected note.',insAfterHint:'Tap notes in the grid (or play them and press Add): they are inserted after the selected note, one after another.',replaceHint:'To replace it, tap the right note in the grid, or play it and press Replace.',sep:'Bar',nl:'New line',
-    undo:'↩ Undo',redo:'↪ Redo',clearAll:'Clear all',selected:'selected',del:'Delete',
+    undo:'Undo',redo:'Redo',clearAll:'Clear all',selected:'selected',del:'Delete',
     copy:'Copy text',pdf:'Export PDF',save:'Save session',
     metro:'Metronome',metroTime:'Time:',metroSnd:'Sound:',metroVolL:'Volume:',sndWood:'Wood',
     sessions:'Saved sessions',newSess:'+ New session',noSess:'No sessions',noNotes:'No notes yet',
@@ -877,7 +964,7 @@ function cofInfo(k){
 }
 function applyTx(){
   document.getElementById('subTitle').textContent=t('sub')+' '+currentKey.name;
-  document.getElementById('keyLbl').textContent=t('key');
+  document.getElementById('keyLbl').textContent=t('key');document.getElementById('micStep').textContent=t('stepMic');
   document.getElementById('gridTitle').textContent=t('grid');
   document.getElementById('gridHint').textContent=window.diapOn?t('diapHint'):t('gridHint');document.getElementById('diapLbl').textContent=t('diap');if(window.diapShow)diapShow();if(window.buildScaleSel)buildScaleSel();if(window.pinUI)pinUI();var _ls=document.getElementById('legSum');if(_ls)_ls.textContent=t('legSum');
   document.getElementById('tabTitle').textContent=t('tab');
@@ -893,8 +980,8 @@ function applyTx(){
   document.getElementById('badge').textContent=t('idle');
   document.getElementById('sepLbl').textContent=t('sep');
   document.getElementById('nlLbl').textContent=t('nl');
-  document.getElementById('undoBtn').textContent=t('undo');
-  document.getElementById('redoBtn').textContent=t('redo');
+  document.getElementById('undoBtn').innerHTML='<svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg> '+t('undo');
+  document.getElementById('redoBtn').innerHTML='<svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg> '+t('redo');
   document.getElementById('clearBtn').textContent=t('clearAll');
   document.getElementById('selLbl').textContent=t('selected');
   document.getElementById('delBtn').textContent=t('del');
@@ -1060,7 +1147,7 @@ function buildHarpVisual(){
 
   function makeRow(lbl,cells){
     var wrap=document.createElement('div');wrap.className='harp-row';
-    var l=document.createElement('div');l.className='harp-lbl';l.textContent=lbl;
+    var l=document.createElement('div');l.className='harp-lbl';var lf=document.createElement('span');lf.className='lf';lf.textContent=lbl;var ls=document.createElement('span');ls.className='ls';ls.textContent=/Overblow/.test(lbl)?'\u2191\u00b0':/Overdraw/.test(lbl)?'\u2193\u00b0':/micro/.test(lbl)?'\u2193\u2198':lbl.split(' ')[0];l.title=lbl;l.appendChild(lf);l.appendChild(ls);
     var c=document.createElement('div');c.className='harp-cells';
     for(var i=0;i<cells.length;i++)c.appendChild(cells[i]);
     wrap.appendChild(l);wrap.appendChild(c);return wrap;
@@ -1212,8 +1299,9 @@ var autoCapture=false,autoTimer=null,autoHoldMatch=null,autoCaptureCooldown=fals
 function toggleAuto(){
   autoCapture=!autoCapture;
   var btn=document.getElementById('autoBtn'),lbl=document.getElementById('autoLbl');
-  if(autoCapture){btn.classList.add('auto-on');lbl.textContent='Auto ON';}
-  else{btn.classList.remove('auto-on');lbl.textContent='Auto';resetAutoTimer();}
+  if(autoCapture){btn.classList.add('auto-on');}
+  else{btn.classList.remove('auto-on');resetAutoTimer();}
+  lbl.textContent='Auto';btn.setAttribute('aria-checked',autoCapture?'true':'false');
   document.getElementById('autoHint').classList.toggle('on',autoCapture);
 }
 function resetAutoTimer(){
@@ -2165,7 +2253,36 @@ function chordToHtml(n){
   return '['+holes+' ('+names+')]';
 }
 
+
+var draftReady=false;
+function tabSideEffects(){
+  var has=tabList.some(function(n){return n.type!=='newline'&&n.type!=='separator';});
+  ['copyBtn','pdfBtn','saveBtn'].forEach(function(id){var b=document.getElementById(id);if(b)b.disabled=!has;});
+  if(draftReady){try{localStorage.setItem('hl_tab_draft',JSON.stringify(tabList));}catch(e){}}
+  var st=document.getElementById('tabStrip');if(!st)return;
+  st.classList.toggle('on',has);
+  document.getElementById('tsLbl').textContent=t('tsLbl');st.title=t('tsGo');
+  if(!has){document.getElementById('tsNotes').innerHTML='';return;}
+  var items=tabList.filter(function(n){return n.type!=='newline';}).slice(-8),h='';
+  items.forEach(function(n){
+    if(n.type==='separator'){h+='<span class="ts-sep">|</span>';return;}
+    var d=n.dir||'';var tx=itemTxt(n);
+    h+='<span class="ts-n cn '+d+'">'+String(tx).replace(/[<>&]/g,'')+'</span>';
+  });
+  document.getElementById('tsNotes').innerHTML=h;
+  var cnt=tabList.filter(function(n){return n.type!=='newline'&&n.type!=='separator';}).length;
+  document.getElementById('tsCount').textContent=cnt;
+}
+function restoreDraft(){
+  var d=[];try{d=JSON.parse(localStorage.getItem('hl_tab_draft')||'[]');}catch(e){}
+  draftReady=true;
+  if(tabList.length||!Array.isArray(d)||!d.some(function(n){return n.type!=='newline'&&n.type!=='separator';}))return;
+  tabList=d;render();
+  var m=document.createElement('div');m.className='draft-toast';m.textContent=t('draftBack');document.body.appendChild(m);
+  setTimeout(function(){m.classList.add('out');},2600);setTimeout(function(){m.remove();},3200);
+}
 function render(){
+  tabSideEffects();
   var cont=document.getElementById('tabNotes'),txt=document.getElementById('txtOut');
   var sb=document.getElementById('selBar'),sc=document.getElementById('selCount');
   if(!tabList.length){cont.innerHTML='<span class="empty-msg">'+t('noNotes')+'</span>';txt.textContent='—';sb.classList.remove('on');return;}
@@ -2454,6 +2571,7 @@ setupLongPress('bpmDown',function(){bpmChange(-1);});
 setupLongPress('bpmUp',function(){bpmChange(1);});
 applyTx();
 render();
+restoreDraft();
 renderSess();
 </script>
 </body>
