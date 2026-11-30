@@ -631,12 +631,20 @@ body.dark .hbend.blowbend2,body.dark .hbend.drawbend2{color:#F47C72 !important}
  .mt-stop span{width:12px;height:12px;border-radius:2px;background:#fff}
  body.mt-pad{padding-bottom:80px}
 }
+
+/* ── v1.9 prova: oro pieno solo per Attiva microfono ── */
+#saveBtn,#newSessBtn,.metro-start-btn:not(.running),.sp-choose,.trill-panel .btn.primary{background:var(--glass-in) !important;color:var(--text) !important;border:1.5px solid var(--hl-gold) !important;box-shadow:inset 0 1px 0 var(--glass-hi) !important;filter:none !important}
+#saveBtn:hover:not(:disabled),#newSessBtn:hover,.metro-start-btn:not(.running):hover,.sp-choose:hover,.trill-panel .btn.primary:hover{background:rgba(191,140,58,.14) !important}
+#saveBtn:disabled{border-color:var(--border) !important;color:var(--muted) !important}
+.pin-btn.active,.diap-btn.active{background:var(--pill-active) !important;color:var(--pill-active-text) !important;box-shadow:0 4px 14px var(--pill-glow),inset 0 1px 0 rgba(255,255,255,.3) !important}
+/* titolo: oro più profondo solo nel tema chiaro (leggibilità) */
+body:not(.dark) header h1{color:#9A6E26 !important;-webkit-text-fill-color:#9A6E26}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="top-bar">
-  <div class="version-badge">v1.8</div>
+  <div class="version-badge">v1.9</div>
   <div class="toggle-pill">
     <button id="btnIT" class="active" onclick="setLang('it')">IT</button>
     <button id="btnEN" onclick="setLang('en')">EN</button>
