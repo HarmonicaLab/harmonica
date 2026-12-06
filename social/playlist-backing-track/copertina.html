@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Copertina playlist Backing Track – Harmonica Lab</title>
+<style>
+@font-face{font-family:Montserrat;font-weight:800;font-style:italic;src:url(../../brand/font/Montserrat-ExtraBoldItalic.ttf)}
+@font-face{font-family:Montserrat;font-weight:700;font-style:normal;src:url(../../brand/font/Montserrat-Bold.ttf)}
+@font-face{font-family:Montserrat;font-weight:700;font-style:italic;src:url(../../brand/font/Montserrat-BoldItalic.ttf)}
+@font-face{font-family:Anton;src:url(../../brand/font/Anton-Regular.ttf)}
+:root{--crema:#F2EEE6;--nero:#111;--oro:#BF8C3A;--rosso:#A02818;--grigio:#6F6A60}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#999;font-family:Montserrat,sans-serif;font-weight:700;color:var(--nero)}
+.slide{width:1080px;height:1080px;position:relative;overflow:hidden;background:var(--crema);
+  display:flex;flex-direction:column;align-items:center;padding:70px 80px;margin:0 0 40px}
+/* luci calde di fondo */
+.slide::before{content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(520px 420px at 12% 8%,rgba(227,191,99,.45),transparent 70%),
+             radial-gradient(560px 460px at 92% 96%,rgba(160,40,24,.16),transparent 70%),
+             radial-gradient(400px 300px at 95% 10%,rgba(255,255,255,.8),transparent 70%)}
+.slide>*{position:relative;z-index:1}
+.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(28px) saturate(180%);
+  border:1.5px solid rgba(255,255,255,.95);border-radius:30px;box-shadow:0 18px 50px rgba(60,45,20,.15)}
+.t{font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;line-height:.95}
+.oro{color:var(--oro)}.rosso{color:var(--rosso)}
+.anton{font-family:Anton;font-weight:400;font-style:normal}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:14px 30px;border-radius:999px;
+  background:linear-gradient(#2B2B2B,#0B0B0B);color:#E6C168;font-weight:800;font-style:italic;
+  text-transform:uppercase;letter-spacing:.06em;font-size:26px;border:2px solid #C9A04A}
+.pill.oro-p{background:linear-gradient(#E3BF63,#B98F2E);color:#111;border-color:#fff}
+.sub{font-size:30px;color:var(--grigio);text-align:center;line-height:1.35}
+.firma{position:absolute;bottom:44px;left:0;right:0;text-align:center;font-size:20px;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--grigio)}
+.logo-s{position:absolute;top:40px;left:50px;width:120px}
+.num{position:absolute;top:62px;right:66px;font-family:Anton;font-size:30px;color:var(--grigio);letter-spacing:.05em}
+
+/* 1 copertina */
+#s1 .logo{width:250px;margin-top:-20px}
+#s1 h1{font-size:104px;text-align:center;margin-top:14px}
+#s1 h1 .big{font-size:160px;display:block;margin-top:4px}
+#s1 .keys{display:flex;gap:16px;margin-top:28px}
+#s1 .key{width:92px;height:92px;display:flex;align-items:center;justify-content:center;font-size:54px}
+#s1 .key:nth-child(odd){color:var(--oro)}#s1 .key:nth-child(even){color:var(--rosso)}
+#s1 .sub{margin-top:24px}
+#s1 .pill{position:absolute;bottom:64px}
+
+/* 2 armonica */
+#s2 h2{font-size:76px;text-align:center;margin-top:120px}
+#s2 .sub{margin-top:18px;font-size:27px}
+#s2 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin-top:32px;width:100%}
+#s2 .row{display:flex;align-items:center;justify-content:space-between;padding:12px 34px}
+#s2 .row .lab{font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--grigio);display:block}
+#s2 .row .k{font-size:66px;line-height:1}
+#s2 .row .arr{font-size:40px;color:var(--grigio)}
+#s2 .row .base .k{color:var(--nero)}#s2 .row .harp .k{color:var(--rosso)}
+#s2 .row .harp{text-align:right}
+#s2 .row.wide{grid-column:1/3;justify-content:center;gap:60px}
+
+/* 3 stili */
+#s3 h2{font-size:92px;text-align:center;margin-top:120px}
+#s3 .list{display:flex;flex-direction:column;gap:22px;width:100%;margin-top:54px}
+#s3 .it{display:flex;align-items:center;gap:30px;padding:24px 40px}
+#s3 .it .n{font-family:Anton;font-size:64px;color:var(--oro);width:70px}
+#s3 .it .tt{font-size:50px}
+#s3 .it .d{font-size:25px;color:var(--grigio);margin-top:6px}
+
+/* 4 come */
+#s4 h2{font-size:92px;text-align:center;margin-top:120px}
+#s4 .steps{display:flex;flex-direction:column;gap:26px;width:100%;margin-top:54px}
+#s4 .st{display:flex;align-items:center;gap:34px;padding:30px 40px}
+#s4 .st .n{font-family:Anton;font-size:96px;line-height:1;color:var(--rosso);width:80px;text-align:center}
+#s4 .st .tt{font-size:44px}
+#s4 .st .d{font-size:26px;color:var(--grigio);margin-top:8px;line-height:1.3}
+
+/* 5 cta */
+#s5{justify-content:center}
+#s5 .logo{width:300px}
+#s5 h2{font-size:112px;text-align:center;margin-top:20px}
+#s5 .sub{margin-top:26px}
+#s5 .box{margin-top:44px;padding:28px 50px;text-align:center}
+#s5 .box .a{font-size:22px;letter-spacing:.2em;text-transform:uppercase;color:var(--grigio)}
+#s5 .box .b{font-size:40px;margin-top:8px}
+#s5 .pill{margin-top:44px;font-size:30px;padding:18px 40px}
+
+#cv{width:1280px;height:720px;margin:0;padding:0;flex-direction:row;align-items:center;justify-content:center;gap:50px}
+#cv .logo{width:370px;flex:none}
+#cv .r{display:flex;flex-direction:column;align-items:flex-start}
+#cv .pill{font-size:22px;padding:10px 24px}
+#cv h1{font-size:80px;margin-top:22px}
+#cv h1 .big{font-size:164px;display:block;margin-top:2px}
+#cv .keys{display:flex;gap:12px;margin-top:24px}
+#cv .key{width:74px;height:74px;display:flex;align-items:center;justify-content:center;font-size:42px;border-radius:22px}
+#cv .key:nth-child(odd){color:var(--oro)}#cv .key:nth-child(even){color:var(--rosso)}
+#cv .sub{margin-top:22px;font-size:26px;text-align:left}
+</style></head><body>
+<section class="slide" id="cv">
+  <img class="logo" src="../../brand/logo/logo-cristallo-1024.png" alt="Harmonica Lab">
+  <div class="r">
+    <div class="pill">▶ Playlist · 16 basi</div>
+    <h1 class="t">Backing track<span class="big rosso">Blues</span></h1>
+    <div class="keys">
+      <div class="key glass anton">A</div><div class="key glass anton">Bb</div><div class="key glass anton">C</div>
+      <div class="key glass anton">D</div><div class="key glass anton">E</div><div class="key glass anton">F</div>
+      <div class="key glass anton">G</div>
+    </div>
+    <p class="sub">Per suonare l'armonica sopra una band vera</p>
+  </div>
+</section>
+</body></html>
