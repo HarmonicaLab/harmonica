@@ -579,6 +579,45 @@ body:not(.dark) .hbend.drawmicro{color:#9A5C0C}
 .tuner-keys{padding-bottom:20px !important;margin-bottom:20px !important}
 @media (max-width:520px){#keyBtns .key-btn{padding:8px 13px !important;font-size:.84rem !important}}
 
+.hl-social{display:flex;flex-direction:column;align-items:center;gap:10px;margin:0 auto 18px}
+.hl-soc-t{font-size:.72rem;font-weight:800;font-style:italic;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hl-soc-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.hl-soc{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid var(--glass-edge);background:var(--glass-in);box-shadow:inset 0 1px 0 var(--glass-hi);color:var(--text) !important;text-decoration:none !important;font-family:'Montserrat',sans-serif;font-weight:800;font-style:italic;font-size:.78rem;line-height:1;transition:border-color .15s,transform .15s}
+.hl-soc:hover{border-color:var(--hl-gold);transform:translateY(-1px)}
+.hl-soc:focus-visible{outline:2px solid var(--hl-gold);outline-offset:2px}
+.hl-soc svg{width:18px;height:18px;flex:none}
+.hl-soc.acad{background:var(--cta);color:#111 !important;border-color:transparent;box-shadow:0 4px 14px rgba(185,143,46,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+body.dark .hl-soc:not(.acad){border-color:var(--border)}
+/* Blocca il box Brano */
+#spCard .sp-headbar{margin-bottom:14px}
+#spCard.pinned .sp-choose,#spCard.pinned #spHint,#spCard.pinned .yt-or,#spCard.pinned .yt-in,#spCard.pinned #ytMsg,#spCard.pinned #ytHist,#spCard.pinned #ytNote,#spCard.pinned #ytFixed,#spCard.pinned .sp-pitchrow,#spCard.pinned .yt-volrow{display:none !important}
+#spCard.pinned .sp-file{margin:0}
+#spCard.pinned{background:rgba(242,238,230,.96) !important;box-shadow:0 14px 36px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.7) !important}
+body.dark #spCard.pinned{background:rgba(17,17,17,.95) !important;box-shadow:0 14px 36px rgba(0,0,0,.55) !important}
+@media (min-width:1100px){
+ #spCard.pinned{position:sticky;top:14px;z-index:55;max-height:calc(100vh - 28px);overflow-y:auto}
+}
+@media (max-width:1099px){
+ #spCard.pinned{position:fixed;left:10px;right:10px;bottom:10px;z-index:85;max-height:52vh;overflow-y:auto;margin:0 !important;padding:10px 14px 12px !important;border-radius:22px !important}
+ body.mt-pad #spCard.pinned{bottom:84px}
+ #spCard.pinned .sp-headbar{margin-bottom:4px}
+ #spCard.pinned #spTitle{font-size:.62rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ #spCard.pinned .sp-name{font-size:.72rem}
+ #spCard.pinned .sp-wave,#spCard.pinned .yt-rates{display:none !important}
+ #spCard.pinned .sp-row{display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:0}
+ #spCard.pinned .sp-row .sp-head{flex:none;margin:0;gap:6px}
+ #spCard.pinned .sp-row .sp-slide{flex:1;min-width:0;margin:0}
+ #spCard.pinned .sp-row .sp-lbl{font-size:.62rem;min-width:0}
+ #spCard.pinned .sp-row .sp-head .sp-ic{width:30px;height:30px}
+ #spCard.pinned .sp-abbtn{padding:4px 10px}
+ #spCard.pinned .sp-ic{width:34px;height:34px}
+ #spCard.pinned .sp-file{display:none}
+ #spCard.pinned .sp-prog{margin-top:6px}
+ #spCard.pinned .sp-trans{margin-top:6px;gap:10px}
+ #spCard.pinned .sp-play{width:46px;height:46px}
+ #spCard.pinned .yt-body{margin-top:6px}
+ #spCard.pinned .yt-frame{width:200px;padding-top:112px;margin:0 auto}
+}
 /* ── v1.9 prova: striscia ultime note ── */
 .tab-strip{display:none;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;border-radius:18px;background:var(--glass-in);border:1px solid var(--glass-edge);cursor:pointer;overflow:hidden}
 body.dark .tab-strip{border-color:var(--border)}
@@ -819,7 +858,7 @@ body:not(.dark) header h1{color:#9A6E26 !important;-webkit-text-fill-color:#9A6E
   </div>
 </div>
 <div class="card" id="spCard">
-  <h2 class="section-label" id="spTitle"></h2>
+  <div class="grid-head sp-headbar"><h2 class="section-label" id="spTitle"></h2><button class="btn pin-btn" type="button" id="spPinBtn" onclick="toggleSpPin()"><svg viewBox="0 0 24 24"><path d="M16 3H8v2h1v6l-3 3v2h5v5l1 1 1-1v-5h5v-2l-3-3V5h1z"/></svg><span id="spPinLbl"></span></button></div>
   <div class="sp-file">
     <label class="btn sp-choose" for="spFile">&#9835; <span id="spChooseLbl"></span></label>
     <input type="file" id="spFile" accept="audio/*,video/mp4,video/quicktime,.mp3,.wav,.m4a,.aac,.ogg,.flac,.mp4,.m4v,.mov" style="display:none">
@@ -954,6 +993,7 @@ body:not(.dark) header h1{color:#9A6E26 !important;-webkit-text-fill-color:#9A6E
   <button type="button" class="mt-stop" onclick="stopMic()" aria-label="Stop"><span></span></button>
 </div>
 <div id="footBox" style="margin-top:24px;text-align:center;font-family:'Montserrat',sans-serif;font-size:.75rem;color:var(--muted);padding:0 16px;line-height:1.6">
+  <div class="hl-social"><span class="hl-soc-t" id="socTitle"></span><div class="hl-soc-row"><a class="hl-soc yt" href="https://www.youtube.com/@HarmonicaLabBySimoneNobile" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="#C8281E"/><path d="M10 9v6l5-3z" fill="#fff"/></svg><span>YouTube</span></a><a class="hl-soc ig" href="https://www.instagram.com/harmonica_lab/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="hl-soc tg" href="https://t.me/harmonicalab" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#2AA3E0"/><path d="M6.2 11.7l9.6-3.8c.5-.2.9.1.7.9l-1.6 7.6c-.1.6-.5.7-1 .4l-2.6-1.9-1.3 1.2c-.1.1-.3.2-.5.2l.2-2.7 4.8-4.4c.2-.2 0-.3-.3-.1l-6 3.8-2.5-.8c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg><span>Telegram</span></a><a class="hl-soc web" href="https://harmonicalab.github.io/" target="_blank" rel="noopener" aria-label="Harmonica Lab"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="socSite"></span></a><a class="hl-soc acad" href="https://www.youtube.com/@HarmonicaLabBySimoneNobile/membership" target="_blank" rel="noopener" aria-label="Harmonica Lab Academy"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5z"/><path d="M5 12.2V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8L12 15.7z"/></svg><span id="socAcad"></span></a></div></div>
   © 2026 <strong style="color:var(--text)">HarmonicaLab</strong> — Tutti i diritti riservati · All rights reserved.<br>
   Vietata la copia, la modifica e la distribuzione del codice senza autorizzazione scritta.
 </div>
@@ -977,7 +1017,7 @@ var TX={
     promptName:'Nome sessione:',confirmDel:'Eliminare la sessione?',noSave:'Nessuna nota da salvare.',noExport:'Nessuna nota da esportare.',
     lvl:'Livello ingresso · linea rossa = soglia',sens:'Sensibilità mic',sensLow:'− meno',sensHigh:'più +',
     copied:'Copiato!',pdfLeg:'Legenda',pdfGraph:'Tablatura grafica',pdfTxt:'Tablatura testo',pdfFoot:'Generato con Harmonica Lab Tab Transcriber',
-    gridHint:'Clicca una nota per aggiungerla alla tablatura',diap:'Diapason',legSum:'Legenda colori',pinOn:'Bloccato',pinOff:'Blocca',pinTip:'Tieni la griglia sempre in vista mentre scorri la pagina',posLbl:'pos.',posTitle:'Posizione',posOrd:['1ª','2ª','3ª'],scaleNone:'Nessuna',scaleMajor:'Maggiore',scalePenta:'Pentatonica',scaleBlues:'Blues',scaleMinor:'Minore nat.',scaleMixo:'Mixolydian',diapHint:'Diapason attivo: tocca una nota per ascoltarla (non viene scritta in tablatura)',diapPick:'Tocca una nota',
+    gridHint:'Clicca una nota per aggiungerla alla tablatura',diap:'Diapason',legSum:'Legenda colori',pinOn:'Bloccato',pinOff:'Blocca',pinTip:'Tieni la griglia sempre in vista mentre scorri la pagina',posLbl:'pos.',posTitle:'Posizione',spPinOff:'Blocca',spPinOn:'Bloccato',spPinTip:'Tieni il lettore del brano sempre a portata di mano mentre scrivi la tablatura',socTitle:'Seguici',socSite:'Sito',socAcad:'Academy',posOrd:['1ª','2ª','3ª'],scaleNone:'Nessuna',scaleMajor:'Maggiore',scalePenta:'Pentatonica',scaleBlues:'Blues',scaleMinor:'Minore nat.',scaleMixo:'Mixolydian',diapHint:'Diapason attivo: tocca una nota per ascoltarla (non viene scritta in tablatura)',diapPick:'Tocca una nota',
     ytHist:'I tuoi link più usati',ytUses:'volte',ytUse1:'volta',ytRm:'Togli dalla lista',chord:'Accordo',chordOn:'Accordo ON',addChord:'Aggiungi accordo',cofTitle:'Circolo delle quinte',cofSub:'Tocca una tonalità per scegliere l\'armonica. La chiave evidenziata è quella attiva.',ytOr:'oppure',ytVol:'Volume',ytFixed:'Questo video accetta solo le velocità fisse: ho scelto la più vicina.',ytPh:'Incolla qui un link YouTube',ytGo:'Apri',ytSpeed:'Velocità',ytLoop:'Loop A-B',ytBad:'Link non valido: incolla un indirizzo di un video YouTube.',ytLoading:'Carico il video…',ytNet:'Non riesco a collegarmi a YouTube. Controlla la connessione.',ytEmbed:'Questo video non si può riprodurre fuori da YouTube (lo ha bloccato chi lo ha caricato). Prova un altro video o carica il file.',ytGone:'Video non trovato o privato.',ytNote:'Con un link YouTube hai velocità, loop A-B e salti di 5 secondi. Intonazione, riconoscimento della tonalità e forma d\'onda funzionano solo caricando un file. Se registri, il brano entra solo attraverso le casse.',spTitle:'Brano · Tempo, intonazione e loop',spKeyOrig:'Tonalità del brano',spKeyNow:'Tonalità ora',spKeyEst:'stimata, puoi correggerla',spKeyAnalyzing:'analizzo…',spKeyMaj:'maggiore',spKeyMin:'minore',spHarpTitle:'Armonica consigliata',spPos1:'1ª posizione',spPos2:'2ª posizione (cross harp, blues)',spPos3:'3ª posizione (minore)',spUse:'Usa',spInUse:'in uso',spChoose:'Scegli un file audio',spHint:'MP3, WAV, M4A e video MP4 (si usa solo l\'audio). Il brano resta sul tuo dispositivo: non viene caricato su internet.',spTempo:'Tempo',spPitch:'Intonazione',spLoop:'Loop',spSnap:'Scatta a semitono',spLoading:'Carico il brano…',spTapAgain:'se non senti nulla, premi di nuovo Play',spErr:'Non riesco a leggere questo file. Se è un video, prova con un MP4 o esporta l\'audio in MP3.',recSync:'Sincronizza',recSyncL:'◀ Anticipa armonica',recSyncR:'Ritarda armonica ▶',recSyncHint:'Al centro (0) la registrazione resta com\'è. Se l\'armonica arriva dopo il brano sposta il cursore a sinistra, se arriva prima spostalo a destra. Con cuffie Bluetooth di solito serve molto più anticipo (250-600 ms).',recMix:'Includi il brano nella registrazione',recMixHint:'Usa le cuffie, così il microfono non registra anche il brano che esce dalle casse.',recTitle:'Registra audio',recStart:'Registra',recStop:'Stop',recHint:'Suona e registrati: puoi riascoltarti e scaricare l\'audio. Le registrazioni restano qui finché non chiudi o ricarichi la pagina, quindi scaricale per tenerle.',recTake:'Registrazione',recPrep:'Preparo l\'MP3',recName:'Nome della registrazione',recDownload:'Scarica',recDelete:'Elimina',recErr:'Microfono non disponibile.',autoHint:'Modalità Auto: suona e tieni la nota per almeno 1-2 secondi per inserirla.',lng:'Nota lunga',dual:'2 fori',addDual:'Aggiungi 2 fori',dualChip:'due fori',oct:'Ottava',addOct:'Aggiungi ottava',octLow:'Foro basso',octHigh:'Foro alto',octClosed:'Chiusi con la lingua:',octSpan:'Scegli due fori con almeno un foro in mezzo da chiudere con la lingua.',trill:'Trillo',addTrill:'Aggiungi trillo',trillA:'Foro A',trillB:'Foro B',trillBlow:'Soffiata ↑',trillDraw:'Aspirata ↓',trillSame:'Scegli due fori diversi per il trillo.',dualSame:'Scegli due fori diversi.'},
   en:{sub:'Diatonic harmonica in',tbHelp:'What the marks do',hChord:'several holes played together as one mark',hTrill:'fast alternation between two holes (e.g. 4~5)',hDual:'two holes played together, blow or draw',hOct:'two holes an octave apart, with the ones in between blocked by the tongue',hLong:'marks the note as long (bar after the note)',hTB:'tongue block: the note is played with the tongue resting on the holes',hSep:'adds the | bar line',hNl:'moves the tablature to a new line',tsLbl:'Last notes',tsGo:'go to tablature',draftBack:'Draft restored',key:'Choose your key',stepMic:'Turn on the microphone',grid:'Note grid',tab:'Tab',
     micOn:'Enable microphone',micOff:'Stop',idle:'waiting',silence:'silence',intune:'in tune',
@@ -995,7 +1035,7 @@ var TX={
     promptName:'Session name:',confirmDel:'Delete this session?',noSave:'No notes to save.',noExport:'No notes to export.',
     lvl:'Input level · red line = threshold',sens:'Mic sensitivity',sensLow:'− less',sensHigh:'more +',
     copied:'Copied!',pdfLeg:'Legend',pdfGraph:'Graphic tab',pdfTxt:'Text tab',pdfFoot:'Generated with Harmonica Lab Tab Transcriber',
-    gridHint:'Click a note to add it to the tab',diap:'Tuning fork',legSum:'Colour legend',pinOn:'Pinned',pinOff:'Pin',pinTip:'Keep the grid always in view while you scroll',posLbl:'pos.',posTitle:'Position',posOrd:['1st','2nd','3rd'],scaleNone:'None',scaleMajor:'Major',scalePenta:'Pentatonic',scaleBlues:'Blues',scaleMinor:'Natural minor',scaleMixo:'Mixolydian',diapHint:'Tuning fork on: tap a note to hear it (it is not written in the tab)',diapPick:'Tap a note',
+    gridHint:'Click a note to add it to the tab',diap:'Tuning fork',legSum:'Colour legend',pinOn:'Pinned',pinOff:'Pin',pinTip:'Keep the grid always in view while you scroll',posLbl:'pos.',posTitle:'Position',spPinOff:'Pin',spPinOn:'Pinned',spPinTip:'Keep the track player at hand while you write the tab',socTitle:'Follow us',socSite:'Website',socAcad:'Academy',posOrd:['1st','2nd','3rd'],scaleNone:'None',scaleMajor:'Major',scalePenta:'Pentatonic',scaleBlues:'Blues',scaleMinor:'Natural minor',scaleMixo:'Mixolydian',diapHint:'Tuning fork on: tap a note to hear it (it is not written in the tab)',diapPick:'Tap a note',
     ytHist:'Your most used links',ytUses:'times',ytUse1:'time',ytRm:'Remove from list',chord:'Chord',chordOn:'Chord ON',addChord:'Add chord',cofTitle:'Circle of fifths',cofSub:'Tap a key to choose the harmonica. The highlighted key is the active one.',ytOr:'or',ytVol:'Volume',ytFixed:'This video only accepts fixed speeds: the closest one was chosen.',ytPh:'Paste a YouTube link here',ytGo:'Open',ytSpeed:'Speed',ytLoop:'A-B loop',ytBad:'Invalid link: paste the address of a YouTube video.',ytLoading:'Loading the video…',ytNet:'Cannot reach YouTube. Check your connection.',ytEmbed:'This video cannot be played outside YouTube (the uploader blocked it). Try another video or load the file.',ytGone:'Video not found or private.',ytNote:'With a YouTube link you get speed, A-B loop and 5-second jumps. Pitch, key detection and waveform only work when you load a file. When recording, the track is only captured through the speakers.',spTitle:'Track · Tempo, pitch and loop',spKeyOrig:'Track key',spKeyNow:'Key now',spKeyEst:'estimated, you can correct it',spKeyAnalyzing:'analysing…',spKeyMaj:'major',spKeyMin:'minor',spHarpTitle:'Suggested harmonica',spPos1:'1st position',spPos2:'2nd position (cross harp, blues)',spPos3:'3rd position (minor)',spUse:'Use',spInUse:'in use',spChoose:'Choose an audio file',spHint:'MP3, WAV, M4A and MP4 videos (only the audio is used). The track stays on your device: it is not uploaded to the internet.',spTempo:'Tempo',spPitch:'Pitch',spLoop:'Loop',spSnap:'Snap to semitone',spLoading:'Loading track…',spTapAgain:'if you hear nothing, press Play again',spErr:'This file can\'t be read. If it is a video, try an MP4 or export the audio as MP3.',recSync:'Sync',recSyncL:'◀ Harmonica earlier',recSyncR:'Harmonica later ▶',recSyncHint:'At the centre (0) the recording stays as it is. If the harmonica sounds late, move the slider left; if early, move it right. Bluetooth headphones usually need much more (250-600 ms).',recMix:'Include the track in the recording',recMixHint:'Use headphones, so the mic doesn\'t also pick up the track from the speakers.',recTitle:'Record audio',recStart:'Record',recStop:'Stop',recHint:'Play and record yourself: you can listen back and download the audio. Recordings stay here until you close or reload the page, so download them to keep them.',recTake:'Recording',recPrep:'Preparing MP3',recName:'Recording name',recDownload:'Download',recDelete:'Delete',recErr:'Microphone not available.',autoHint:'Auto mode: play and hold the note for at least 1–2 seconds to add it.',lng:'Long note',dual:'2 holes',addDual:'Add 2 holes',dualChip:'2 holes',oct:'Octave',addOct:'Add octave',octLow:'Low hole',octHigh:'High hole',octClosed:'Blocked by the tongue:',octSpan:'Choose two holes with at least one hole in between to block with the tongue.',trill:'Trill',addTrill:'Add trill',trillA:'Hole A',trillB:'Hole B',trillBlow:'Blow ↑',trillDraw:'Draw ↓',trillSame:'Choose two different holes for the trill.',dualSame:'Choose two different holes.'}
 };
 function t(k){return TX[lang][k]||k;}
@@ -1056,7 +1096,7 @@ function applyTx(){
   document.getElementById('subTitle').textContent=t('sub')+' '+currentKey.name;
   document.getElementById('keyLbl').textContent=t('key');setTimeout(fillTbHelp,0);document.getElementById('micStep').textContent=t('stepMic');
   document.getElementById('gridTitle').textContent=t('grid');
-  document.getElementById('gridHint').textContent=window.diapOn?t('diapHint'):t('gridHint');document.getElementById('diapLbl').textContent=t('diap');if(window.diapShow)diapShow();if(window.buildScaleSel)buildScaleSel();if(window.pinUI)pinUI();var _ls=document.getElementById('legSum');if(_ls)_ls.textContent=t('legSum');
+  document.getElementById('gridHint').textContent=window.diapOn?t('diapHint'):t('gridHint');document.getElementById('diapLbl').textContent=t('diap');if(window.diapShow)diapShow();if(window.buildScaleSel)buildScaleSel();if(window.pinUI)pinUI();if(window.spPinUI)spPinUI();if(window.socUI)socUI();var _ls=document.getElementById('legSum');if(_ls)_ls.textContent=t('legSum');
   document.getElementById('tabTitle').textContent=t('tab');
   document.getElementById('legBlow').textContent=t('legBlow');
   document.getElementById('legDraw').textContent=t('legDraw');
@@ -2014,6 +2054,33 @@ function togglePin(){
   if(gridPinned){var c=document.getElementById('gridCard'),r=c.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*0.5)c.scrollIntoView({block:'start',behavior:'smooth'});}
 }
 pinUI();
+/* Blocca il box Brano: su computer resta in cima alla colonna di destra, su telefono diventa una barra in fondo */
+var spPinned=false;try{spPinned=localStorage.getItem('hl_sp_pin')==='1';}catch(e){}
+var spPinRO=null;
+function spPinPad(){
+  var c=document.getElementById('spCard');if(!c)return;
+  var fixed=spPinned&&getComputedStyle(c).position==='fixed';
+  document.body.style.paddingBottom=fixed?(c.offsetHeight+24+(document.body.classList.contains('mt-pad')?74:0))+'px':'';
+}
+function spPinUI(){
+  var c=document.getElementById('spCard'),b=document.getElementById('spPinBtn'),l=document.getElementById('spPinLbl');if(!c||!b)return;
+  c.classList.toggle('pinned',spPinned);b.classList.toggle('active',spPinned);
+  l.textContent=spPinned?t('spPinOn'):t('spPinOff');b.title=t('spPinTip');
+  if(window.ResizeObserver&&!spPinRO){spPinRO=new ResizeObserver(spPinPad);spPinRO.observe(c);}
+  spPinPad();
+}
+function toggleSpPin(){
+  spPinned=!spPinned;try{localStorage.setItem('hl_sp_pin',spPinned?'1':'0');}catch(e){}
+  spPinUI();
+  if(!spPinned){var c=document.getElementById('spCard');c.scrollIntoView({block:'start',behavior:'smooth'});}
+}
+function socUI(){[['socTitle','socTitle'],['socSite','socSite'],['socAcad','socAcad']].forEach(function(x){var el=document.getElementById(x[0]);if(el)el.textContent=t(x[1]);});}
+(function(){
+  var pr=document.getElementById('spPitch');if(pr&&pr.closest('.sp-row'))pr.closest('.sp-row').classList.add('sp-pitchrow');
+  var vr=document.getElementById('ytVol');if(vr&&vr.closest('.sp-row'))vr.closest('.sp-row').classList.add('yt-volrow');
+  window.addEventListener('resize',spPinPad);
+  spPinUI();socUI();
+})();
 try{if(window.innerWidth>=700)document.getElementById('legDet').open=true;}catch(e){}
 
 var recMixNodes=null,recSyncMs=80,recSyncReady=false;
@@ -2416,14 +2483,14 @@ var miniTimer=null,tunerVisible=true;
 function syncMini(){
   var m=document.getElementById('miniTuner');if(!m)return;
   var show=listening&&window.matchMedia('(max-width:520px)').matches&&!tunerVisible;
-  m.classList.toggle('on',show);document.body.classList.toggle('mt-pad',show);if(!show)return;
+  m.classList.toggle('on',show);document.body.classList.toggle('mt-pad',show);if(window.spPinPad)spPinPad();if(!show)return;
   var pb=document.getElementById('pitchBig'),cf=document.getElementById('cFill');
   var n=document.getElementById('mtNote');n.textContent=pb.textContent;n.className='mt-note '+pb.className.replace('pitch-big','');
   var f=document.getElementById('mtFill');f.style.left=cf.style.left;f.style.width=cf.style.width;f.style.background=cf.style.background;
   document.getElementById('mtCt').textContent=document.getElementById('cLbl').textContent;
 }
 function startMini(){clearInterval(miniTimer);miniTimer=setInterval(syncMini,80);}
-function stopMini(){clearInterval(miniTimer);miniTimer=null;var m=document.getElementById('miniTuner');if(m)m.classList.remove('on');document.body.classList.remove('mt-pad');}
+function stopMini(){clearInterval(miniTimer);miniTimer=null;var m=document.getElementById('miniTuner');if(m)m.classList.remove('on');document.body.classList.remove('mt-pad');if(window.spPinPad)spPinPad();}
 var draftReady=false;
 function tabSideEffects(){
   var has=tabList.some(function(n){return n.type!=='newline'&&n.type!=='separator';});
