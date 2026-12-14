@@ -458,6 +458,16 @@ footer { font-family: var(--font-body) !important; }
 .hl-soc svg{width:18px;height:18px;flex:none}
 .hl-soc.acad{background:var(--cta);color:#111 !important;border-color:transparent;box-shadow:0 4px 14px rgba(185,143,46,.35),inset 0 1px 0 rgba(255,255,255,.5)}
 body.dark .hl-soc:not(.acad){border-color:var(--border)}
+.hl-trb{display:flex;align-items:center;gap:14px;max-width:720px;width:100%;margin:0 auto 16px;padding:14px 16px;border-radius:22px;border:1px solid rgba(191,140,58,.45);background:linear-gradient(135deg,rgba(191,140,58,.14),rgba(160,40,24,.06)),var(--glass);box-shadow:inset 0 1px 0 var(--glass-hi);text-decoration:none !important;color:var(--text) !important;transition:border-color .15s,transform .15s;box-sizing:border-box}
+.hl-trb:hover{border-color:var(--hl-gold);transform:translateY(-1px)}
+.hl-trb:focus-visible{outline:2px solid var(--hl-gold);outline-offset:3px}
+.hl-trb-ic{flex:none;width:44px;height:44px;border-radius:50%;background:#A02818;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(160,40,24,.3)}
+.hl-trb-ic svg{width:20px;height:20px;margin-left:2px}
+.hl-trb-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;font-family:'Montserrat',sans-serif;line-height:1.35}
+.hl-trb-txt b{font-weight:800;font-style:italic;font-size:.92rem}
+.hl-trb-txt span{font-size:.78rem;color:var(--muted)}
+.hl-trb-cta{flex:none;padding:10px 16px;border-radius:999px;background:var(--cta);color:#111;font-family:'Montserrat',sans-serif;font-weight:800;font-style:italic;font-size:.82rem;white-space:nowrap;box-shadow:0 4px 12px rgba(185,143,46,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+@media (max-width:560px){.hl-trb{flex-wrap:wrap}.hl-trb-txt{flex:1 1 calc(100% - 60px)}.hl-trb-cta{margin-left:58px}}
 .hl-acad{display:flex;align-items:center;gap:20px;padding:22px 24px !important;border:1px solid rgba(191,140,58,.45) !important;background:linear-gradient(135deg,rgba(191,140,58,.14),rgba(160,40,24,.06)),var(--glass) !important}
 .hl-acad img{width:110px;height:auto;flex:none}
 .hl-acad-txt{flex:1;min-width:0}
@@ -700,6 +710,12 @@ body:not(.light){--muted:#B0AA9F}
 </div>
 
 <!-- SELECTED NOTE + TONE -->
+<a class="hl-trb" id="trBanner" href="https://harmonicalab.github.io/#transcriber" target="_blank" rel="noopener">
+  <span class="hl-trb-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+  <span class="hl-trb-txt"><b data-i18n="trbTitle">Vuoi che la tablatura si scriva mentre suoni?</b><span data-i18n="trbText">Guarda l'HL Transcriber in azione: suoni, la nota si accende e finisce in tab.</span></span>
+  <span class="hl-trb-cta" data-i18n="trbCta">Guarda il video</span>
+</a>
+
 <div class="card">
   <div class="selected-note">
     <div class="note-display">
@@ -837,6 +853,9 @@ const I18N = {
     acadText:     'Con l\'abbonamento alla Harmonica Lab Academy hai lezioni riservate ogni settimana e le guide PDF "Primi passi sull\'armonica blues" e "Tongue Block Masterclass". Con HL Academy e HL Blues Academy anche il Tab Transcriber, per scrivere le tue tablature.',
     acadCta:      'Scopri l\'abbonamento',
     socTitle:     'Seguici',
+    trbTitle:     'Vuoi che la tablatura si scriva mentre suoni?',
+    trbText:      'Guarda l\'HL Transcriber in azione: suoni, la nota si accende e finisce in tab.',
+    trbCta:       'Guarda il video',
     socSite:      'Sito',
     socAcad:      'Academy',
     posOrd:       ['1ª','2ª','3ª'],
@@ -900,6 +919,9 @@ const I18N = {
     acadText:     'Join the Harmonica Lab Academy for members-only lessons every week and the PDF guides "First steps on blues harmonica" and "Tongue Block Masterclass". HL Academy and HL Blues Academy also include the Tab Transcriber, to write your own tabs.',
     acadCta:      'See the membership',
     socTitle:     'Follow us',
+    trbTitle:     'Want the tab to write itself while you play?',
+    trbText:      'Watch the HL Transcriber in action: you play, the note lights up and lands in the tab.',
+    trbCta:       'Watch the video',
     socSite:      'Website',
     socAcad:      'Academy',
     posOrd:       ['1st','2nd','3rd'],
