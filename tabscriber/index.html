@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Harmonica Lab Tab Transcriber</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../brand/icona/icona-hl-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../brand/icona/icona-hl-64.png">
+<link rel="icon" type="image/png" sizes="512x512" href="../brand/icona/icona-hl-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../brand/icona/icona-hl-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="HL Transcriber">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -70,7 +76,7 @@ body.dark #gridCard.pinned{background:rgba(17,17,17,.95) !important;box-shadow:0
 #gridCard.pinned .hbend{height:28px;font-size:.68rem}
 #gridCard.pinned .hole-num{height:22px}
 #gridCard.pinned .harp-row{margin-bottom:3px}
-#gridCard.pinned .harp-scroll{padding-bottom:2px}
+#gridCard.pinned .harp-scroll{padding:6px}
 .scale-sel{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
 .scale-sel .metro-btn{padding:6px 13px;font-size:.78rem}
 #scalePos{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;padding:4px 4px 4px 14px;margin:2px 0 10px;border-radius:999px;border:1px solid var(--glass-edge);background:var(--glass-in);box-shadow:inset 0 1px 0 var(--glass-hi)}
@@ -97,7 +103,7 @@ body.dark .diap-box{border-color:var(--border)}
 .harp-scroll.diap-mode .hcell,.harp-scroll.diap-mode .hbend:not(.empty){cursor:pointer}
 .diap-sel{outline:3px solid var(--hl-gold) !important;outline-offset:2px;transform:scale(1.06)}
 .grid-hint{font-size:.7rem;color:var(--muted);font-family:'Montserrat',sans-serif;margin-bottom:12px;text-align:center}
-.harp-scroll{overflow-x:auto;padding-bottom:8px}
+.harp-scroll{overflow-x:auto;padding:6px 6px 8px}
 .harp-row{display:flex;gap:5px;align-items:center;margin-bottom:5px}
 .harp-lbl{width:80px;min-width:80px;font-size:.63rem;color:var(--muted);text-align:right;padding-right:8px;font-family:'Montserrat',sans-serif}
 .harp-cells{display:flex;gap:5px;flex:1}
