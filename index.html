@@ -239,6 +239,13 @@
   .scale-btn { padding: 6px 13px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--surface2); color: var(--muted); font-family: 'Montserrat', monospace; font-size: 0.75rem; cursor: pointer; transition: all 0.15s; }
   .scale-btn:hover { border-color: var(--accent); color: var(--text); }
   .scale-btn.active { border-color: var(--accent); background: rgba(232,200,74,0.15); color: var(--accent); }
+  
+#scalePos{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;padding:4px 4px 4px 14px;margin:2px 0 10px;border-radius:999px;border:1px solid var(--glass-edge);background:var(--glass-in);box-shadow:inset 0 1px 0 var(--glass-hi)}
+  #scalePos[hidden]{display:none}
+  #scalePos .pos-lbl{font-family:'Montserrat',sans-serif;font-size:.68rem;font-weight:800;font-style:italic;color:var(--muted);margin-right:6px}
+  html body #scalePos .scale-btn{background:transparent !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;border-color:transparent !important;box-shadow:none !important;padding:5px 12px;font-size:.74rem;min-height:0}
+  html body #scalePos .scale-btn.active{background:#A02818 !important;color:#fff !important;box-shadow:0 3px 10px rgba(160,40,24,.3) !important}
+  
   .scale-legend { font-size: 0.68rem; color: var(--muted); margin-bottom: 10px; min-height: 1em; }
 
   /* ── SELECTED NOTE ── */
@@ -650,6 +657,7 @@ body:not(.light){--muted:#B0AA9F}
 <div class="card">
   <h2 class="section-label" data-i18n="noteTitle">Note — Clicca per selezionare e ascoltare</h2>
   <div class="scale-selector" id="scaleSelector"></div>
+  <div class="scale-selector" id="scalePos" hidden></div>
   <div class="scale-legend" id="scaleLegend"></div>
   <div class="chart-wrap">
     <table class="note-chart" id="noteChart">
@@ -789,6 +797,9 @@ const I18N = {
     scaleBlues:   'Blues',
     scaleMinor:   'Minore nat.',
     scaleMixo:    'Mixolydian',
+    posLbl:       'pos.',
+    posTitle:     'Posizione',
+    posOrd:       ['1ª','2ª','3ª'],
     rowBlowB2:    '▲ Bend 2',
     rowBlowB1:    '▲ Bend 1',
     rowBlow:      '▲ Soffiata',
@@ -843,6 +854,9 @@ const I18N = {
     scaleBlues:   'Blues',
     scaleMinor:   'Natural minor',
     scaleMixo:    'Mixolydian',
+    posLbl:       'pos.',
+    posTitle:     'Position',
+    posOrd:       ['1st','2nd','3rd'],
     rowBlowB2:    '▲ Bend 2',
     rowBlowB1:    '▲ Bend 1',
     rowBlow:      '▲ Blow',
@@ -879,6 +893,7 @@ function setLang(l) {
   var sp=document.getElementById('subPre'); if (sp) sp.textContent = t('subtitle');
   // Rebuild dynamic sections
   buildScaleSelector();
+  if (typeof refreshScaleLegend === 'function') refreshScaleLegend();
   buildChart();
   buildLevels();
   // Update mic button text
@@ -1608,18 +1623,41 @@ function buildScaleSelector() {
   });
 }
 
+// Posizione della scala: 1ª = tonalità dell'armonica, 2ª (cross harp) = +7 semitoni, 3ª = +2
+var curPos = 1;
+var POS_OFF = [0,7,2];
+function scaleRootPc() {
+  return (((currentOffset + (currentScale ? POS_OFF[curPos-1] : 0)) % 12) + 12) % 12;
+}
+function buildPosSelector() {
+  const c=document.getElementById('scalePos'); if(!c) return;
+  c.innerHTML=''; c.hidden=!currentScale; c.style.display=c.hidden?'none':'';
+  if(c.hidden) return;
+  const pl=document.createElement('span'); pl.className='pos-lbl'; pl.textContent=t('posTitle'); c.appendChild(pl);
+  t('posOrd').forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='scale-btn'+(curPos===i+1?' active':'');
+    b.setAttribute('aria-pressed',curPos===i+1?'true':'false');
+    b.textContent=o+' '+t('posLbl');
+    b.addEventListener('click',()=>{ curPos=i+1; updateScaleHighlight(); refreshScaleLegend(); });
+    c.appendChild(b);
+  });
+}
+
 function refreshScaleLegend(scaleName) {
   const leg=document.getElementById('scaleLegend');
+  buildPosSelector();
   if(!currentScale){leg.textContent='';return;}
-  const root=((currentOffset%12)+12)%12;
+  if(!scaleName){ const sc=SCALES.find(x=>x.intervals===currentScale); scaleName=sc?t(sc.key):''; }
+  const root=scaleRootPc();
   const notes=currentScale.map(i=>FLAT_NAMES[(root+i)%12]);
-  leg.textContent=(scaleName||'')+': '+notes.join(' — ');
+  leg.textContent=scaleName+' '+FLAT_NAMES[root]+' · '+t('posOrd')[curPos-1]+' '+t('posLbl')+': '+notes.join(' — ');
 }
 
 function updateScaleHighlight() {
   document.querySelectorAll('.cell-btn').forEach(b=>b.classList.remove('in-scale'));
   if(!currentScale) return;
-  const root=((currentOffset%12)+12)%12;
+  const root=scaleRootPc();
   const scaleSet=new Set(currentScale.map(i=>(root+i)%12));
   document.querySelectorAll('.cell-btn:not(.empty)').forEach(btn=>{
     const midi=parseInt(btn.dataset.midi);
