@@ -784,7 +784,7 @@ body:not(.light){--muted:#B0AA9F}
     </div>
     <div class="metro-time-wrap" style="margin-top:10px">
       <span class="metro-time-label" data-i18n="metroSnd">Suono:</span>
-      <div class="metro-time-btns"><button class="metro-time-btn" type="button" data-snd="click" onclick="setMetroSound('click')">Click</button><button class="metro-time-btn" type="button" data-snd="wood" onclick="setMetroSound('wood')" data-i18n="sndWood">Legno</button></div>
+      <div class="metro-time-btns"><button class="metro-time-btn" type="button" data-snd="click" onclick="setMetroSound('click')">Studio</button><button class="metro-time-btn" type="button" data-snd="wood" onclick="setMetroSound('wood')" data-i18n="sndWood">Legno</button></div>
     </div>
     <div class="metro-time-wrap metro-vol" style="margin-top:10px">
       <span class="metro-time-label" data-i18n="metroVolL">Volume:</span>
@@ -1012,6 +1012,7 @@ const KEYS = [
   {name:'E',  offset: 4, flat:false},
   {name:'F',  offset: 5, flat:true },
   {name:'F#', offset: 6, flat:false},
+  {name:'Dm nat.', offset: 2, flat:true, tuning:'nm'},
 ];
 
 const BASE = [
@@ -1027,12 +1028,27 @@ const BASE = [
   {n:10, blow:96, draw:93, drawBends:[],          blowBends:[95,94] },
 ];
 
+// Minore naturale (stessa accordatura del Transcriber), scritta con radice C come BASE
+const BASE_NM = [
+  {n:1,  blow:60, draw:62, drawBends:[61],      blowBends:[]      },
+  {n:2,  blow:63, draw:67, drawBends:[66,65,64], blowBends:[]      },
+  {n:3,  blow:67, draw:70, drawBends:[69,68],    blowBends:[]      },
+  {n:4,  blow:72, draw:74, drawBends:[73],       blowBends:[]      },
+  {n:5,  blow:75, draw:77, drawBends:[76],       blowBends:[]      },
+  {n:6,  blow:79, draw:81, drawBends:[80],       blowBends:[]      },
+  {n:7,  blow:84, draw:82, drawBends:[],         blowBends:[83]    },
+  {n:8,  blow:87, draw:86, drawBends:[],         blowBends:[]      },
+  {n:9,  blow:91, draw:89, drawBends:[],         blowBends:[90]    },
+  {n:10, blow:96, draw:93, drawBends:[],         blowBends:[95,94] },
+];
+
 let currentOffset = 0;
+let currentKeyObj = KEYS.find(k => k.name === 'C');
 let selectedMidi  = null;
 let currentScale  = null;
 
 function getHoles() {
-  return BASE.map(h => ({
+  return (currentKeyObj.tuning === 'nm' ? BASE_NM : BASE).map(h => ({
     n: h.n,
     blow:      h.blow + currentOffset,
     draw:      h.draw + currentOffset,
@@ -1054,7 +1070,7 @@ function buildKeySelector() {
     b.addEventListener('click', () => {
       document.querySelectorAll('.key-btn').forEach(x=>x.classList.remove('active'));
       b.classList.add('active');
-      currentOffset = k.offset;
+      currentOffset = k.offset; currentKeyObj = k;
       document.getElementById('keyLabel').textContent = k.name;
       selectedMidi = null;
       document.getElementById('selectedNoteName').textContent = '—';
@@ -1397,13 +1413,46 @@ function detectPitch() {
     let rms=0; for(let i=0;i<buf.length;i++) rms+=buf[i]*buf[i]; rms=Math.sqrt(rms/buf.length);
     const lf=document.getElementById('lvlFill'); if(lf) lf.style.width=lvlPct(rms)+'%';
     if(rms<sensThreshold()){ resetMeter(); statusText.textContent=t('micPlay'); pitchHistory.push(null); if(pitchHistory.length>HISTORY_LEN) pitchHistory.shift(); drawHistory(); }
-    else { const f=autoCorrelate(buf,audioCtx.sampleRate); if(f>50&&f<2000) updateMeter(f); }
+    else { const f=autoCorrelate(buf,audioCtx.sampleRate); if(f>50&&f<3300) updateMeter(f); }
     pitchRafId=requestAnimationFrame(loop);
   }
   loop();
 }
 
-function autoCorrelate(buf,sr) {
+/* Note acute (fori 7-10): il periodo dura pochi campioni e cade "tra" un campione e l'altro, quindi il
+   rilevatore può scegliere un periodo 2, 3 o 4 volte più lungo (nota un'ottava o più sotto). Qui si ricalcola
+   la somiglianza anche ai ritardi frazionari e, se regge, si tiene il periodo più corto. Vale solo sopra 900 Hz. */
+var FH_TAPS=null;
+function fhTaps(){
+  if(FH_TAPS)return FH_TAPS;FH_TAPS=[];
+  for(var q=0;q<20;q++){var fr=q/20,c=new Float32Array(16);
+    for(var i=0;i<16;i++){var x=i-7-fr,w=0.5+0.5*Math.cos(Math.PI*x/8.5);c[i]=(Math.abs(x)<1e-6?1:Math.sin(Math.PI*x)/(Math.PI*x))*w;}
+    FH_TAPS.push(c);}
+  return FH_TAPS;
+}
+function fhDiff(buf,lag20){
+  var c=fhTaps()[lag20%20],L=Math.floor(lag20/20),n=Math.min(512,buf.length-L-16),d=0,e=0;
+  for(var j=0;j<n;j++){var b=0,o=j+L;for(var i=0;i<16;i++)b+=buf[o+i]*c[i];var a=buf[j+7],z=a-b;d+=z*z;e+=a*a+b*b;}
+  return e>0?d/e:1;
+}
+function fhBest(buf,T){
+  var lo=Math.max(20,Math.round((T-0.8)*20)),hi=Math.round((T+0.8)*20),bd=9,bl=lo,v;
+  for(var l=lo;l<=hi;l+=2){v=fhDiff(buf,l);if(v<bd){bd=v;bl=l;}}
+  for(var s=-1;s<=1;s+=2){v=fhDiff(buf,bl+s);if(v<bd){bd=v;bl+=s;break;}}
+  var y1=fhDiff(buf,bl-1),y3=fhDiff(buf,bl+1),dn=y1+y3-2*bd;
+  return{T:(bl+(dn>0?Math.max(-0.5,Math.min(0.5,(y1-y3)/(2*dn))):0))/20,d:bd};
+}
+function fixHigh(buf,sr,f){
+  if(!(f>0)||f*4<900)return f;
+  var base=fhBest(buf,sr/f);
+  for(var k=4;k>=2;k--){
+    if(f*k<900||f*k>3300)continue;
+    var r=fhBest(buf,sr/f/k);if(r.d<0.03+1.5*Math.min(base.d,0.05))return sr/r.T;
+  }
+  return f>=900&&base.d<0.1?sr/base.T:f;
+}
+function autoCorrelate(buf,sr) { return fixHigh(buf,sr,autoCorrelateRaw(buf,sr)); }
+function autoCorrelateRaw(buf,sr) {
   const SIZE=buf.length; let rms=0;
   for(let i=0;i<SIZE;i++) rms+=buf[i]*buf[i]; rms=Math.sqrt(rms/SIZE);
   if(rms<sensThreshold()) return -1;
@@ -1593,9 +1642,9 @@ function buildMetroBeats() {
   const wrap=document.getElementById('metroBeats'); wrap.innerHTML='';
   for(let i=0;i<metroBeats;i++){const d=document.createElement('div');d.className='metro-beat';d.textContent=i+1;wrap.appendChild(d);}
 }
-function playClick(isAccent) {
+function playClick(isAccent,when) {
   const ctx=getMetroCtx();if(ctx.state==='suspended'&&ctx.resume)ctx.resume();
-  loudClick(ctx,isAccent?1050:750,isAccent?0.9:0.55);
+  loudClick(ctx,isAccent?1050:750,isAccent?0.9:0.55,when);
 }
 // Metronomo più forte: onda più ricca, attacco tenuto e compressore con guadagno (il volume percepito sale molto senza distorcere)
 function metroOut(ctx){
@@ -1616,44 +1665,71 @@ function updMetroUI(){
 function metroPreview(){if(!metroRunning){playClick(true);}}
 function setMetroSound(s){metroSound=s;try{localStorage.setItem('hl_metro_snd',s);}catch(e){}updMetroUI();metroPreview();}
 function setMetroVol(v,prev){metroVol=Math.max(0,Math.min(100,parseInt(v,10)||0));try{localStorage.setItem('hl_metro_vol',metroVol);}catch(e){}var c=getMetroCtx();if(c._hlVol)c._hlVol.gain.value=metroVolGain();updMetroUI();if(prev)metroPreview();}
-function woodClick(ctx,freq,vol){
-  var t=ctx.currentTime,out=metroOut(ctx),sr=ctx.sampleRate,len=Math.floor(sr*0.08),buf=ctx.createBuffer(1,len,sr),d=buf.getChannelData(0);
+function woodClick(ctx,freq,vol,t){
+  var out=metroOut(ctx),sr=ctx.sampleRate,len=Math.floor(sr*0.08),buf=ctx.createBuffer(1,len,sr),d=buf.getChannelData(0);
   for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(sr*0.015));
   var wg=ctx.createGain();wg.gain.value=3.5;wg.connect(out);
   var src=ctx.createBufferSource();src.buffer=buf;var bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=freq*1.7;bp.Q.value=4;
   var gn=ctx.createGain();gn.gain.value=vol*2.4;src.connect(bp);bp.connect(gn);gn.connect(wg);
   var o=ctx.createOscillator();o.type='triangle';o.frequency.setValueAtTime(freq*1.35,t);o.frequency.exponentialRampToValueAtTime(freq*1.1,t+0.03);
   var og=ctx.createGain();og.gain.setValueAtTime(0.0001,t);og.gain.linearRampToValueAtTime(vol,t+0.001);og.gain.setValueAtTime(vol,t+0.012);og.gain.exponentialRampToValueAtTime(0.0005,t+0.08);
-  o.connect(og);og.connect(wg);src.start(t);o.start(t);o.stop(t+0.09);
+  o.connect(og);og.connect(wg);src.start(t);o.start(t);o.stop(t+0.09);metroNodes.push({n:src,t:t},{n:o,t:t});
 }
-function loudClick(ctx,freq,vol){if(metroSound==='wood'){woodClick(ctx,freq,vol);return;}clickTone(ctx,freq,vol);}
+function loudClick(ctx,freq,vol,when){var tm=when||ctx.currentTime;if(metroSound==='wood')woodClick(ctx,freq,vol,tm);else studioClick(ctx,freq,vol,tm);}
 (function(){var sl=document.getElementById('metroVol');if(sl){sl.addEventListener('input',function(){setMetroVol(sl.value,false);});sl.addEventListener('change',function(){setMetroVol(sl.value,true);});}updMetroUI();})();
-function clickTone(ctx,freq,vol){
-  var t=ctx.currentTime,out=metroOut(ctx),g=ctx.createGain(),lp=ctx.createBiquadFilter();
-  lp.type='lowpass';lp.frequency.value=5200;lp.connect(g);g.connect(out);
-  var o1=ctx.createOscillator();o1.type='square';o1.frequency.value=freq;
-  var o2=ctx.createOscillator();o2.type='triangle';o2.frequency.value=freq*2;
-  var g2=ctx.createGain();g2.gain.value=0.5;o1.connect(lp);o2.connect(g2);g2.connect(lp);
-  g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(vol,t+0.002);g.gain.setValueAtTime(vol,t+0.03);g.gain.exponentialRampToValueAtTime(0.0005,t+0.11);
-  o1.start(t);o2.start(t);o1.stop(t+0.12);o2.stop(t+0.12);
+/* Suono "Studio": click secco da registrazione, calcolato una volta per tipo di colpo */
+var studioBuf={};
+function studioHit(acc,sr){
+  var M=acc?[[2100,1,.011],[4200,.35,.006],[1050,.35,.016]]:[[1400,1,.010],[2800,.3,.005],[700,.3,.014]],nz=acc?.25:.2;
+  var len=Math.floor(sr*.12),d=new Float32Array(len),seed=7,px=0,py=0,pk=0,i,k;
+  for(i=0;i<len;i++){
+    var t=i/sr,v=0;
+    for(k=0;k<3;k++)v+=M[k][1]*Math.sin(2*Math.PI*M[k][0]*t)*Math.exp(-t/M[k][2]);
+    seed=(seed*16807)%2147483647;var w=seed/1073741823.5-1;py=.6*(py+w-px);px=w;
+    v+=nz*py*Math.exp(-t/.0015);d[i]=v*Math.min(1,t/.0004);pk=Math.max(pk,Math.abs(d[i]));
+  }
+  for(i=0;i<len;i++)d[i]*=(acc?.9:.55)/pk*Math.min(1,(len-i)/(sr*.02));
+  return d;
+}
+function studioClick(ctx,freq,vol,when){
+  var acc=freq>850,key=(acc?'a':'n')+ctx.sampleRate;metroOut(ctx);
+  if(!studioBuf[key]){var d=studioHit(acc,ctx.sampleRate);studioBuf[key]=ctx.createBuffer(1,d.length,ctx.sampleRate);studioBuf[key].getChannelData(0).set(d);}
+  var s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=studioBuf[key];g.gain.value=Math.min(1,vol/(acc?.9:.455));
+  s.connect(g);g.connect(ctx._hlVol);s.start(when);metroNodes.push({n:s,t:when});
 }
 
-function metroTick() {
+function metroShow(i) {
   const beats=document.querySelectorAll('.metro-beat');
   beats.forEach(b=>b.classList.remove('active-accent','active-normal'));
-  beats[metroCurrent].classList.add(metroCurrent===0?'active-accent':'active-normal');
-  playClick(metroCurrent===0);metroCurrent=(metroCurrent+1)%metroBeats;
+  if(beats[i]) beats[i].classList.add(i===0?'active-accent':'active-normal');
 }
-function startMetro(){metroCurrent=0;const iv=(60/metroBpm)*1000;metroTick();metroTimerId=setInterval(metroTick,iv);}
-function stopMetro(){clearInterval(metroTimerId);metroTimerId=null;document.querySelectorAll('.metro-beat').forEach(b=>b.classList.remove('active-accent','active-normal'));}
+/* Battito sull'orologio audio: i colpi si programmano un po' prima, così il tempo non balla se la pagina è occupata */
+var metroNext=0,metroNodes=[],metroVis=[];
+function metroSched(){
+  var ctx=getMetroCtx(),now=ctx.currentTime,per=60/metroBpm,ahead=document.hidden?1.6:0.15;
+  metroNodes=metroNodes.filter(function(x){return x.t>now-0.2;});
+  while(metroNext<now-0.02){metroNext+=per;metroCurrent=(metroCurrent+1)%metroBeats;} /* colpi persi: si saltano, il tempo resta in griglia */
+  while(metroNext<now+ahead){
+    playClick(metroCurrent===0,metroNext);
+    metroVis.push(setTimeout(metroShow,Math.max(0,(metroNext-now)*1000),metroCurrent));if(metroVis.length>40)metroVis.splice(0,20);
+    metroNext+=per;metroCurrent=(metroCurrent+1)%metroBeats;
+  }
+}
+function startMetro(){metroCurrent=0;metroNext=getMetroCtx().currentTime+0.06;metroSched();metroTimerId=setInterval(metroSched,25);}
+function stopMetro(){
+  clearInterval(metroTimerId);metroTimerId=null;metroVis.forEach(clearTimeout);metroVis=[];
+  metroNodes.forEach(function(x){try{x.n.stop();}catch(e){}});metroNodes=[];
+  document.querySelectorAll('.metro-beat').forEach(b=>b.classList.remove('active-accent','active-normal'));
+}
+document.addEventListener('visibilitychange',function(){if(metroRunning)metroSched();});
 
 document.getElementById('metroStart').addEventListener('click',()=>{
   const btn=document.getElementById('metroStart'); metroRunning=!metroRunning;
   if(metroRunning){startMetro();btn.classList.add('running');btn.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg> Stop';}
   else{stopMetro();btn.classList.remove('running');btn.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M8 5v14l11-7z"/></svg> Start';}
 });
-document.getElementById('bpmDown').addEventListener('click',()=>{metroBpm=Math.max(20,metroBpm-1);document.getElementById('bpmValue').textContent=metroBpm;if(metroRunning){stopMetro();startMetro();}});
-document.getElementById('bpmUp').addEventListener('click',()=>{metroBpm=Math.min(300,metroBpm+1);document.getElementById('bpmValue').textContent=metroBpm;if(metroRunning){stopMetro();startMetro();}});
+document.getElementById('bpmDown').addEventListener('click',()=>{metroBpm=Math.max(20,metroBpm-1);document.getElementById('bpmValue').textContent=metroBpm;});
+document.getElementById('bpmUp').addEventListener('click',()=>{metroBpm=Math.min(300,metroBpm+1);document.getElementById('bpmValue').textContent=metroBpm;});
 
 function setupLongPress(id,fn){
   const btn=document.getElementById(id);let iv=null;
@@ -1661,8 +1737,8 @@ function setupLongPress(id,fn){
   btn.addEventListener('mousedown',go);btn.addEventListener('touchstart',go,{passive:true});
   btn.addEventListener('mouseup',stop);btn.addEventListener('mouseleave',stop);btn.addEventListener('touchend',stop);
 }
-setupLongPress('bpmDown',()=>{metroBpm=Math.max(20,metroBpm-1);document.getElementById('bpmValue').textContent=metroBpm;if(metroRunning){stopMetro();startMetro();}});
-setupLongPress('bpmUp',()=>{metroBpm=Math.min(300,metroBpm+1);document.getElementById('bpmValue').textContent=metroBpm;if(metroRunning){stopMetro();startMetro();}});
+setupLongPress('bpmDown',()=>{metroBpm=Math.max(20,metroBpm-1);document.getElementById('bpmValue').textContent=metroBpm;});
+setupLongPress('bpmUp',()=>{metroBpm=Math.min(300,metroBpm+1);document.getElementById('bpmValue').textContent=metroBpm;});
 document.querySelectorAll('#metroTimeSig .metro-time-btn').forEach(btn=>{
   btn.addEventListener('click',()=>{
     document.querySelectorAll('#metroTimeSig .metro-time-btn').forEach(b=>b.classList.remove('active'));
@@ -1782,7 +1858,7 @@ function buildCOF() {
     const x1i=cx+r2*Math.cos(angle), y1i=cy+r2*Math.sin(angle);
     const x2i=cx+r2*Math.cos(nextAngle), y2i=cy+r2*Math.sin(nextAngle);
 
-    const activeIdx = cofIndexOf(KEYS.find(k=>k.offset===currentOffset)?.name || 'C');
+    const activeIdx = cofIndexOf(currentKeyObj.name);
     const isActive = i === activeIdx;
 
     // segment path
@@ -1843,7 +1919,7 @@ function buildCOF() {
   svg.appendChild(circle);
 
   // center text
-  const activeKey = KEYS.find(k=>k.offset===currentOffset)?.name || 'C';
+  const activeKey = currentKeyObj.name;
   const ct=document.createElementNS('http://www.w3.org/2000/svg','text');
   ct.setAttribute('x',cx); ct.setAttribute('y',cy-8);
   ct.setAttribute('text-anchor','middle'); ct.setAttribute('dominant-baseline','middle');
@@ -1872,7 +1948,7 @@ function getRelativeMinor(major) {
 function selectCOFKey(keyName) {
   const k = KEYS.find(x=>x.name===keyName);
   if (!k) return;
-  currentOffset = k.offset;
+  currentOffset = k.offset; currentKeyObj = k;
   // sync key selector buttons
   document.querySelectorAll('.key-btn').forEach(b=>{
     b.classList.toggle('active', b.textContent===keyName);
@@ -1891,7 +1967,7 @@ function selectCOFKey(keyName) {
 function updateCOFInfo(keyName) {
   const info = document.getElementById('cofInfo');
   const idx  = cofIndexOf(keyName);
-  if (idx < 0) return;
+  if (idx < 0) { info.innerHTML = ''; return; }
 
   // 2nd position = song key one step clockwise
   const pos2  = COF_KEYS[(idx+1)%12];
