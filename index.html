@@ -624,6 +624,27 @@ body:not(.light){--muted:#B0AA9F}
  .mt-stop span{width:12px;height:12px;border-radius:2px;background:#fff}
  body.mt-pad{padding-bottom:80px}
 }
+/* ── overblow e overdraw (v1.7) ── */
+.ob-row{display:flex;justify-content:flex-end;margin:2px 6px 6px}
+.ob-btn{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--glass-edge);background:var(--glass-in);color:var(--muted);font:italic 800 .75rem 'Montserrat',sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 var(--glass-hi),0 2px 8px rgba(0,0,0,.05);transition:color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.ob-btn:active{transform:scale(.97)}
+.ob-btn:focus-visible{outline:2px solid var(--hl-gold);outline-offset:2px}
+.ob-sw{position:relative;flex:none;width:34px;height:20px;border-radius:999px;background:rgba(128,120,108,.38);transition:background .16s ease}
+.ob-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ob-btn[aria-pressed="true"]{color:var(--text)}
+.ob-btn[aria-pressed="true"] .ob-sw{background:#7420C2}
+.ob-btn[aria-pressed="true"] .ob-sw::after{transform:translateX(14px)}
+body .cell-btn.overblow{color:#C291F5;border-color:rgba(194,145,245,.45);background:rgba(194,145,245,.10)}
+body .cell-btn.overdraw{color:#7CC4EE;border-color:rgba(124,196,238,.45);background:rgba(124,196,238,.10)}
+body.light .cell-btn.overblow{color:#7420C2;border-color:rgba(130,40,210,.42);background:rgba(130,40,210,.10)}
+body.light .cell-btn.overdraw{color:#0F5E92;border-color:rgba(21,111,166,.42);background:rgba(21,111,166,.10)}
+body .cell-btn.overblow.active{background:rgba(130,40,210,.26);border-color:#8A3AD8;box-shadow:0 0 10px rgba(130,40,210,.35)}
+body .cell-btn.overdraw.active{background:rgba(21,111,166,.26);border-color:#1F86C4;box-shadow:0 0 10px rgba(21,111,166,.35)}
+.cell-btn.overblow.in-scale{outline-color:#7420C2}.cell-btn.overdraw.in-scale{outline-color:#156FA6}
+.leg-dot.overblow{border-color:#8A3AD8;background:rgba(130,40,210,.15)}.leg-dot.overdraw{border-color:#1F86C4;background:rgba(21,111,166,.15)}
+.chart-legend .leg-ob[hidden]{display:none}
+.chart-legend{flex-wrap:wrap;gap:6px 16px}.chart-legend span{white-space:nowrap}
+@media (max-width:560px){.ob-btn{min-height:40px}.note-chart td.row-label.over{font-size:.54rem !important;overflow-wrap:normal;letter-spacing:-.01em}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important}}
 
 /* Riga dei fori come il pettine di un'armonica vera (come sul sito) */
@@ -637,7 +658,7 @@ body:not(.light){--muted:#B0AA9F}
 <body class="light">
 
 <div class="top-bar">
-  <div class="version-badge">v1.6</div>
+  <div class="version-badge">v1.7</div>
   <div class="toggle-pill">
     <button id="langIt" class="active" onclick="setLang('it')">IT</button>
     <button id="langEn" onclick="setLang('en')">EN</button>
@@ -701,6 +722,7 @@ body:not(.light){--muted:#B0AA9F}
   <div class="scale-selector" id="scaleSelector"></div>
   <div class="scale-selector" id="scalePos" hidden></div>
   <div class="scale-legend" id="scaleLegend"></div>
+  <div class="ob-row"><button type="button" class="ob-btn" id="obBtn" aria-pressed="false" aria-controls="noteChart"><span class="ob-sw" aria-hidden="true"></span><span data-i18n="obToggle">Overblow e overdraw</span></button></div>
   <div class="chart-wrap">
     <table class="note-chart" id="noteChart">
       <colgroup id="chartCols"></colgroup>
@@ -713,6 +735,8 @@ body:not(.light){--muted:#B0AA9F}
     <span><div class="leg-dot bend1"></div> <span>Bend 1 semitono</span></span>
     <span><div class="leg-dot bend2"></div> <span>Bend 2 semitoni</span></span>
     <span><div class="leg-dot bend3"></div> <span>Bend 3 semitoni</span></span>
+    <span class="leg-ob" hidden><div class="leg-dot overblow"></div> <span>Overblow</span></span>
+    <span class="leg-ob" hidden><div class="leg-dot overdraw"></div> <span>Overdraw</span></span>
   </div>
 </div>
 
@@ -866,6 +890,9 @@ const I18N = {
     socSite:      'Sito',
     socAcad:      'Academy',
     posOrd:       ['1ª','2ª','3ª'],
+    obToggle:     'Overblow e overdraw',
+    rowOB:        '▲ Overblow',
+    rowOD:        '▼ Overdraw',
     rowBlowB2:    '▲ Bend 2',
     rowBlowB1:    '▲ Bend 1',
     rowBlow:      '▲ Soffiata',
@@ -932,6 +959,9 @@ const I18N = {
     socSite:      'Website',
     socAcad:      'Academy',
     posOrd:       ['1st','2nd','3rd'],
+    obToggle:     'Overblow and overdraw',
+    rowOB:        '▲ Overblow',
+    rowOD:        '▼ Overdraw',
     rowBlowB2:    '▲ Bend 2',
     rowBlowB1:    '▲ Bend 1',
     rowBlow:      '▲ Blow',
@@ -1042,6 +1072,11 @@ const BASE_NM = [
   {n:10, blow:96, draw:93, drawBends:[],         blowBends:[95,94] },
 ];
 
+// Overblow (mezzo tono sopra l'aspirato) e overdraw (mezzo tono sopra il soffiato): stesse note del Transcriber
+const OVER    = { ob:{1:63,4:75,5:78,6:82}, od:{7:85,9:92,10:97} };
+const OVER_NM = { ob:{3:71,5:78},           od:{7:85,8:88,9:92,10:97} };
+let showOver = false;   // spento all'apertura
+
 let currentOffset = 0;
 let currentKeyObj = KEYS.find(k => k.name === 'C');
 let selectedMidi  = null;
@@ -1054,6 +1089,7 @@ function getHoles() {
     draw:      h.draw + currentOffset,
     drawBends: h.drawBends.map(m => m+currentOffset),
     blowBends: h.blowBends.map(m => m+currentOffset),
+    over:      (o => ({ ob: o.ob[h.n] ? o.ob[h.n]+currentOffset : null, od: o.od[h.n] ? o.od[h.n]+currentOffset : null }))(currentKeyObj.tuning === 'nm' ? OVER_NM : OVER),
   }));
 }
 
@@ -1105,6 +1141,7 @@ function buildChart() {
   });
 
   const ROWS_TOP = [
+    ...(showOver ? [{labelKey:'rowOB', type:'overblow', get:h=>h.over.ob}] : []),
     {labelKey:'rowBlowB2', type:'bend2', get:h=>h.blowBends[1]??null},
     {labelKey:'rowBlowB1', type:'bend1', get:h=>h.blowBends[0]??null},
     {labelKey:'rowBlow',   type:'blow',  get:h=>h.blow},
@@ -1114,6 +1151,7 @@ function buildChart() {
     {labelKey:'rowDrawB1', type:'bend1', get:h=>h.drawBends[0]??null},
     {labelKey:'rowDrawB2', type:'bend2', get:h=>h.drawBends[1]??null},
     {labelKey:'rowDrawB3', type:'bend3', get:h=>h.drawBends[2]??null},
+    ...(showOver ? [{labelKey:'rowOD', type:'overdraw', get:h=>h.over.od}] : []),
   ];
 
   function makeRow(row) {
@@ -1121,7 +1159,7 @@ function buildChart() {
     if (vals.every(v => v === null)) return;
     const tr  = document.createElement('tr');
     const tdL = document.createElement('td');
-    tdL.className = 'row-label';
+    tdL.className = 'row-label' + (/^over/.test(row.type) ? ' over' : '');
     tdL.textContent = t(row.labelKey);
     tr.appendChild(tdL);
     holes.forEach((h, i) => {
@@ -1178,6 +1216,22 @@ function buildChart() {
 
   if (typeof updateScaleHighlight === 'function') updateScaleHighlight();
 }
+
+// Pulsante overblow/overdraw
+document.getElementById('obBtn').addEventListener('click', function () {
+  showOver = !showOver;
+  this.setAttribute('aria-pressed', showOver ? 'true' : 'false');
+  document.querySelectorAll('.leg-ob').forEach(e => { e.hidden = !showOver; });
+  const a = document.querySelector('.cell-btn.active');
+  if (!showOver && a && /over(blow|draw)/.test(a.className)) {   // la nota scelta sparisce: azzera il Diapason
+    selectedMidi = null;
+    document.getElementById('selectedNoteName').textContent = '—';
+    document.getElementById('selectedFreq').textContent = '— Hz';
+    document.getElementById('toneBtn').disabled = true;
+    stopTone();
+  }
+  buildChart();
+});
 
 // ═══════════════════════════════════════
 //  SELECT NOTE
