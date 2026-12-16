@@ -1186,15 +1186,8 @@ var BASE_BB2  =[null,null,null,null,null,null,null,null,null,34]; // foro 10: Bb
 // ── Overbend offsets, null = foro senza overbend ──
 // Overblow: fori 1,4,5,6 → Eb,Eb,Gb,Bb in C (offset +3,+15,+18,+22)
 var BASE_OB=[3,null,null,15,18,22,null,null,null,null];
-// Overdraw: fori 7,9,10 → Db,Ab,Db in C (offset +13,+20,+25... ma:)
-// foro 7 draw=B(off23), OD=Db(off25)? No: in C draw7=B4=71, OD7=Db5=73, off=73-60=13
-// foro 9 draw=F(off29), OD=Ab(off32)? In C draw9=F5=77, OD9=Ab5=80, off=80-60=20 ✓
-// foro10 draw=A(off33), OD=Db(off37)? In C draw10=A5=81, OD10=Db6=85, off=85-60=25 ✓
-// Nota: off 13 = stesso di BASE_DB1[3] (Db4 per foro4), ma qui è per foro7 → no conflitto per foro
-// off 20 = stesso di BASE_BB1[6] (Bb5 per foro7 blowbend), ma foro diverso → ok per findClosest per foro
-// La chiave: findClosest cerca per frequenza assoluta. OD7=Db5=73, BB1_foro7=Bb4=70+22=... wait
-// BASE_BB1[6]=22 → root+22. In C: 60+22=82=Bb5. OD7=60+13=73=Db5. Diverse ✓
-var BASE_OD=[null,null,null,null,null,null,13,null,20,25];
+// Overdraw: fori 7,9,10 → Db6, Ab6, Db7 in C (offset +25,+32,+37: un semitono sopra il soffiato)
+var BASE_OD=[null,null,null,null,null,null,25,null,32,37];
 
 var KEYS=[ /* dalla più grave (G) alla più acuta (F#), poi le speciali */
   {name:'G',root:55},{name:'Ab',root:56},{name:'A',root:57},{name:'Bb',root:58},
