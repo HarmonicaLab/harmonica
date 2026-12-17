@@ -807,6 +807,10 @@ body .cell-btn.overdraw.active{background:rgba(21,111,166,.26);border-color:#1F8
       </div>
     </div>
     <div class="metro-time-wrap" style="margin-top:10px">
+      <span class="metro-time-label">Feel:</span>
+      <div class="metro-time-btns" id="metroFeel"><button class="metro-time-btn active" type="button" data-feel="straight" onclick="setFeel('straight')">Straight</button><button class="metro-time-btn" type="button" data-feel="swing" onclick="setFeel('swing')">Swing</button><button class="metro-time-btn" type="button" data-feel="blues" onclick="setFeel('blues')">Blues</button></div>
+    </div>
+    <div class="metro-time-wrap" style="margin-top:10px">
       <span class="metro-time-label" data-i18n="metroSnd">Suono:</span>
       <div class="metro-time-btns"><button class="metro-time-btn" type="button" data-snd="click" onclick="setMetroSound('click')">Studio</button><button class="metro-time-btn" type="button" data-snd="wood" onclick="setMetroSound('wood')" data-i18n="sndWood">Legno</button></div>
     </div>
@@ -1696,9 +1700,17 @@ function buildMetroBeats() {
   const wrap=document.getElementById('metroBeats'); wrap.innerHTML='';
   for(let i=0;i<metroBeats;i++){const d=document.createElement('div');d.className='metro-beat';d.textContent=i+1;wrap.appendChild(d);}
 }
-function playClick(isAccent,when) {
+var metroFeel='straight';
+/* Feel: Straight = accento sull'1; Swing = 1 forte e 3 medio; Blues = 1 forte e 4 medio */
+function isAccent(i){if(metroFeel==='swing')return i===0||i===2;if(metroFeel==='blues')return i===0||i===3;return i===0;}
+function playClick(i,when) {
   const ctx=getMetroCtx();if(ctx.state==='suspended'&&ctx.resume)ctx.resume();
-  loudClick(ctx,isAccent?1050:750,isAccent?0.9:0.55,when);
+  if(i===true)i=0;
+  var mid=(metroFeel==='swing'&&i===2)||(metroFeel==='blues'&&i===3);
+  if(i===0)loudClick(ctx,1050,0.9,when);
+  else if(mid)loudClick(ctx,950,0.65,when);
+  else if(metroFeel==='straight')loudClick(ctx,750,0.55,when);
+  else loudClick(ctx,650,0.33,when);
 }
 // Metronomo più forte: onda più ricca, attacco tenuto e compressore con guadagno (il volume percepito sale molto senza distorcere)
 function metroOut(ctx){
@@ -1716,7 +1728,7 @@ function updMetroUI(){
   document.querySelectorAll('[data-snd]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-snd')===metroSound);});
   var sl=document.getElementById('metroVol'),vv=document.getElementById('metroVolVal');if(sl)sl.value=metroVol;if(vv)vv.textContent=metroVol+'%';
 }
-function metroPreview(){if(!metroRunning){playClick(true);}}
+function metroPreview(){if(!metroRunning){playClick(0);}}
 function setMetroSound(s){metroSound=s;try{localStorage.setItem('hl_metro_snd',s);}catch(e){}updMetroUI();metroPreview();}
 function setMetroVol(v,prev){metroVol=Math.max(0,Math.min(100,parseInt(v,10)||0));try{localStorage.setItem('hl_metro_vol',metroVol);}catch(e){}var c=getMetroCtx();if(c._hlVol)c._hlVol.gain.value=metroVolGain();updMetroUI();if(prev)metroPreview();}
 function woodClick(ctx,freq,vol,t){
@@ -1755,7 +1767,7 @@ function studioClick(ctx,freq,vol,when){
 function metroShow(i) {
   const beats=document.querySelectorAll('.metro-beat');
   beats.forEach(b=>b.classList.remove('active-accent','active-normal'));
-  if(beats[i]) beats[i].classList.add(i===0?'active-accent':'active-normal');
+  if(beats[i]) beats[i].classList.add(isAccent(i)?'active-accent':'active-normal');
 }
 /* Battito sull'orologio audio: i colpi si programmano un po' prima, così il tempo non balla se la pagina è occupata */
 var metroNext=0,metroNodes=[],metroVis=[];
@@ -1764,7 +1776,7 @@ function metroSched(){
   metroNodes=metroNodes.filter(function(x){return x.t>now-0.2;});
   while(metroNext<now-0.02){metroNext+=per;metroCurrent=(metroCurrent+1)%metroBeats;} /* colpi persi: si saltano, il tempo resta in griglia */
   while(metroNext<now+ahead){
-    playClick(metroCurrent===0,metroNext);
+    playClick(metroCurrent,metroNext);
     metroVis.push(setTimeout(metroShow,Math.max(0,(metroNext-now)*1000),metroCurrent));if(metroVis.length>40)metroVis.splice(0,20);
     metroNext+=per;metroCurrent=(metroCurrent+1)%metroBeats;
   }
@@ -1800,6 +1812,11 @@ document.querySelectorAll('#metroTimeSig .metro-time-btn').forEach(btn=>{
     if(metroRunning){stopMetro();startMetro();}
   });
 });
+function setFeel(f){
+  metroFeel=f;metroCurrent=0;
+  document.querySelectorAll('#metroFeel .metro-time-btn').forEach(function(b){b.classList.toggle('active',b.dataset.feel===f);});
+  if(metroRunning){stopMetro();startMetro();}
+}
 
 // ═══════════════════════════════════════
 //  SCALE SELECTOR
