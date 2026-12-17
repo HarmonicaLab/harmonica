@@ -1,6 +1,6 @@
 {
-  "name": "Harmonica Lab Tool",
-  "short_name": "HL Tool",
+  "name": "Harmonica Lab Tab Transcriber",
+  "short_name": "HL Transcriber",
   "start_url": "./",
   "scope": "./",
   "display": "browser",
@@ -8,12 +8,12 @@
   "theme_color": "#111111",
   "icons": [
     {
-      "src": "brand/icona/icona-hl-180.png",
+      "src": "../brand/icona/icona-hl-180.png",
       "sizes": "180x180",
       "type": "image/png"
     },
     {
-      "src": "brand/icona/icona-hl-512.png",
+      "src": "../brand/icona/icona-hl-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
