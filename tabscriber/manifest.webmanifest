@@ -1,0 +1,22 @@
+{
+  "name": "Harmonica Lab Tool",
+  "short_name": "HL Tool",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "icons": [
+    {
+      "src": "brand/icona/icona-hl-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "brand/icona/icona-hl-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
