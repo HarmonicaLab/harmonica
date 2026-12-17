@@ -77,6 +77,20 @@ body.dark #gridCard.pinned{background:rgba(17,17,17,.95) !important;box-shadow:0
 #gridCard.pinned .hole-num{height:22px}
 #gridCard.pinned .harp-row{margin-bottom:3px}
 #gridCard.pinned .harp-scroll{padding:6px}
+/* ── interruttore overblow e overdraw (come nel Tool) ── */
+.ob-row{display:flex;justify-content:flex-end;margin:2px 6px 6px}
+.ob-btn{display:inline-flex;align-items:center;gap:9px;min-height:36px;padding:6px 14px 6px 8px;border-radius:999px;border:1px solid var(--glass-edge);background:var(--glass-in);color:var(--muted);font:italic 800 .75rem 'Montserrat',sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 var(--glass-hi),0 2px 8px rgba(0,0,0,.05);transition:color .15s ease,transform .16s cubic-bezier(.23,1,.32,1)}
+.ob-btn:active{transform:scale(.97)}
+.ob-btn:focus-visible{outline:2px solid var(--hl-gold);outline-offset:2px}
+.ob-sw{position:relative;flex:none;width:34px;height:20px;border-radius:999px;background:rgba(128,120,108,.38);transition:background .16s ease}
+.ob-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .16s cubic-bezier(.23,1,.32,1)}
+.ob-btn[aria-pressed="true"]{color:var(--text)}
+.ob-btn[aria-pressed="true"] .ob-sw{background:#7420C2}
+body.dark .ob-btn[aria-pressed="true"] .ob-sw{background:#9B5BE0}
+.ob-btn[aria-pressed="true"] .ob-sw::after{transform:translateX(14px)}
+.leg.leg-ob[hidden]{display:none}
+#gridCard.pinned .ob-row{display:none}
+@media (max-width:560px){.ob-btn{min-height:40px}}
 .scale-sel{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
 .scale-sel .metro-btn{padding:6px 13px;font-size:.78rem}
 #scalePos{display:inline-flex;flex-wrap:wrap;align-items:center;gap:2px;padding:4px 4px 4px 14px;margin:2px 0 10px;border-radius:999px;border:1px solid var(--glass-edge);background:var(--glass-in);box-shadow:inset 0 1px 0 var(--glass-hi)}
@@ -755,8 +769,8 @@ body:not(.dark) header h1{color:#9A6E26 !important;-webkit-text-fill-color:#9A6E
     <div class="leg"><div class="leg-sq" style="border-color:rgba(232,140,50,.6);background:rgba(232,140,50,.1)"></div><span id="legBend1"></span></div>
     <div class="leg"><div class="leg-sq" style="border-color:rgba(232,74,74,.6);background:rgba(232,74,74,.1)"></div><span id="legBend2"></span></div>
     <div class="leg"><div class="leg-sq" style="border-color:rgba(139,90,43,.6);background:rgba(139,90,43,.1)"></div><span id="legBend3"></span></div>
-    <div class="leg"><div class="leg-sq" style="border-color:rgba(153,51,238,.6);background:rgba(153,51,238,.1)"></div><span id="legOB"></span></div>
-    <div class="leg"><div class="leg-sq" style="border-color:rgba(34,153,221,.6);background:rgba(34,153,221,.1)"></div><span id="legOD"></span></div>
+    <div class="leg leg-ob" hidden><div class="leg-sq" style="border-color:rgba(153,51,238,.6);background:rgba(153,51,238,.1)"></div><span id="legOB"></span></div>
+    <div class="leg leg-ob" hidden><div class="leg-sq" style="border-color:rgba(34,153,221,.6);background:rgba(34,153,221,.1)"></div><span id="legOD"></span></div>
     <div class="leg"><div class="leg-sq" style="border:1.5px dashed rgba(214,140,40,.75);background:rgba(214,140,40,.1)"></div><span id="legMB"></span></div>
   </div>
   </details>
@@ -768,6 +782,7 @@ body:not(.dark) header h1{color:#9A6E26 !important;-webkit-text-fill-color:#9A6E
     <button class="btn diap-btn" type="button" id="diapBtn" onclick="toggleDiap()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 2v8a3 3 0 0 0 6 0V2"/><path d="M12 13v9"/><path d="M9 22h6"/></svg><span id="diapLbl">Diapason</span></button>
     <div class="diap-box" id="diapBox"><span class="diap-note" id="diapNote">&ndash;</span><span class="diap-hz" id="diapHz"></span><button class="diap-play" type="button" id="diapPlay" onclick="diapToggleTone()"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button></div>
   </div>
+  <div class="ob-row"><button type="button" class="ob-btn" id="obBtn" aria-pressed="false" aria-controls="harpVisual" onclick="toggleOver()"><span class="ob-sw" aria-hidden="true"></span><span id="obLbl"></span></button></div>
   <div class="harp-scroll" id="harpVisual"></div>
   <div class="tab-strip" id="tabStrip" onclick="document.getElementById('tabCard').scrollIntoView({behavior:'smooth',block:'start'})" title=""><span class="ts-lbl" id="tsLbl"></span><span class="ts-notes" id="tsNotes"></span><span class="ts-count" id="tsCount"></span></div>
 </div>
@@ -1036,7 +1051,7 @@ var TX={
     overblow:'overblow',overdraw:'overdraw',oob:'fuori range',
     legBlow:'↑ soffiata',legDraw:'↓ aspirata',legB1:"↓' 1 semitono",legB2:"↓'' 2 semitoni",legB3:"↓''' 3 semitoni",
     legOB:'↑ overblow',legOD:'↓ overdraw',legMB:'↓5↘ micro-bend (5 aspirato leggermente calante)',rowMB:'↓ micro',microLbl:'micro-bend',
-    rowOB:'↑ Overblow',rowOD:'↓ Overdraw',
+    rowOB:'↑ Overblow',rowOD:'↓ Overdraw',obToggle:'Overblow e overdraw',
     rowBB2:"↑'' bend",rowBB:"↑' bend",rowBlow:'↑ Soffia',rowDraw:'↓ Aspira',rowDB1:"↓' bend",rowDB2:"↓'' bend",rowDB3:"↓''' bend",
     add:'+ Aggiungi',replace:'Sostituisci',insReplace:'⟳ Sostituisci',insBefore:'+ Inserisci prima',insAfter:'+ Inserisci dopo',insBeforeHint:'Tocca le note nella griglia (oppure suonale e premi Aggiungi): vengono inserite prima della nota selezionata.',insAfterHint:'Tocca le note nella griglia (oppure suonale e premi Aggiungi): vengono inserite dopo la nota selezionata, una dopo l\'altra.',replaceHint:'Per sostituirla tocca la nota giusta nella griglia, oppure suonala e premi Sostituisci.',sep:'Battuta',nl:'A capo',
     undo:'Annulla',redo:'Ripristina',clearAll:'Cancella tutto',selected:'selezionate',del:'Elimina',
@@ -1054,7 +1069,7 @@ var TX={
     overblow:'overblow',overdraw:'overdraw',oob:'out of range',
     legBlow:'↑ blow',legDraw:'↓ draw',legB1:"↓' 1 semitone",legB2:"↓'' 2 semitones",legB3:"↓''' 3 semitones",
     legOB:'↑ overblow',legOD:'↓ overdraw',legMB:'↓5↘ micro-bend (5 draw, slightly flat)',rowMB:'↓ micro',microLbl:'micro-bend',
-    rowOB:'↑ Overblow',rowOD:'↓ Overdraw',
+    rowOB:'↑ Overblow',rowOD:'↓ Overdraw',obToggle:'Overblow and overdraw',
     rowBB2:"↑'' bend",rowBB:"↑' bend",rowBlow:'↑ Blow',rowDraw:'↓ Draw',rowDB1:"↓' bend",rowDB2:"↓'' bend",rowDB3:"↓''' bend",
     add:'+ Add',replace:'Replace',insReplace:'⟳ Replace',insBefore:'+ Insert before',insAfter:'+ Insert after',insBeforeHint:'Tap notes in the grid (or play them and press Add): they are inserted before the selected note.',insAfterHint:'Tap notes in the grid (or play them and press Add): they are inserted after the selected note, one after another.',replaceHint:'To replace it, tap the right note in the grid, or play it and press Replace.',sep:'Bar',nl:'New line',
     undo:'Undo',redo:'Redo',clearAll:'Clear all',selected:'selected',del:'Delete',
@@ -1134,6 +1149,7 @@ function applyTx(){
   document.getElementById('legBend3').textContent=t('legB3');
   document.getElementById('legOB').textContent=t('legOB');
   document.getElementById('legOD').textContent=t('legOD');
+  document.getElementById('obLbl').textContent=t('obToggle');
   document.getElementById('legMB').textContent=t('legMB');
   document.getElementById('micLbl').textContent=listening?t('micOff'):t('micOn');
   document.getElementById('badge').textContent=t('idle');
@@ -1305,7 +1321,18 @@ function addChord(){
   buildHarpVisual();render();
 }
 
+// Interruttore overblow/overdraw (come nel Tool): spento all'apertura, poi ricorda la scelta
+var showOver=false;try{showOver=localStorage.getItem('hl_show_over')==='1';}catch(e){}
+function overUI(){
+  var b=document.getElementById('obBtn');if(b)b.setAttribute('aria-pressed',showOver?'true':'false');
+  document.querySelectorAll('.leg-ob').forEach(function(e){e.hidden=!showOver;});
+}
+function toggleOver(){
+  showOver=!showOver;try{localStorage.setItem('hl_show_over',showOver?'1':'0');}catch(e){}
+  overUI();buildHarpVisual();
+}
 function buildHarpVisual(){
+  overUI();
   var vis=document.getElementById('harpVisual');if(!vis)return;
   vis.innerHTML='';
   var r=currentKey.root,isDark=document.body.classList.contains('dark');
@@ -1355,7 +1382,7 @@ function buildHarpVisual(){
     var note=midi?{midi:midi,hz:midi2hz(midi),hole:i+1,dir:'overblow',sym:'↑°',semis:0,blowbend:false,cents:0}:null;
     obCells.push(makeCell(midi?'hbend overblow':'hbend empty',midi?mn(midi):'',midi?'hv_ob_'+(i+1):'',note));
   }
-  vis.appendChild(makeRow(t('rowOB'),obCells));
+  if(showOver)vis.appendChild(makeRow(t('rowOB'),obCells));
 
   // ── Riga BLOW BEND 2 (solo foro 10: Bb) ──
   var bb2Cells=[];
@@ -1426,7 +1453,7 @@ function buildHarpVisual(){
     var note=midi?{midi:midi,hz:midi2hz(midi),hole:i+1,dir:'overdraw',sym:'↓°',semis:0,blowbend:false,cents:0}:null;
     odCells.push(makeCell(midi?'hbend overdraw':'hbend empty',midi?mn(midi):'',midi?'hv_od_'+(i+1):'',note));
   }
-  vis.appendChild(makeRow(t('rowOD'),odCells));
+  if(showOver)vis.appendChild(makeRow(t('rowOD'),odCells));
 }
 
 var lastActId=null;
