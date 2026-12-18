@@ -1,6 +1,6 @@
 {
-  "name": "Harmonica Lab Tab Transcriber",
-  "short_name": "HL Transcriber",
+  "name": "Harmonica Lab Tool Pro",
+  "short_name": "HL Tool Pro",
   "start_url": "./",
   "scope": "./",
   "display": "browser",
