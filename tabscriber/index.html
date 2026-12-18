@@ -812,6 +812,7 @@ body.gate-on #hlGate{display:flex}
     if(!v.trim()){er.dataset.k='empty';er.textContent=TXG[gl].empty;$('hgIn').focus();return;}
     if(hlHash(v)===HL_PASS){
       try{localStorage.setItem('hl_tr_pass',HL_PASS);}catch(e){}
+      (function gcEv(n){if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:'accesso-tool-pro',title:'Accesso al Tool Pro con la parola del mese',event:true});}else if(n<15){setTimeout(function(){gcEv(n+1);},700);}})(0);
       document.body.classList.remove('gate-on');$('hlGate').remove();
       if(gl==='en'){var sw=function(){if(window.setLang)setLang('en');};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sw);else sw();}
       else document.documentElement.lang='it';
@@ -3014,5 +3015,7 @@ render();
 restoreDraft();
 renderSess();
 </script>
+<!-- Contatore visite GoatCounter (senza cookie): i numeri si vedono solo su harmonicalab.goatcounter.com -->
+<script data-goatcounter="https://harmonicalab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
