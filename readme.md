@@ -12,10 +12,10 @@ Live: [harmonicalab.github.io/harmonica](https://harmonicalab.github.io/harmonic
 Interactive note chart, pitch tuner, metronome and difficulty levels for diatonic harmonica.
 → [harmonicalab.github.io/harmonica](https://harmonicalab.github.io/harmonica)
 
-### 📝 Harmonica Lab Tab Transcriber
+### 📝 Harmonica Lab Tool Pro (Tab Transcriber)
 Real-time pitch detection and tablature builder for diatonic harmonica.
 Supports all 12 keys, blow/draw/bend detection, session saving and PDF export.
-→ [harmonicalab.github.io/harmonica/tabscriber](https://harmonicalab.github.io/harmonica/tabscriber)
+→ [harmonicalab.github.io/harmonica/pro](https://harmonicalab.github.io/harmonica/pro)
 
 ---
 
