@@ -749,6 +749,31 @@ body:not(.dark) header h1{color:#9A6E26 !important;-webkit-text-fill-color:#9A6E
 #gridCard.pinned .hole-wrap{padding:3px 0 !important}
 #gridCard.pinned .hole-num{height:24px}
 @media (max-width:520px){.hole-wrap{gap:3px}.hole-num{height:28px;border-radius:6px}}
+
+/* ── Base Blues 12 battute (v1.8) ── */
+.bb-key{text-align:center;font-family:'Montserrat',sans-serif;font-weight:800;font-style:italic;font-size:1.05rem;margin:2px 0 14px;color:var(--text)}
+.bb-key b{color:var(--red)} .bb-key i{color:var(--gold);font-style:italic}
+.bb-key small{display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin-top:4px}
+.bb-gridwrap{position:relative;max-width:540px;margin:6px auto 16px}
+.bb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bb-bar{position:relative;padding:12px 4px 9px;border-radius:16px;background:var(--glass-in);border:1px solid var(--glass-edge);text-align:center;transition:background .12s,transform .12s,box-shadow .12s;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.bb-bar .n{position:absolute;top:5px;left:9px;font-size:.6rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.bb-bar .d{font-family:'Anton',sans-serif;font-style:italic;font-size:1.7rem;line-height:1.05;color:var(--text)}
+.bb-bar .c{font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:800;color:var(--red)}
+.bb-bar.on{background:var(--gold);border-color:var(--gold);transform:scale(1.05);box-shadow:0 8px 20px rgba(191,140,58,.38)}
+.bb-bar.on .d,.bb-bar.on .c,.bb-bar.on .n{color:#111}
+.bb-count{position:absolute;inset:-4px;display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-style:italic;font-size:5.5rem;color:var(--red);background:rgba(242,238,230,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:20px;opacity:0;pointer-events:none;transition:opacity .08s}
+body.dark .bb-count{background:rgba(20,18,16,.72)}
+.bb-count.on{opacity:1}
+.bb-qc{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.85rem;cursor:pointer;color:var(--text)}
+.bb-qc input{accent-color:var(--gold);width:18px;height:18px;cursor:pointer}
+.bb-vols{display:grid;gap:8px;max-width:440px;margin:14px auto 0}
+.bb-vols label{display:grid;grid-template-columns:92px 1fr 44px;align-items:center;gap:10px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.bb-vols input{accent-color:var(--gold);width:100%;cursor:pointer}
+.bb-vols b{text-align:right;font-variant-numeric:tabular-nums;color:var(--text);font-size:.8rem}
+.bb-hint{text-align:center;font-size:.72rem;color:var(--muted);margin-top:12px}
+#bbPos .metro-btn:disabled{opacity:.35;cursor:default}
+@media (max-width:500px){.bb-bar .d{font-size:1.35rem}.bb-bar .c{font-size:.7rem}.bb-grid{gap:6px}.bb-count{font-size:4.2rem}}
 </style>
 <style>/* percorso della scala */
 body.scala-on #harpVisual :is(.hcell,.hbend):not(.perc):not(.empty):not(.active){opacity:.2;filter:grayscale(1);box-shadow:none !important}
@@ -1107,7 +1132,7 @@ body.gate-on #hlGate{display:flex}
     <div class="metro-btns" id="feelBtns">
       <button class="metro-btn active" onclick="setFeel('straight',this)">Straight</button>
       <button class="metro-btn" onclick="setFeel('swing',this)">Swing</button>
-      <button class="metro-btn" onclick="setFeel('blues',this)">Blues</button>
+      <button class="metro-btn" onclick="setFeel('blues',this)">Shuffle</button>
     </div>
   </div>
   <div class="metro-row" style="margin-top:8px">
@@ -1120,6 +1145,35 @@ body.gate-on #hlGate{display:flex}
   </div>
 </div>
 </div>
+</div>
+<!-- BASE BLUES 12 BATTUTE (v1.8) -->
+<div class="card" id="bbCard">
+  <h2 class="section-label" data-bbt="bbTitle">Base Blues 12 battute</h2>
+  <p class="cof-subtitle" data-bbt="bbSub">Un giro blues che suona in loop: improvvisa sopra con l'armonica. La tonalità segue l'armonica scelta in alto.</p>
+  <div class="bb-key" id="bbKey"></div>
+  <div class="metro-row">
+    <span class="metro-row-lbl" data-bbt="bbPosL">Posizione:</span>
+    <div class="metro-btns" id="bbPos"><button class="metro-btn" type="button" data-pos="1">1ª</button><button class="metro-btn" type="button" data-pos="2">2ª</button><button class="metro-btn" type="button" data-pos="3">3ª</button></div>
+  </div>
+  <div class="bb-gridwrap"><div class="bb-grid" id="bbGrid"></div><div class="bb-count" id="bbCount"></div></div>
+  <div class="metro-controls">
+    <button class="metro-bpm-btn" id="bbBpmDown" type="button" aria-label="BPM −">−</button>
+    <div class="metro-bpm-display"><div class="metro-bpm-val" id="bbBpm">80</div><div class="metro-bpm-lbl">BPM</div></div>
+    <button class="metro-bpm-btn" id="bbBpmUp" type="button" aria-label="BPM +">+</button>
+    <button class="metro-start-btn" id="bbStart" type="button"></button>
+  </div>
+  <div class="metro-row" style="margin-top:12px">
+    <span class="metro-row-lbl">Feel:</span>
+    <div class="metro-btns" id="bbFeel"><button class="metro-btn" type="button" data-feel="straight" onclick="bbSetFeel('straight')">Straight</button><button class="metro-btn" type="button" data-feel="swing" onclick="bbSetFeel('swing')">Swing</button><button class="metro-btn" type="button" data-feel="shuffle" onclick="bbSetFeel('shuffle')">Shuffle</button></div>
+  </div>
+  <div class="metro-row" style="margin-top:12px"><label class="bb-qc"><input type="checkbox" id="bbQuick"><span data-bbt="bbQuick">Quick change (IV alla battuta 2)</span></label></div>
+  <div class="bb-vols">
+    <label><span data-bbt="bbVolAll">Generale</span><input type="range" min="0" max="100" data-bbvol="all"><b></b></label>
+    <label><span data-bbt="bbVolDrums">Batteria</span><input type="range" min="0" max="100" data-bbvol="drums"><b></b></label>
+    <label><span data-bbt="bbVolBass">Basso</span><input type="range" min="0" max="100" data-bbvol="bass"><b></b></label>
+    <label><span data-bbt="bbVolChords">Accordi</span><input type="range" min="0" max="100" data-bbvol="chords"><b></b></label>
+  </div>
+  <div class="bb-hint" data-bbt="bbHint">BPM e feel sono gli stessi del metronomo. Quando parte la base il metronomo si ferma: il tempo lo tiene la batteria.</div>
 </div>
 <div class="card" id="cofCard">
   <h2 class="section-label" id="cofTitle"></h2>
@@ -1159,7 +1213,7 @@ var TX={
     lvl:'Livello ingresso · linea rossa = soglia',sens:'Sensibilità mic',sensLow:'− meno',sensHigh:'più +',
     copied:'Copiato!',pdfLeg:'Legenda',pdfGraph:'Tablatura grafica',pdfTxt:'Tablatura testo',pdfFoot:'Generato con Harmonica Lab Tool Pro',
     gridHint:'Clicca una nota per aggiungerla alla tablatura',diap:'Diapason',legSum:'Legenda colori',pinOn:'Bloccato',pinOff:'Blocca',pinTip:'Tieni la griglia sempre in vista mentre scorri la pagina',posLbl:'pos.',posTitle:'Posizione',spPinOff:'Blocca',spPinOn:'Bloccato',spPinTip:'Tieni il lettore del brano sempre a portata di mano mentre scrivi la tablatura',socTitle:'Seguici',btTitle:'Cerchi una base su cui suonare?',btText:'Scegli una Backing Track HL, copia il link e incollalo qui sotto.',btCta:'Apri la playlist',socSite:'Sito',socAcad:'Academy',posOrd:['1ª','2ª','3ª'],scaleNone:'Nessuna',scaleMajor:'Maggiore',scalePenta:'Pentatonica',scaleBlues:'Blues',scaleMinor:'Minore nat.',scaleMixo:'Misolidia',scaleDorian:'Dorica',diapHint:'Diapason attivo: tocca una nota per ascoltarla (non viene scritta in tablatura)',diapPick:'Tocca una nota',
-    ytHist:'I tuoi link più usati',ytUses:'volte',ytUse1:'volta',ytRm:'Togli dalla lista',chord:'Accordo',chordOn:'Accordo ON',addChord:'Aggiungi accordo',cofTitle:'Circolo delle quinte',cofSub:'Tocca l\'anello esterno con la tonalità del brano: ti dice che armonica usare. Al centro tocchi direttamente l\'armonica.',ytOr:'oppure',ytVol:'Volume',ytFixed:'Questo video accetta solo le velocità fisse: ho scelto la più vicina.',ytPh:'Incolla qui un link YouTube',ytGo:'Apri',ytSpeed:'Velocità',ytLoop:'Loop A-B',ytBad:'Link non valido: incolla un indirizzo di un video YouTube.',ytLoading:'Carico il video…',ytNet:'Non riesco a collegarmi a YouTube. Controlla la connessione.',ytEmbed:'Questo video non si può riprodurre fuori da YouTube (lo ha bloccato chi lo ha caricato). Prova un altro video o carica il file.',ytGone:'Video non trovato o privato.',ytNote:'Con un link YouTube hai velocità, loop A-B e salti di 5 secondi. Intonazione, riconoscimento della tonalità e forma d\'onda funzionano solo caricando un file. Se registri, il brano entra solo attraverso le casse.',spTitle:'Brano · Tempo, intonazione e loop',spKeyOrig:'Tonalità del brano',spKeyNow:'Tonalità ora',spKeyEst:'stimata, puoi correggerla',spKeyAnalyzing:'analizzo…',spKeyMaj:'maggiore',spKeyMin:'minore',spHarpTitle:'Armonica consigliata',spPos1:'1ª posizione',spPos2:'2ª posizione (cross harp, blues)',spPos3:'3ª posizione (minore)',spUse:'Usa',spInUse:'in uso',spChoose:'Scegli un file audio',spHint:'MP3, WAV, M4A e video MP4 (si usa solo l\'audio). Il brano resta sul tuo dispositivo: non viene caricato su internet.',spTempo:'Tempo',spPitch:'Intonazione',spLoop:'Loop',spSnap:'Scatta a semitono',spLoading:'Carico il brano…',spTapAgain:'se non senti nulla, premi di nuovo Play',spErr:'Non riesco a leggere questo file. Se è un video, prova con un MP4 o esporta l\'audio in MP3.',recSync:'Sincronizza',recSyncL:'◀ Anticipa armonica',recSyncR:'Ritarda armonica ▶',recSyncHint:'Al centro (0) la registrazione resta com\'è. Se l\'armonica arriva dopo il brano sposta il cursore a sinistra, se arriva prima spostalo a destra. Con cuffie Bluetooth di solito serve molto più anticipo (250-600 ms).',recMix:'Includi il brano nella registrazione',recMixHint:'Usa le cuffie, così il microfono non registra anche il brano che esce dalle casse.',recTitle:'Registra audio',recStart:'Registra',recStop:'Stop',recHint:'Suona e registrati: puoi riascoltarti e scaricare l\'audio. Le registrazioni restano qui finché non chiudi o ricarichi la pagina, quindi scaricale per tenerle.',recTake:'Registrazione',recPrep:'Preparo l\'MP3',recName:'Nome della registrazione',recDownload:'Scarica',recDelete:'Elimina',recErr:'Microfono non disponibile.',autoHint:'Modalità Auto: suona e tieni la nota per almeno 1-2 secondi per inserirla.',lng:'Nota lunga',dual:'2 fori',addDual:'Aggiungi 2 fori',dualChip:'due fori',oct:'Ottava',addOct:'Aggiungi ottava',octLow:'Foro basso',octHigh:'Foro alto',octClosed:'Chiusi con la lingua:',octSpan:'Scegli due fori con almeno un foro in mezzo da chiudere con la lingua.',trill:'Trillo',addTrill:'Aggiungi trillo',trillA:'Foro A',trillB:'Foro B',trillBlow:'Soffiata ↑',trillDraw:'Aspirata ↓',trillSame:'Scegli due fori diversi per il trillo.',dualSame:'Scegli due fori diversi.'},
+    ytHist:'I tuoi link più usati',ytUses:'volte',ytUse1:'volta',ytRm:'Togli dalla lista',chord:'Accordo',chordOn:'Accordo ON',addChord:'Aggiungi accordo',cofTitle:'Circolo delle quinte',bbTitle:'Base Blues 12 battute',bbSub:'Un giro blues che suona in loop: improvvisa sopra con l\'armonica. La tonalità segue l\'armonica scelta in alto.',bbPosL:'Posizione:',bbQuick:'Quick change (IV alla battuta 2)',bbVolAll:'Generale',bbVolDrums:'Batteria',bbVolBass:'Basso',bbVolChords:'Accordi',bbHint:'BPM e feel sono gli stessi del metronomo. Quando parte la base il metronomo si ferma: il tempo lo tiene la batteria.',bbStartT:'Avvia la base',bbStopT:'Ferma',bbHarp:'Armonica in',bbBlues:'Blues in',bbNm:'Armonica a minore naturale: blues minore, posizione fissa.',cofSub:'Tocca l\'anello esterno con la tonalità del brano: ti dice che armonica usare. Al centro tocchi direttamente l\'armonica.',ytOr:'oppure',ytVol:'Volume',ytFixed:'Questo video accetta solo le velocità fisse: ho scelto la più vicina.',ytPh:'Incolla qui un link YouTube',ytGo:'Apri',ytSpeed:'Velocità',ytLoop:'Loop A-B',ytBad:'Link non valido: incolla un indirizzo di un video YouTube.',ytLoading:'Carico il video…',ytNet:'Non riesco a collegarmi a YouTube. Controlla la connessione.',ytEmbed:'Questo video non si può riprodurre fuori da YouTube (lo ha bloccato chi lo ha caricato). Prova un altro video o carica il file.',ytGone:'Video non trovato o privato.',ytNote:'Con un link YouTube hai velocità, loop A-B e salti di 5 secondi. Intonazione, riconoscimento della tonalità e forma d\'onda funzionano solo caricando un file. Se registri, il brano entra solo attraverso le casse.',spTitle:'Brano · Tempo, intonazione e loop',spKeyOrig:'Tonalità del brano',spKeyNow:'Tonalità ora',spKeyEst:'stimata, puoi correggerla',spKeyAnalyzing:'analizzo…',spKeyMaj:'maggiore',spKeyMin:'minore',spHarpTitle:'Armonica consigliata',spPos1:'1ª posizione',spPos2:'2ª posizione (cross harp, blues)',spPos3:'3ª posizione (minore)',spUse:'Usa',spInUse:'in uso',spChoose:'Scegli un file audio',spHint:'MP3, WAV, M4A e video MP4 (si usa solo l\'audio). Il brano resta sul tuo dispositivo: non viene caricato su internet.',spTempo:'Tempo',spPitch:'Intonazione',spLoop:'Loop',spSnap:'Scatta a semitono',spLoading:'Carico il brano…',spTapAgain:'se non senti nulla, premi di nuovo Play',spErr:'Non riesco a leggere questo file. Se è un video, prova con un MP4 o esporta l\'audio in MP3.',recSync:'Sincronizza',recSyncL:'◀ Anticipa armonica',recSyncR:'Ritarda armonica ▶',recSyncHint:'Al centro (0) la registrazione resta com\'è. Se l\'armonica arriva dopo il brano sposta il cursore a sinistra, se arriva prima spostalo a destra. Con cuffie Bluetooth di solito serve molto più anticipo (250-600 ms).',recMix:'Includi il brano nella registrazione',recMixHint:'Usa le cuffie, così il microfono non registra anche il brano che esce dalle casse.',recTitle:'Registra audio',recStart:'Registra',recStop:'Stop',recHint:'Suona e registrati: puoi riascoltarti e scaricare l\'audio. Le registrazioni restano qui finché non chiudi o ricarichi la pagina, quindi scaricale per tenerle.',recTake:'Registrazione',recPrep:'Preparo l\'MP3',recName:'Nome della registrazione',recDownload:'Scarica',recDelete:'Elimina',recErr:'Microfono non disponibile.',autoHint:'Modalità Auto: suona e tieni la nota per almeno 1-2 secondi per inserirla.',lng:'Nota lunga',dual:'2 fori',addDual:'Aggiungi 2 fori',dualChip:'due fori',oct:'Ottava',addOct:'Aggiungi ottava',octLow:'Foro basso',octHigh:'Foro alto',octClosed:'Chiusi con la lingua:',octSpan:'Scegli due fori con almeno un foro in mezzo da chiudere con la lingua.',trill:'Trillo',addTrill:'Aggiungi trillo',trillA:'Foro A',trillB:'Foro B',trillBlow:'Soffiata ↑',trillDraw:'Aspirata ↓',trillSame:'Scegli due fori diversi per il trillo.',dualSame:'Scegli due fori diversi.'},
   en:{sub:'Diatonic harmonica in',tbHelp:'What the marks do',hChord:'several holes played together as one mark',hTrill:'fast alternation between two holes (e.g. 4~5)',hDual:'two holes played together, blow or draw',hOct:'two holes an octave apart, with the ones in between blocked by the tongue',hLong:'marks the note as long (bar after the note)',hTB:'tongue block: the note is played with the tongue resting on the holes',vib:'Vibrato',trem:'Tremolo',hVib:'throat vibrato: wide wave under the note, the sound wavers from the throat',hTrem:'throat tremolo: gentle wave under the note, the volume pulses softly',hSep:'adds the | bar line',hNl:'moves the tablature to a new line',tsLbl:'Last notes',tsGo:'go to tablature',draftBack:'Draft restored',key:'Choose your key',stepMic:'Turn on the microphone',grid:'Note grid',tab:'Tab',
     micOn:'Enable microphone',micOff:'Stop',idle:'waiting',silence:'silence',intune:'in tune',
     high:'too sharp',low:'too flat',blowbend:'blow bend',drawbend:'bend detected',
@@ -1177,7 +1231,7 @@ var TX={
     lvl:'Input level · red line = threshold',sens:'Mic sensitivity',sensLow:'− less',sensHigh:'more +',
     copied:'Copied!',pdfLeg:'Legend',pdfGraph:'Graphic tab',pdfTxt:'Text tab',pdfFoot:'Generated with Harmonica Lab Tool Pro',
     gridHint:'Click a note to add it to the tab',diap:'Tuning fork',legSum:'Colour legend',pinOn:'Pinned',pinOff:'Pin',pinTip:'Keep the grid always in view while you scroll',posLbl:'pos.',posTitle:'Position',spPinOff:'Pin',spPinOn:'Pinned',spPinTip:'Keep the track player at hand while you write the tab',socTitle:'Follow us',btTitle:'Looking for a track to play over?',btText:'Pick an HL Backing Track, copy its link and paste it below.',btCta:'Open the playlist',socSite:'Website',socAcad:'Academy',posOrd:['1st','2nd','3rd'],scaleNone:'None',scaleMajor:'Major',scalePenta:'Pentatonic',scaleBlues:'Blues',scaleMinor:'Natural minor',scaleMixo:'Mixolydian',scaleDorian:'Dorian',diapHint:'Tuning fork on: tap a note to hear it (it is not written in the tab)',diapPick:'Tap a note',
-    ytHist:'Your most used links',ytUses:'times',ytUse1:'time',ytRm:'Remove from list',chord:'Chord',chordOn:'Chord ON',addChord:'Add chord',cofTitle:'Circle of fifths',cofSub:'Tap the outer ring with the song key: it tells you which harmonica to use. Tap the middle ring to choose the harmonica directly.',ytOr:'or',ytVol:'Volume',ytFixed:'This video only accepts fixed speeds: the closest one was chosen.',ytPh:'Paste a YouTube link here',ytGo:'Open',ytSpeed:'Speed',ytLoop:'A-B loop',ytBad:'Invalid link: paste the address of a YouTube video.',ytLoading:'Loading the video…',ytNet:'Cannot reach YouTube. Check your connection.',ytEmbed:'This video cannot be played outside YouTube (the uploader blocked it). Try another video or load the file.',ytGone:'Video not found or private.',ytNote:'With a YouTube link you get speed, A-B loop and 5-second jumps. Pitch, key detection and waveform only work when you load a file. When recording, the track is only captured through the speakers.',spTitle:'Track · Tempo, pitch and loop',spKeyOrig:'Track key',spKeyNow:'Key now',spKeyEst:'estimated, you can correct it',spKeyAnalyzing:'analysing…',spKeyMaj:'major',spKeyMin:'minor',spHarpTitle:'Suggested harmonica',spPos1:'1st position',spPos2:'2nd position (cross harp, blues)',spPos3:'3rd position (minor)',spUse:'Use',spInUse:'in use',spChoose:'Choose an audio file',spHint:'MP3, WAV, M4A and MP4 videos (only the audio is used). The track stays on your device: it is not uploaded to the internet.',spTempo:'Tempo',spPitch:'Pitch',spLoop:'Loop',spSnap:'Snap to semitone',spLoading:'Loading track…',spTapAgain:'if you hear nothing, press Play again',spErr:'This file can\'t be read. If it is a video, try an MP4 or export the audio as MP3.',recSync:'Sync',recSyncL:'◀ Harmonica earlier',recSyncR:'Harmonica later ▶',recSyncHint:'At the centre (0) the recording stays as it is. If the harmonica sounds late, move the slider left; if early, move it right. Bluetooth headphones usually need much more (250-600 ms).',recMix:'Include the track in the recording',recMixHint:'Use headphones, so the mic doesn\'t also pick up the track from the speakers.',recTitle:'Record audio',recStart:'Record',recStop:'Stop',recHint:'Play and record yourself: you can listen back and download the audio. Recordings stay here until you close or reload the page, so download them to keep them.',recTake:'Recording',recPrep:'Preparing MP3',recName:'Recording name',recDownload:'Download',recDelete:'Delete',recErr:'Microphone not available.',autoHint:'Auto mode: play and hold the note for at least 1–2 seconds to add it.',lng:'Long note',dual:'2 holes',addDual:'Add 2 holes',dualChip:'2 holes',oct:'Octave',addOct:'Add octave',octLow:'Low hole',octHigh:'High hole',octClosed:'Blocked by the tongue:',octSpan:'Choose two holes with at least one hole in between to block with the tongue.',trill:'Trill',addTrill:'Add trill',trillA:'Hole A',trillB:'Hole B',trillBlow:'Blow ↑',trillDraw:'Draw ↓',trillSame:'Choose two different holes for the trill.',dualSame:'Choose two different holes.'}
+    ytHist:'Your most used links',ytUses:'times',ytUse1:'time',ytRm:'Remove from list',chord:'Chord',chordOn:'Chord ON',addChord:'Add chord',cofTitle:'Circle of fifths',bbTitle:'12-bar blues backing',bbSub:'A blues progression playing in a loop: improvise over it with your harmonica. The key follows the harmonica chosen above.',bbPosL:'Position:',bbQuick:'Quick change (IV in bar 2)',bbVolAll:'Master',bbVolDrums:'Drums',bbVolBass:'Bass',bbVolChords:'Chords',bbHint:'BPM and feel are shared with the metronome. When the backing starts the metronome stops: the drums keep time.',bbStartT:'Start backing',bbStopT:'Stop',bbHarp:'Harmonica in',bbBlues:'Blues in',bbNm:'Natural minor harmonica: minor blues, fixed position.',cofSub:'Tap the outer ring with the song key: it tells you which harmonica to use. Tap the middle ring to choose the harmonica directly.',ytOr:'or',ytVol:'Volume',ytFixed:'This video only accepts fixed speeds: the closest one was chosen.',ytPh:'Paste a YouTube link here',ytGo:'Open',ytSpeed:'Speed',ytLoop:'A-B loop',ytBad:'Invalid link: paste the address of a YouTube video.',ytLoading:'Loading the video…',ytNet:'Cannot reach YouTube. Check your connection.',ytEmbed:'This video cannot be played outside YouTube (the uploader blocked it). Try another video or load the file.',ytGone:'Video not found or private.',ytNote:'With a YouTube link you get speed, A-B loop and 5-second jumps. Pitch, key detection and waveform only work when you load a file. When recording, the track is only captured through the speakers.',spTitle:'Track · Tempo, pitch and loop',spKeyOrig:'Track key',spKeyNow:'Key now',spKeyEst:'estimated, you can correct it',spKeyAnalyzing:'analysing…',spKeyMaj:'major',spKeyMin:'minor',spHarpTitle:'Suggested harmonica',spPos1:'1st position',spPos2:'2nd position (cross harp, blues)',spPos3:'3rd position (minor)',spUse:'Use',spInUse:'in use',spChoose:'Choose an audio file',spHint:'MP3, WAV, M4A and MP4 videos (only the audio is used). The track stays on your device: it is not uploaded to the internet.',spTempo:'Tempo',spPitch:'Pitch',spLoop:'Loop',spSnap:'Snap to semitone',spLoading:'Loading track…',spTapAgain:'if you hear nothing, press Play again',spErr:'This file can\'t be read. If it is a video, try an MP4 or export the audio as MP3.',recSync:'Sync',recSyncL:'◀ Harmonica earlier',recSyncR:'Harmonica later ▶',recSyncHint:'At the centre (0) the recording stays as it is. If the harmonica sounds late, move the slider left; if early, move it right. Bluetooth headphones usually need much more (250-600 ms).',recMix:'Include the track in the recording',recMixHint:'Use headphones, so the mic doesn\'t also pick up the track from the speakers.',recTitle:'Record audio',recStart:'Record',recStop:'Stop',recHint:'Play and record yourself: you can listen back and download the audio. Recordings stay here until you close or reload the page, so download them to keep them.',recTake:'Recording',recPrep:'Preparing MP3',recName:'Recording name',recDownload:'Download',recDelete:'Delete',recErr:'Microphone not available.',autoHint:'Auto mode: play and hold the note for at least 1–2 seconds to add it.',lng:'Long note',dual:'2 holes',addDual:'Add 2 holes',dualChip:'2 holes',oct:'Octave',addOct:'Add octave',octLow:'Low hole',octHigh:'High hole',octClosed:'Blocked by the tongue:',octSpan:'Choose two holes with at least one hole in between to block with the tongue.',trill:'Trill',addTrill:'Add trill',trillA:'Hole A',trillB:'Hole B',trillBlow:'Blow ↑',trillDraw:'Draw ↓',trillSame:'Choose two different holes for the trill.',dualSame:'Choose two different holes.'}
 };
 function t(k){return TX[lang][k]||k;}
 
@@ -3080,6 +3134,190 @@ buildHarpVisual();
 buildMetroBeats();
 setupLongPress('bpmDown',function(){bpmChange(-1);});
 setupLongPress('bpmUp',function(){bpmChange(1);});
+// ═══ BASE BLUES 12 BATTUTE (solo Pro) — Web Audio, stesso AudioContext/BPM/feel del metronomo ═══
+var BB_NAMES=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+var BB_PROG=[0,0,0,0,5,5,0,0,7,5,0,7];          /* I I I I / IV IV I I / V IV I V */
+var bbPos=2,bbQuick=false,bbRunning=false,bbTimer=null,bbNext=0,bbStep=0,bbNodes=[],bbQ=[],bbRaf=0,bbBus=null,bbShown=-2;
+var bbVol={all:80,drums:70,bass:80,chords:55};
+try{
+  var _bv=JSON.parse(localStorage.getItem('hl_bb_vol')||'null');if(_bv)for(var _k in bbVol)if(typeof _bv[_k]==='number')bbVol[_k]=_bv[_k];
+  var _bp=parseInt(localStorage.getItem('hl_bb_pos'),10);if(_bp>=1&&_bp<=3)bbPos=_bp;
+  bbQuick=localStorage.getItem('hl_bb_qc')==='1';
+}catch(e){}
+function bbMinor(){return !!(currentKey&&currentKey.tuning==='nm');}
+function bbHarpPc(){return ((currentKey.root%12)+12)%12;}
+function bbFe(){return metroFeel==='blues'?'shuffle':metroFeel;}
+function bbSetFeel(f){var i={straight:0,swing:1,shuffle:2}[f],b=document.getElementById('feelBtns').querySelectorAll('.metro-btn')[i];if(b)setFeel(f==='shuffle'?'blues':f,b);}
+function bbRootPc(){return bbMinor()?bbHarpPc():(bbHarpPc()+[0,7,2][bbPos-1])%12;}
+function bbDeg(bar){return (bbQuick&&bar===1)?5:BB_PROG[bar];}
+function bbChordName(bar){return BB_NAMES[(bbRootPc()+bbDeg(bar))%12]+(bbMinor()?'m7':'7');}
+function bbDegName(bar){var d={0:'I',5:'IV',7:'V'}[bbDeg(bar)];return bbMinor()?d.toLowerCase():d;}
+
+/* ── audio ── */
+function bbVg(v){return Math.pow(v/100,1.6);}
+function bbOut(){
+  var ctx=getMetroCtx();if(bbBus&&bbBus.ctx===ctx)return bbBus;
+  var comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.attack.value=0.004;comp.release.value=0.2;
+  var m=ctx.createGain();m.connect(comp);comp.connect(ctx.destination);
+  function mk(){var g=ctx.createGain();g.connect(m);return g;}
+  bbBus={ctx:ctx,master:m,drums:mk(),bass:mk(),chords:mk()};bbApplyVol();return bbBus;
+}
+function bbApplyVol(){
+  if(!bbBus)return;var c=bbBus.ctx.currentTime;
+  bbBus.master.gain.setTargetAtTime(bbVg(bbVol.all)*1.4,c,0.02);
+  bbBus.drums.gain.setTargetAtTime(bbVg(bbVol.drums),c,0.02);
+  bbBus.bass.gain.setTargetAtTime(bbVg(bbVol.bass),c,0.02);
+  bbBus.chords.gain.setTargetAtTime(bbVg(bbVol.chords),c,0.02);
+}
+function bbNoise(ctx){
+  if(!ctx._bbNoise){var n=ctx.createBuffer(1,Math.floor(ctx.sampleRate*0.5),ctx.sampleRate),d=n.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;ctx._bbNoise=n;}
+  return ctx._bbNoise;
+}
+function bbKeep(n,t,end){bbNodes.push({n:n,t:t,e:end});}
+function bbEnv(g,t,peak,att,dec){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(0.0001,t+att+dec);}
+function bbKick(t,v){
+  var ctx=bbBus.ctx,o=ctx.createOscillator(),g=ctx.createGain();
+  o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(48,t+0.11);
+  bbEnv(g,t,0.95*v,0.004,0.28);o.connect(g);g.connect(bbBus.drums);o.start(t);o.stop(t+0.32);bbKeep(o,t,t+0.32);
+}
+function bbSnare(t,v){
+  var ctx=bbBus.ctx,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+  s.buffer=bbNoise(ctx);f.type='bandpass';f.frequency.value=1900;f.Q.value=0.7;
+  bbEnv(g,t,0.5*v,0.002,0.17);s.connect(f);f.connect(g);g.connect(bbBus.drums);s.start(t);s.stop(t+0.2);bbKeep(s,t,t+0.2);
+  var o=ctx.createOscillator(),og=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(200,t);o.frequency.exponentialRampToValueAtTime(150,t+0.08);
+  bbEnv(og,t,0.32*v,0.002,0.09);o.connect(og);og.connect(bbBus.drums);o.start(t);o.stop(t+0.11);bbKeep(o,t,t+0.11);
+}
+function bbHat(t,v,len){
+  var ctx=bbBus.ctx,s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain(),L=len||0.045;
+  s.buffer=bbNoise(ctx);f.type='highpass';f.frequency.value=7200;
+  bbEnv(g,t,0.2*v,0.001,L);s.connect(f);f.connect(g);g.connect(bbBus.drums);s.start(t,Math.random()*0.3);s.stop(t+L+0.02);bbKeep(s,t,t+L+0.02);
+}
+function bbStick(t,v){
+  var ctx=bbBus.ctx,o=ctx.createOscillator(),g=ctx.createGain();o.type='square';o.frequency.value=v>0.9?1500:1150;
+  var f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=3;
+  bbEnv(g,t,0.5*v,0.001,0.05);o.connect(f);f.connect(g);g.connect(bbBus.drums);o.start(t);o.stop(t+0.07);bbKeep(o,t,t+0.07);
+}
+function bbHz(m){return 440*Math.pow(2,(m-69)/12);}
+function bbBassNote(m,t,d,v){
+  var ctx=bbBus.ctx,o=ctx.createOscillator(),o2=ctx.createOscillator(),lp=ctx.createBiquadFilter(),g=ctx.createGain(),end=t+d+0.12;
+  o.type='triangle';o2.type='sine';o.frequency.value=bbHz(m);o2.frequency.value=bbHz(m);
+  lp.type='lowpass';lp.frequency.value=900;lp.Q.value=0.6;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.6*v,t+0.008);g.gain.setTargetAtTime(0.32*v,t+0.02,0.09);g.gain.setTargetAtTime(0.0001,t+d,0.025);
+  o.connect(lp);o2.connect(lp);lp.connect(g);g.connect(bbBus.bass);o.start(t);o2.start(t);o.stop(end);o2.stop(end);bbKeep(o,t,end);bbKeep(o2,t,end);
+}
+function bbChord(notes,t,d,v){
+  var ctx=bbBus.ctx,lp=ctx.createBiquadFilter(),g=ctx.createGain(),end=t+d+0.2;
+  lp.type='lowpass';lp.frequency.value=1700;lp.Q.value=0.5;
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.16*v,t+0.012);g.gain.setTargetAtTime(0.09*v,t+0.03,0.12);g.gain.setTargetAtTime(0.0001,t+d,0.05);
+  lp.connect(g);g.connect(bbBus.chords);
+  notes.forEach(function(m){
+    var a=ctx.createOscillator(),b=ctx.createOscillator();a.type='triangle';b.type='sawtooth';
+    a.frequency.value=bbHz(m);b.frequency.value=bbHz(m);b.detune.value=6;
+    var bg=ctx.createGain();bg.gain.value=0.35;a.connect(lp);b.connect(bg);bg.connect(lp);
+    a.start(t);b.start(t);a.stop(end);b.stop(end);bbKeep(a,t,end);bbKeep(b,t,end);
+  });
+}
+/* un tempo (beat) della base: step 0-3 = conteggio, poi 12 battute da 4 tempi in loop */
+function bbBeat(step,t){
+  var B=60/metroBpm,fe=bbFe(),sw=fe==='straight'?0.5:2/3;
+  if(step<4){bbStick(t,step===0?1:0.75);bbQ.push({t:t,c:step+1});return;}
+  var s=step-4,bar=Math.floor(s/4)%12,beat=s%4,mn=bbMinor(),cr=(bbRootPc()+bbDeg(bar))%12;
+  if(beat===0)bbQ.push({t:t,bar:bar});
+  /* batteria: cassa 1 e 3, rullante 2 e 4, hi-hat in ottavi (swing/shuffle = terzina) */
+  if(beat===0||beat===2)bbKick(t,beat===0?1:0.8);
+  if(beat===1||beat===3)bbSnare(t,1);
+  if(fe==='swing'){bbHat(t,beat%2?0.75:0.95,0.11);if(beat%2)bbHat(t+B*sw,0.55,0.05);}
+  else{bbHat(t,0.85,0.045);bbHat(t+B*sw,fe==='shuffle'?0.7:0.5,0.045);}
+  /* basso: walking (swing), boogie (straight), shuffle R-5-6-5 */
+  var bm=40+((cr-4+12)%12),P;
+  if(fe==='swing'){P=mn?[0,3,7,10]:[0,4,7,9];bbBassNote(bm+P[beat],t,B*0.9,1);}
+  else{
+    P=fe==='shuffle'?(mn?[0,0,7,7,10,10,7,7]:[0,0,7,7,9,9,7,7]):(mn?[0,3,5,7,10,7,5,3]:[0,4,7,9,10,9,7,4]);
+    bbBassNote(bm+P[beat*2],t,B*sw*0.85,1);bbBassNote(bm+P[beat*2+1],t+B*sw,B*(1-sw)*0.85,0.85);
+  }
+  /* accordi di settima (dominante; m7 sull'armonica a minore naturale), comping leggero */
+  var rm=52+((cr-4+12)%12),ch=mn?[rm,rm+3,rm+7,rm+10]:[rm,rm+4,rm+7,rm+10];
+  if(fe==='swing'){if(beat===0)bbChord(ch,t,B*0.8,0.9);else if(beat===1)bbChord(ch,t+B*sw,B*0.3,0.7);}
+  else if(beat===1||beat===3)bbChord(ch,t,B*(fe==='shuffle'?0.5:0.35),0.85);
+}
+function bbSched(){
+  if(!bbRunning)return;var ctx=bbBus.ctx,now=ctx.currentTime,ahead=document.hidden?1.6:0.15;
+  bbNodes=bbNodes.filter(function(x){return x.e>now;});
+  while(bbNext<now-0.05){bbNext+=60/metroBpm;bbStep=bbStep<4?bbStep+1:bbStep+1;} /* colpi persi: si saltano restando in griglia */
+  while(bbNext<now+ahead){bbBeat(bbStep,bbNext);bbNext+=60/metroBpm;bbStep++;}
+}
+/* ── parte visiva ── */
+function bbMark(bar){
+  if(bar===bbShown)return;bbShown=bar;
+  document.querySelectorAll('#bbGrid .bb-bar').forEach(function(el,i){el.classList.toggle('on',i===bar);});
+}
+function bbCount(n){var c=document.getElementById('bbCount');if(!c)return;c.textContent=n||'';c.classList.toggle('on',!!n);}
+function bbDraw(){
+  if(!bbRunning)return;var now=bbBus.ctx.currentTime,cur=null;
+  while(bbQ.length&&bbQ[0].t<=now)cur=bbQ.shift();
+  if(cur){if(cur.c){bbCount(cur.c);bbMark(-1);}else{bbCount(0);bbMark(cur.bar);}}
+  bbRaf=requestAnimationFrame(bbDraw);
+}
+function bbBtnUI(){
+  var b=document.getElementById('bbStart');if(!b)return;b.classList.toggle('running',bbRunning);
+  b.textContent=bbRunning?'■ '+t('bbStopT'):'▶ '+t('bbStartT');
+}
+function bbRender(){
+  var g=document.getElementById('bbGrid');if(!g)return;var mn=bbMinor(),h='';
+  for(var i=0;i<12;i++)h+='<div class="bb-bar'+(i===bbShown?' on':'')+'"><span class="n">'+(i+1)+'</span><div class="d">'+bbDegName(i)+'</div><div class="c">'+bbChordName(i)+'</div></div>';
+  g.innerHTML=h;
+  var harp=currentKey.name,key=BB_NAMES[bbRootPc()]+(mn?'m':''),posTxt=mn?'':' · '+(lang==='it'?['1ª','2ª','3ª'][bbPos-1]+' posizione':['1st','2nd','3rd'][bbPos-1]+' position');
+  document.getElementById('bbKey').innerHTML=t('bbHarp')+' <i>'+harp+'</i> → '+t('bbBlues')+' <b>'+key+'</b>'+posTxt+(mn?'<small>'+t('bbNm')+'</small>':'');
+  document.querySelectorAll('#bbPos .metro-btn').forEach(function(b){var p=+b.dataset.pos;b.classList.toggle('active',!mn&&p===bbPos);b.disabled=mn;
+    b.textContent=lang==='it'?['1ª','2ª cross harp','3ª'][p-1]:['1st','2nd cross harp','3rd'][p-1];});
+  document.querySelectorAll('#bbFeel .metro-btn').forEach(function(b){b.classList.toggle('active',b.dataset.feel===bbFe());});
+  var q=document.getElementById('bbQuick');if(q)q.checked=bbQuick;
+  var bp=document.getElementById('bbBpm');if(bp)bp.textContent=metroBpm;
+  document.querySelectorAll('[data-bbt]').forEach(function(e){e.textContent=t(e.dataset.bbt);});
+  document.querySelectorAll('[data-bbvol]').forEach(function(r){var k=r.dataset.bbvol;r.value=bbVol[k];r.nextElementSibling.textContent=bbVol[k]+'%';});
+  bbBtnUI();
+}
+/* ── avvio e stop (separati dal metronomo, che si ferma quando parte la base) ── */
+function bbStart(){
+  var ctx=getMetroCtx();if(ctx.state!=='running'&&ctx.resume)ctx.resume();bbOut();
+  if(metroRunning)toggleMetro();
+  bbRunning=true;bbStep=0;bbQ=[];bbShown=-2;bbNext=ctx.currentTime+0.1;
+  bbSched();clearInterval(bbTimer);bbTimer=setInterval(bbSched,25);cancelAnimationFrame(bbRaf);bbRaf=requestAnimationFrame(bbDraw);bbBtnUI();
+}
+function bbStop(){
+  bbRunning=false;clearInterval(bbTimer);bbTimer=null;cancelAnimationFrame(bbRaf);
+  bbNodes.forEach(function(x){try{x.n.stop();}catch(e){}});bbNodes=[];bbQ=[];bbCount(0);bbMark(-1);bbBtnUI();
+}
+(function(){
+  var st=document.getElementById('bbStart');if(!st)return;
+  st.addEventListener('click',function(){if(bbRunning)bbStop();else bbStart();});
+  var _tm=toggleMetro;toggleMetro=function(){_tm.apply(this,arguments);if(metroRunning&&bbRunning)bbStop();};
+  var _bc2=bpmChange;bpmChange=function(){_bc2.apply(this,arguments);var b=document.getElementById('bbBpm');if(b)b.textContent=metroBpm;};
+  var _sf=setFeel;setFeel=function(){_sf.apply(this,arguments);bbRender();};
+  document.getElementById('bbBpmDown').addEventListener('click',function(){bpmChange(-1);});
+  document.getElementById('bbBpmUp').addEventListener('click',function(){bpmChange(1);});
+  setupLongPress('bbBpmDown',function(){bpmChange(-1);});
+  setupLongPress('bbBpmUp',function(){bpmChange(1);});
+  document.querySelectorAll('#bbPos .metro-btn').forEach(function(b){b.addEventListener('click',function(){
+    bbPos=+b.dataset.pos;try{localStorage.setItem('hl_bb_pos',bbPos);}catch(e){}bbRender();});});
+  document.getElementById('bbQuick').addEventListener('change',function(e){bbQuick=e.target.checked;try{localStorage.setItem('hl_bb_qc',bbQuick?'1':'0');}catch(x){}bbRender();});
+  document.querySelectorAll('[data-bbvol]').forEach(function(r){r.addEventListener('input',function(){
+    bbVol[r.dataset.bbvol]=+r.value;r.nextElementSibling.textContent=r.value+'%';bbApplyVol();try{localStorage.setItem('hl_bb_vol',JSON.stringify(bbVol));}catch(e){}});});
+  document.addEventListener('visibilitychange',function(){if(bbRunning)bbSched();});
+  /* iPhone: sblocca l'audio al primo tocco */
+  function unlock(){
+    var c=getMetroCtx();if(c.state!=='running'&&c.resume)c.resume();
+    try{var b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0);}catch(e){}
+    document.removeEventListener('touchend',unlock,true);document.removeEventListener('click',unlock,true);
+  }
+  document.addEventListener('touchend',unlock,true);document.addEventListener('click',unlock,true);
+  /* la tonalità segue il selettore dell'armonica e la lingua lo switch IT/EN */
+  var _bc=buildCOF;buildCOF=function(){_bc.apply(this,arguments);bbRender();};
+  var _at=applyTx;applyTx=function(){_at.apply(this,arguments);bbRender();};
+  bbRender();
+})();
+
+
 applyTx();
 render();
 restoreDraft();
