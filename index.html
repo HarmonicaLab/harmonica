@@ -364,7 +364,13 @@
   /* ── CIRCLE OF FIFTHS ── */
   .cof-subtitle { font-size: 0.72rem; color: var(--muted); margin-bottom: 14px; }
   .cof-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
-  #cofSvg { width: 100%; max-width: 360px; height: auto; }
+  #cofSvg { width: 100%; max-width: 440px; height: auto; }
+  #cofSvg .sseg{cursor:pointer;transition:fill .2s}
+  .cof-info .cof-use{display:inline-flex;align-items:center;gap:6px;margin:3px 6px 3px 0;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);font:800 .76rem Montserrat,sans-serif;color:var(--text);cursor:pointer}
+  .cof-info .cof-use.main{background:#BF8C3A;border-color:#BF8C3A;color:#111}
+  .cof-info .cof-use.on{outline:2px solid #A02818;outline-offset:1px}
+  .cof-info .cof-song{display:block;margin-bottom:6px;color:#A02818;font-style:italic;font-weight:800}
+  body:not(.light) .cof-info .cof-song{color:#e0705c}
   .cof-info {
     min-height: 48px; padding: 10px 14px;
     background: var(--surface2); border-radius: 10px;
@@ -844,9 +850,9 @@ body:not(.light) body.scala-on .perc:not(.tonica)::after{background:#F2EEE6;colo
 <!-- CIRCLE OF FIFTHS -->
 <div class="card">
   <h2 class="section-label" id="cofTitle">Circolo delle Quinte</h2>
-  <p class="cof-subtitle" id="cofSubtitle">Clicca una tonalità per selezionarla. La chiave evidenziata è quella attiva.</p>
+  <p class="cof-subtitle" id="cofSubtitle">Tocca l'anello esterno con la tonalità del brano: ti dice che armonica usare. Al centro tocchi direttamente l'armonica.</p>
   <div class="cof-wrap">
-    <svg id="cofSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg id="cofSvg" viewBox="-42 -42 484 484" xmlns="http://www.w3.org/2000/svg"></svg>
   </div>
   <div class="cof-info" id="cofInfo"></div>
 </div>
@@ -1956,6 +1962,10 @@ function cofIndexOf(key) {
   return COF_KEYS.indexOf(map[key] || key);
 }
 
+let cofSong=null;
+function cofSongPick(k,minor){if(cofSong&&cofSong.k===k&&cofSong.m===minor)cofSong=null;else cofSong={k:k,m:minor};buildCOF();}
+function cofSongHarps(){if(!cofSong)return [];var r=cofIndexOf(cofSong.k);if(r<0)return [];function H(d){return COF_KEYS[(r+d+12)%12];}
+  return cofSong.m?[{h:H(-2),p:'3ª',main:true,d:'minore'},{h:H(-1),p:'2ª',main:false,d:'minore con bending'}]:[{h:H(-1),p:'2ª',main:true,d:'blues, rock'},{h:H(0),p:'1ª',main:false,d:'melodie, folk'}];}
 function buildCOF() {
   const svg = document.getElementById('cofSvg');
   svg.innerHTML = '';
@@ -2014,6 +2024,8 @@ function buildCOF() {
     pathInner.setAttribute('fill', isActive ? 'rgba(232,200,74,0.25)' : 'rgba(74,232,180,0.05)');
     pathInner.setAttribute('stroke','var(--border)');
     pathInner.setAttribute('stroke-width','1');
+    pathInner.setAttribute('class','sseg');pathInner.addEventListener('click',()=>cofSongPick(minorKey,true));
+    if(cofSong&&cofSong.m&&cofIndexOf(cofSong.k)===cofIndexOf(minorKey))pathInner.setAttribute('fill','rgba(160,40,24,.25)');
     svg.appendChild(pathInner);
 
     const mx=cx+(r2+r3)/2*Math.cos(midAngle), my=cy+(r2+r3)/2*Math.sin(midAngle);
@@ -2025,6 +2037,19 @@ function buildCOF() {
     tmin.style.pointerEvents='none';
     tmin.textContent = minorKey+'m';
     svg.appendChild(tmin);
+    // ── anello esterno: tonalità del brano ──
+    {const lt=document.body.classList.contains('light'),r4=r1+6,r5=r1+38,g=.012,isS=cofSong&&!cofSong.m&&cofSong.k===key,base=lt?'rgba(255,255,255,.55)':'rgba(255,255,255,.04)';
+     const Q=(r,a)=>(cx+r*Math.cos(a)).toFixed(2)+','+(cy+r*Math.sin(a)).toFixed(2);
+     const so=document.createElementNS('http://www.w3.org/2000/svg','path');
+     so.setAttribute('d','M'+Q(r4,angle+g)+' L'+Q(r5,angle+g)+' A'+r5+','+r5+' 0 0,1 '+Q(r5,nextAngle-g)+' L'+Q(r4,nextAngle-g)+' A'+r4+','+r4+' 0 0,0 '+Q(r4,angle+g)+'Z');
+     so.setAttribute('fill',isS?'#A02818':base);so.setAttribute('stroke',isS?'#A02818':'var(--border)');so.setAttribute('stroke-width','1');so.setAttribute('class','sseg');
+     so.addEventListener('click',()=>cofSongPick(key,false));
+     if(!isS){so.addEventListener('mouseenter',()=>so.setAttribute('fill','rgba(160,40,24,.14)'));so.addEventListener('mouseleave',()=>so.setAttribute('fill',base));}
+     svg.appendChild(so);
+     const ts=document.createElementNS('http://www.w3.org/2000/svg','text');
+     ts.setAttribute('x',(cx+(r4+r5)/2*Math.cos(midAngle)).toFixed(1));ts.setAttribute('y',(cy+(r4+r5)/2*Math.sin(midAngle)).toFixed(1));
+     ts.setAttribute('text-anchor','middle');ts.setAttribute('dominant-baseline','central');ts.setAttribute('font-size','13');ts.setAttribute('font-weight','800');ts.setAttribute('font-family','Montserrat, sans-serif');
+     ts.setAttribute('fill',isS?'#F2EEE6':(lt?'#A02818':'#e0705c'));ts.style.pointerEvents='none';ts.textContent=key;svg.appendChild(ts);}
   });
 
   // center circle
@@ -2051,6 +2076,16 @@ function buildCOF() {
   ct2.textContent = 'armonica';
   svg.appendChild(ct2);
 
+  // armoniche consigliate per il brano
+  {const lt=document.body.classList.contains('light'),NS='http://www.w3.org/2000/svg';
+   const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);e.style.pointerEvents='none';svg.appendChild(e);return e;};
+   const Q=(r,a)=>(cx+r*Math.cos(a)).toFixed(2)+','+(cy+r*Math.sin(a)).toFixed(2);
+   cofSongHarps().forEach(o=>{const i=COF_KEYS.indexOf(o.h);if(i<0)return;const a0=i/n*2*Math.PI-Math.PI/2,a1=a0+2*Math.PI/n,g=.02,col=o.main?'#BF8C3A':(lt?'#111':'#F2EEE6');
+     mk('path',{d:'M'+Q(r2+2,a0+g)+' L'+Q(r1-2,a0+g)+' A'+(r1-2)+','+(r1-2)+' 0 0,1 '+Q(r1-2,a1-g)+' L'+Q(r2+2,a1-g)+' A'+(r2+2)+','+(r2+2)+' 0 0,0 '+Q(r2+2,a0+g)+'Z',fill:'none',stroke:col,'stroke-width':'3'});
+     const am=a0+Math.PI/n+.19,rb=r1-15,bx=(cx+rb*Math.cos(am)).toFixed(1),by=(cy+rb*Math.sin(am)).toFixed(1);
+     mk('circle',{cx:bx,cy:by,r:'11',fill:col,stroke:lt?'#FBF9F4':'#161412','stroke-width':'2'});
+     mk('text',{x:bx,y:by,'text-anchor':'middle','dominant-baseline':'central','font-size':'10','font-weight':'800','font-family':'Montserrat, sans-serif',fill:o.main?'#111':(lt?'#F2EEE6':'#111')}).textContent=o.p;});
+   mk('text',{x:cx,y:-26,'text-anchor':'middle','dominant-baseline':'central','font-size':'11','font-weight':'800','font-style':'italic','font-family':'Montserrat, sans-serif',fill:lt?'#A02818':'#e0705c','letter-spacing':'.5'}).textContent=lang==='it'?'TONALITÀ DEL BRANO':'SONG KEY';}
   // update info box
   updateCOFInfo(activeKey);
 }
@@ -2094,11 +2129,14 @@ function updateCOFInfo(keyName) {
   const relMin = getRelativeMinor(keyName);
 
   const isIT = lang === 'it';
-  info.innerHTML = `
+  let sx='';const sh=cofSongHarps();if(sh.length){const en={'minore':'minor','minore con bending':'minor with bending','blues, rock':'blues, rock','melodie, folk':'melodies, folk'};
+    sx='<span class="cof-song">'+(isIT?'Brano in ':'Song in ')+cofSong.k+(cofSong.m?'m':'')+' → '+(isIT?'usa l\'armonica:':'use the harmonica:')+'</span>';
+    sh.forEach(o=>{const on=cofIndexOf(currentKeyObj.name)===COF_KEYS.indexOf(o.h);sx+='<button type="button" class="cof-use'+(o.main?' main':'')+(on?' on':'')+'" onclick="selectCOFKey(\''+o.h+'\')">'+o.h+' · '+o.p+' pos. <span style="font-weight:600">('+(isIT?o.d:en[o.d])+')</span></button>';});sx+='<br><br>';}
+  info.innerHTML = sx+`
     <strong>${isIT?'Armonica in':'Harmonica in'} ${keyName}</strong><br>
     🎵 <b>${isIT?'1ª posizione':'1st position'}:</b> ${isIT?'suoni in':'plays in'} <b>${keyName}</b> — ${isIT?'straight harp':'straight harp'}<br>
     🎸 <b>${isIT?'2ª posizione (cross harp)':'2nd position (cross harp)'}:</b> ${isIT?'suoni in':'plays in'} <b>${pos2}</b> — ${isIT?'ideale per blues':'ideal for blues & rock'}<br>
-    🎷 <b>${isIT?'3ª posizione':'3rd position'}:</b> ${isIT?'suoni in':'plays in'} <b>${pos3}</b> — ${isIT?'ideale per minore/jazz':'ideal for minor & jazz'}<br>
+    🎷 <b>${isIT?'3ª posizione':'3rd position'}:</b> ${isIT?'suoni in':'plays in'} <b>${pos3}m</b> — ${isIT?'ideale per minore/jazz':'ideal for minor & jazz'}<br>
     🔄 <b>${isIT?'12ª posizione':'12th position'}:</b> ${isIT?'suoni in':'plays in'} <b>${pos12}</b> — ${isIT?'draw bend position':'draw bend position'}<br>
     🎶 <b>${isIT?'Relativa minore':'Relative minor'}:</b> <b>${relMin}m</b>
   `;
