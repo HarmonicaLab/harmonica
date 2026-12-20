@@ -664,6 +664,16 @@ body .cell-btn.overdraw.active{background:rgba(21,111,166,.26);border-color:#1F8
 .note-chart .hole-row .hole-number-cell{background:#4a4038 !important;border-radius:7px !important;border:0 !important;color:#f3efe8 !important;padding:8px 0 !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),inset 0 -3px 6px rgba(0,0,0,.28) !important}
 @media (max-width:560px){.note-chart .hole-row td:not(.row-label){padding:4px 1px !important}.note-chart .hole-row .hole-number-cell{padding:6px 0 !important;border-radius:6px !important}}
 </style>
+<style>/* percorso della scala */
+body.scala-on .cell-btn:not(.perc):not(.empty):not(.active):not([class*=detected]){opacity:.2;filter:grayscale(1);box-shadow:none !important}
+body.scala-on .in-scale{outline:none !important}
+body.scala-on .perc{position:relative;overflow:visible !important}
+body.scala-on .perc::after{content:attr(data-n);position:absolute;top:-7px;left:-7px;z-index:2;min-width:19px;height:19px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#111;color:#F2EEE6;font:800 italic 10.5px/19px Montserrat,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25);pointer-events:none}
+body.scala-on .tonica{box-shadow:0 0 0 2.5px #BF8C3A,0 4px 14px rgba(191,140,58,.35) !important}
+body.scala-on .tonica::after{background:#BF8C3A;color:#111}
+body:not(.light) body.scala-on .perc:not(.tonica)::after{background:#F2EEE6;color:#111}
+@media (max-width:600px){body.scala-on .perc::after{top:-6px;left:-5px;min-width:15px;height:15px;font-size:8.5px;line-height:15px;padding:0 3px}}
+</style>
 </head>
 <body class="light">
 
@@ -1187,6 +1197,7 @@ function buildChart() {
         btn.className = 'cell-btn ' + row.type;
         btn.textContent = nl(midi);
         btn.dataset.midi = midi;
+        btn.dataset.hole = i + 1;
         btn.addEventListener('click', () => selectNote(midi, btn));
         if (midi === selectedMidi) btn.classList.add('active');
       } else {
@@ -1889,8 +1900,27 @@ function refreshScaleLegend(scaleName) {
   leg.textContent=scaleName+' '+FLAT_NAMES[root]+' · '+t('posOrd')[curPos-1]+' '+t('posLbl')+': '+notes.join(' — ');
 }
 
+
+/* ===== Percorso della scala (v2): numeri 1-2-3… dalla nota di casa più grave in su, il resto in grigio =====
+   Una casella per nota: prima soffiate/aspirate, poi bending, poi overblow/overdraw; a parità, il foro più basso.
+   Regola Harmonica Lab: il 3 soffiato non si usa mai (si suona il 2 aspirato). */
+function hlPathClear(cells){[].forEach.call(cells,function(el){el.classList.remove('perc','tonica');el.removeAttribute('data-n');});document.body.classList.remove('scala-on');}
+function hlPath(cells,root,info){
+  hlPathClear(cells);var best={};
+  [].forEach.call(cells,function(el){
+    if(!el.classList.contains('in-scale'))return;var n=info(el);if(!n||isNaN(n.m))return;
+    if(n.d==='blow'&&n.h===3)return;
+    var r=(n.d==='blow'||n.d==='draw')?0:(/^over/.test(n.d)?2:(n.d==='drawmicro'?3:1)),s=r*100+n.h;
+    if(!best[n.m]||s<best[n.m].s)best[n.m]={el:el,s:s};});
+  var ms=Object.keys(best).map(Number).sort(function(a,b){return a-b;}),i0=-1,i,k=0;
+  for(i=0;i<ms.length;i++)if(((ms[i]%12)+12)%12===root){i0=i;break;}
+  if(i0<0)return;
+  for(i=i0;i<ms.length;i++){var e=best[ms[i]].el;e.classList.add('perc');e.setAttribute('data-n',++k);if(((ms[i]%12)+12)%12===root)e.classList.add('tonica');}
+  document.body.classList.add('scala-on');
+}
 function updateScaleHighlight() {
   document.querySelectorAll('.cell-btn').forEach(b=>b.classList.remove('in-scale'));
+  hlPathClear(document.querySelectorAll('.cell-btn'));
   if(!currentScale) return;
   const root=scaleRootPc();
   const scaleSet=new Set(currentScale.map(i=>(root+i)%12));
@@ -1898,6 +1928,7 @@ function updateScaleHighlight() {
     const midi=parseInt(btn.dataset.midi);
     if(!isNaN(midi)&&scaleSet.has(((midi%12)+12)%12)) btn.classList.add('in-scale');
   });
+  hlPath(document.querySelectorAll('.cell-btn:not(.empty)'),root,function(b){var c=b.classList;return {m:parseInt(b.dataset.midi),h:+b.dataset.hole,d:c.contains('blow')?'blow':c.contains('draw')?'draw':c.contains('overblow')?'overblow':c.contains('overdraw')?'overdraw':'bend'};});
 }
 
 // ═══════════════════════════════════════
