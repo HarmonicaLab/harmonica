@@ -1965,7 +1965,29 @@ function cofIndexOf(key) {
 let cofSong=null;
 function cofSongPick(k,minor){if(cofSong&&cofSong.k===k&&cofSong.m===minor)cofSong=null;else cofSong={k:k,m:minor};buildCOF();}
 function cofSongHarps(){if(!cofSong)return [];var r=cofIndexOf(cofSong.k);if(r<0)return [];function H(d){return COF_KEYS[(r+d+12)%12];}
-  return cofSong.m?[{h:H(-2),p:'3ª',main:true,d:'minore'},{h:H(-1),p:'2ª',main:false,d:'minore con bending'}]:[{h:H(-1),p:'2ª',main:true,d:'blues, rock'},{h:H(0),p:'1ª',main:false,d:'melodie, folk'}];}
+  return cofSong.m?[{h:H(-2),p:'3ª',main:true,d:'minore'},{h:H(-1),p:'2ª',main:false,d:'minore con bending'}]:[{h:H(-1),p:'2ª',main:true,d:'blues, rock'},{h:H(0),p:'1ª',main:false,d:'melodie, folk'},{h:H(-2),p:'3ª',main:false,d:'suono minore'}];}
+function cofSongInfo(curName,selFn){
+  var box=document.getElementById('cofInfo');if(!box||!cofSong)return;var it=lang==='it',sh=cofSongHarps();
+  var r=COF_KEYS.indexOf(cofNorm2(cofSong.k));function H(d){return COF_KEYS[(r+d+12)%12];}
+  var en={'minore':'minor','minore con bending':'minor with bending','blues, rock':'blues, rock','melodie, folk':'melodies, folk','suono minore':'minor sound'};
+  var nm=cofSong.k+(cofSong.m?'m':''),h='<span class="cof-song">'+(it?'Brano in ':'Song in ')+nm+' → '+(it?'usa l\'armonica:':'use the harmonica:')+'</span>';
+  sh.forEach(function(o){var on=cofNorm2(curName)===o.h&&!/^Low /.test(curName);h+='<button type="button" class="cof-use'+(o.main?' main':'')+(on?' on':'')+'" onclick="'+selFn+'(\''+o.h+'\')">'+o.h+' · '+o.p+' pos. <span style="font-weight:600">('+(it?o.d:en[o.d])+')</span></button>';});
+  h+='<br><br><strong>'+(it?'Brano in ':'Song in ')+nm+(it?': che armonica per ogni posizione':': which harmonica for each position')+'</strong><br>';
+  if(!cofSong.m){
+    h+='<b>'+(it?'1ª posizione':'1st position')+':</b> '+(it?'armonica in':'harmonica in')+' <b>'+H(0)+'</b> — '+(it?'stessa tonalità del brano':'same key as the song')+'<br>'
+     +'<b>'+(it?'2ª posizione (cross harp)':'2nd position (cross harp)')+':</b> '+(it?'armonica in':'harmonica in')+' <b>'+H(-1)+'</b> — '+(it?'una quarta sopra il brano, ideale per il blues':'a fourth above the song, ideal for blues')+'<br>'
+     +'<b>'+(it?'3ª posizione':'3rd position')+':</b> '+(it?'armonica in':'harmonica in')+' <b>'+H(-2)+'</b> — '+(it?'un tono sotto il brano, suono minore (dorico)':'a whole step below the song, minor (dorian) sound')+'<br>'
+     +'<b>'+(it?'12ª posizione':'12th position')+':</b> '+(it?'armonica in':'harmonica in')+' <b>'+H(1)+'</b><br>';
+  }else{
+    h+='<b>'+(it?'3ª posizione':'3rd position')+':</b> '+(it?'armonica in':'harmonica in')+' <b>'+H(-2)+'</b> — '+(it?'un tono sotto il brano, la scelta classica per il minore':'a whole step below the song, the classic choice for minor')+'<br>'
+     +'<b>'+(it?'2ª posizione':'2nd position')+':</b> '+(it?'armonica in':'harmonica in')+' <b>'+H(-1)+'</b> — '+(it?'una quarta sopra il brano, la terza minore va presa piegando il 3 aspirato':'a fourth above the song, bend 3 draw for the minor third')+'<br>'
+     +'<b>'+(it?'Relativa maggiore':'Relative major')+':</b> <b>'+H(-3)+'</b><br>';
+  }
+  h+='<span style="display:block;margin-top:6px;font-style:italic">'+(it?'Si legge dal brano all\'armonica. Per vedere cosa suona un\'armonica, tocca il cerchio centrale.':'Read from song to harmonica. To see what a harmonica plays, tap the middle ring.')+'</span>';
+  box.innerHTML=h;
+}
+function cofNorm2(n){n=String(n).replace(/^Low /,'');var m={'C#':'Db','D#':'Eb','G#':'Ab','A#':'Bb','Gb':'F#','Cb':'B'};return m[n]||n;}
+
 function buildCOF() {
   const svg = document.getElementById('cofSvg');
   svg.innerHTML = '';
@@ -2087,7 +2109,7 @@ function buildCOF() {
      mk('text',{x:bx,y:by,'text-anchor':'middle','dominant-baseline':'central','font-size':'10','font-weight':'800','font-family':'Montserrat, sans-serif',fill:o.main?'#111':(lt?'#F2EEE6':'#111')}).textContent=o.p;});
    mk('text',{x:cx,y:-26,'text-anchor':'middle','dominant-baseline':'central','font-size':'11','font-weight':'800','font-style':'italic','font-family':'Montserrat, sans-serif',fill:lt?'#A02818':'#e0705c','letter-spacing':'.5'}).textContent=lang==='it'?'TONALITÀ DEL BRANO':'SONG KEY';}
   // update info box: con un brano scelto, mostra l'armonica consigliata
-  {const sh=cofSongHarps();updateCOFInfo(sh.length?sh[0].h:activeKey);}
+  if(cofSong)cofSongInfo(currentKeyObj.name,'selectCOFKey');else updateCOFInfo(activeKey);
 }
 
 function getRelativeMinor(major) {
@@ -2133,7 +2155,7 @@ function updateCOFInfo(keyName) {
     sx='<span class="cof-song">'+(isIT?'Brano in ':'Song in ')+cofSong.k+(cofSong.m?'m':'')+' → '+(isIT?'usa l\'armonica:':'use the harmonica:')+'</span>';
     sh.forEach(o=>{const on=cofIndexOf(currentKeyObj.name)===COF_KEYS.indexOf(o.h);sx+='<button type="button" class="cof-use'+(o.main?' main':'')+(on?' on':'')+'" onclick="selectCOFKey(\''+o.h+'\')">'+o.h+' · '+o.p+' pos. <span style="font-weight:600">('+(isIT?o.d:en[o.d])+')</span></button>';});sx+='<br><br>';}
   info.innerHTML = sx+`
-    <strong>${isIT?'Armonica in':'Harmonica in'} ${keyName}</strong><br>
+    <strong>${isIT?'Con l\'armonica in':'With a harmonica in'} ${keyName}</strong><br>
     🎵 <b>${isIT?'1ª posizione':'1st position'}:</b> ${isIT?'suoni in':'plays in'} <b>${keyName}</b> — ${isIT?'straight harp':'straight harp'}<br>
     🎸 <b>${isIT?'2ª posizione (cross harp)':'2nd position (cross harp)'}:</b> ${isIT?'suoni in':'plays in'} <b>${pos2}</b> — ${isIT?'ideale per blues':'ideal for blues & rock'}<br>
     🎷 <b>${isIT?'3ª posizione':'3rd position'}:</b> ${isIT?'suoni in':'plays in'} <b>${pos3}m</b> — ${isIT?'ideale per minore/jazz':'ideal for minor & jazz'}<br>
