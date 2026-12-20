@@ -745,6 +745,16 @@ body:not(.dark) header h1{color:#9A6E26 !important;-webkit-text-fill-color:#9A6E
 #gridCard.pinned .hole-num{height:24px}
 @media (max-width:520px){.hole-wrap{gap:3px}.hole-num{height:28px;border-radius:6px}}
 </style>
+<style>/* percorso della scala */
+body.scala-on #harpVisual :is(.hcell,.hbend):not(.perc):not(.empty):not(.active){opacity:.2;filter:grayscale(1);box-shadow:none !important}
+body.scala-on .in-scale{outline:none !important}
+body.scala-on .perc{position:relative;overflow:visible !important}
+body.scala-on .perc::after{content:attr(data-n);position:absolute;top:-7px;left:-7px;z-index:2;min-width:19px;height:19px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#111;color:#F2EEE6;font:800 italic 10.5px/19px Montserrat,sans-serif;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.25);pointer-events:none}
+body.scala-on .tonica{box-shadow:0 0 0 2.5px #BF8C3A,0 4px 14px rgba(191,140,58,.35) !important}
+body.scala-on .tonica::after{background:#BF8C3A;color:#111}
+body.dark body.scala-on .perc:not(.tonica)::after{background:#F2EEE6;color:#111}
+@media (max-width:600px){body.scala-on .perc::after{top:-6px;left:-5px;min-width:15px;height:15px;font-size:8.5px;line-height:15px;padding:0 3px}}
+</style>
 </head>
 <body>
 <!-- Ingresso abbonati: parola del mese (per cambiarla: nuovo codice in HL_PASS, vedi nota nello script) -->
@@ -2192,15 +2202,33 @@ function buildScaleSel(){
     b.onclick=function(){curScale=sc.id;buildScaleSel();scaleHighlight();};c.appendChild(b);});
   scaleHighlight();
 }
+
+/* ===== Percorso della scala (v2): numeri 1-2-3… dalla nota di casa più grave in su, il resto in grigio =====
+   Una casella per nota: prima soffiate/aspirate, poi bending, poi overblow/overdraw; a parità, il foro più basso.
+   Regola Harmonica Lab: il 3 soffiato non si usa mai (si suona il 2 aspirato). */
+function hlPathClear(cells){[].forEach.call(cells,function(el){el.classList.remove('perc','tonica');el.removeAttribute('data-n');});document.body.classList.remove('scala-on');}
+function hlPath(cells,root,info){
+  hlPathClear(cells);var best={};
+  [].forEach.call(cells,function(el){
+    if(!el.classList.contains('in-scale'))return;var n=info(el);if(!n||isNaN(n.m))return;
+    if(n.d==='blow'&&n.h===3)return;
+    var r=(n.d==='blow'||n.d==='draw')?0:(/^over/.test(n.d)?2:(n.d==='drawmicro'?3:1)),s=r*100+n.h;
+    if(!best[n.m]||s<best[n.m].s)best[n.m]={el:el,s:s};});
+  var ms=Object.keys(best).map(Number).sort(function(a,b){return a-b;}),i0=-1,i,k=0;
+  for(i=0;i<ms.length;i++)if(((ms[i]%12)+12)%12===root){i0=i;break;}
+  if(i0<0)return;
+  for(i=i0;i<ms.length;i++){var e=best[ms[i]].el;e.classList.add('perc');e.setAttribute('data-n',++k);if(((ms[i]%12)+12)%12===root)e.classList.add('tonica');}
+  document.body.classList.add('scala-on');
+}
 function scaleHighlight(){
   buildPosSel();
   var sc=null;SCALES.forEach(function(x){if(x.id===curScale)sc=x;});
   var root=(((currentKey.scaleRoot||currentKey.root)+(posOn()?POS_OFF[curPos-1]:0))%12+12)%12,leg=document.getElementById('scaleLeg');
   var cells=document.querySelectorAll('#harpVisual .hcell,#harpVisual .hbend');
-  [].forEach.call(cells,function(el){el.classList.remove('in-scale');});
+  [].forEach.call(cells,function(el){el.classList.remove('in-scale');});hlPathClear(cells);
   if(!sc||!sc.iv){if(leg){leg.classList.remove('on');leg.textContent='';}return;}
   var set={};sc.iv.forEach(function(i){set[(root+i)%12]=1;});
-  [].forEach.call(cells,function(el){var n=el._hlNote;if(n&&set[((n.midi%12)+12)%12])el.classList.add('in-scale');});
+  [].forEach.call(cells,function(el){var n=el._hlNote;if(n&&set[((n.midi%12)+12)%12])el.classList.add('in-scale');});hlPath(cells,root,function(el){var n=el._hlNote;return n?{m:n.midi,d:n.dir,h:n.hole}:null;});
   if(leg){leg.textContent=t(sc.key)+' '+NNAMES[root]+(posOn()?' · '+t('posOrd')[curPos-1]+' '+t('posLbl'):'')+': '+sc.iv.map(function(i){return NNAMES[(root+i)%12];}).join(' — ');leg.classList.add('on');}
 }
 (function(){var _b=buildHarpVisual;buildHarpVisual=function(){_b.apply(this,arguments);scaleHighlight();};})();
