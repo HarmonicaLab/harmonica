@@ -2086,8 +2086,8 @@ function buildCOF() {
      mk('circle',{cx:bx,cy:by,r:'11',fill:col,stroke:lt?'#FBF9F4':'#161412','stroke-width':'2'});
      mk('text',{x:bx,y:by,'text-anchor':'middle','dominant-baseline':'central','font-size':'10','font-weight':'800','font-family':'Montserrat, sans-serif',fill:o.main?'#111':(lt?'#F2EEE6':'#111')}).textContent=o.p;});
    mk('text',{x:cx,y:-26,'text-anchor':'middle','dominant-baseline':'central','font-size':'11','font-weight':'800','font-style':'italic','font-family':'Montserrat, sans-serif',fill:lt?'#A02818':'#e0705c','letter-spacing':'.5'}).textContent=lang==='it'?'TONALITÀ DEL BRANO':'SONG KEY';}
-  // update info box
-  updateCOFInfo(activeKey);
+  // update info box: con un brano scelto, mostra l'armonica consigliata
+  {const sh=cofSongHarps();updateCOFInfo(sh.length?sh[0].h:activeKey);}
 }
 
 function getRelativeMinor(major) {
