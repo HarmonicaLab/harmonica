@@ -850,7 +850,7 @@ body:not(.light) body.scala-on .perc:not(.tonica)::after{background:#F2EEE6;colo
 <!-- CIRCLE OF FIFTHS -->
 <div class="card">
   <h2 class="section-label" id="cofTitle">Circolo delle Quinte</h2>
-  <p class="cof-subtitle" id="cofSubtitle">Anello esterno: tocca la tonalità del brano e vedi quale armonica usare (i brani minori sono nell'anello piccolo). Anello di mezzo: tocca un'armonica e vedi in quali tonalità suona.</p>
+  <p class="cof-subtitle" id="cofSubtitle">In che tonalità è il brano? Tocca la lettera rossa all'esterno e vedi quale armonica usare. Se il brano è minore (Am, Em…), tocca le lettere rosse piccole all'interno.</p>
   <div class="cof-wrap">
     <svg id="cofSvg" viewBox="-42 -42 484 484" xmlns="http://www.w3.org/2000/svg"></svg>
   </div>
@@ -1983,7 +1983,6 @@ function cofSongInfo(curName,selFn){
      +'<b>'+(it?'2ª posizione':'2nd position')+':</b> '+(it?'armonica in':'harmonica in')+' <b>'+H(-1)+'</b> — '+(it?'una quarta sopra il brano, la terza minore va presa piegando il 3 aspirato':'a fourth above the song, bend 3 draw for the minor third')+'<br>'
      +'<b>'+(it?'Relativa maggiore':'Relative major')+':</b> <b>'+H(-3)+'</b><br>';
   }
-  h+='<span style="display:block;margin-top:6px;font-style:italic">'+(it?'Per vedere in quali tonalità suona un\'armonica, toccala nell\'anello di mezzo.':'To see which keys a harmonica plays, tap it in the middle ring.')+'</span>';
   box.innerHTML=h;
 }
 function cofNorm2(n){n=String(n).replace(/^Low /,'');var m={'C#':'Db','D#':'Eb','G#':'Ab','A#':'Bb','Gb':'F#','Cb':'B'};return m[n]||n;}
@@ -1991,7 +1990,7 @@ function cofNorm2(n){n=String(n).replace(/^Low /,'');var m={'C#':'Db','D#':'Eb',
 function buildCOF() {
   const svg = document.getElementById('cofSvg');
   svg.innerHTML = '';
-  {const sb=document.getElementById('cofSubtitle');if(sb)sb.textContent=lang==='it'?'Anello esterno: tocca la tonalità del brano e vedi quale armonica usare (i brani minori sono nell\'anello piccolo). Anello di mezzo: tocca un\'armonica e vedi in quali tonalità suona.':'Outer ring: tap the song key to see which harmonica to use (minor songs are in the small ring). Middle ring: tap a harmonica to see which keys it plays.';}
+  {const sb=document.getElementById('cofSubtitle');if(sb)sb.textContent=lang==='it'?'In che tonalità è il brano? Tocca la lettera rossa all\'esterno e vedi quale armonica usare. Se il brano è minore (Am, Em…), tocca le lettere rosse piccole all\'interno.':'What key is the song in? Tap the red letter on the outside to see which harmonica to use. If the song is minor (Am, Em…), tap the small red letters on the inside.';}
   const cx=200, cy=200, r1=155, r2=110, r3=70;
   const n = COF_KEYS.length;
 
