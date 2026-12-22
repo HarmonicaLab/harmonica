@@ -252,6 +252,9 @@ body.dark .diap-box{border-color:var(--border)}
  #workBox{grid-area:work;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:16px;align-items:stretch}
  .col-l,.col-r{display:block;min-width:0}
  #workBox .card{margin-bottom:16px}
+ .col-r{display:flex;flex-direction:column}
+ .col-r>.card{flex:none}
+ #spCard.pinned,#bbCard.pinned{order:-1}
  #gridCard.pinned{max-height:calc(100vh - 28px)}
  .wrap>.card{margin-bottom:16px}
  .top-bar{grid-area:top} header{grid-area:head} #keyCard{grid-area:key} #tunerCard{grid-area:tuner} #gridCard{grid-area:grid}
@@ -805,6 +808,14 @@ body.dark #bbCard.pinned{background:rgba(17,17,17,.95) !important;box-shadow:0 1
  #bbCard.pinned .metro-controls{gap:10px}
  #bbCard.pinned .metro-bpm-val{font-size:1.7rem}
  #bbCard.pinned .metro-bpm-btn{width:38px;height:38px}
+}
+@media (max-width:1099px) and (max-height:640px){
+ #bbCard.pinned .bb-key{display:none}
+ #bbCard.pinned .bb-headbar{margin-bottom:2px}
+}
+@media (max-width:1099px) and (max-height:480px){
+ #bbCard.pinned .bb-grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+ #bbCard.pinned .bb-bar .c{display:none}
 }
 </style>
 <style>/* percorso della scala */
@@ -2368,19 +2379,48 @@ function pinUI(){
   c.classList.toggle('pinned',gridPinned);b.classList.toggle('active',gridPinned);
   l.textContent=gridPinned?t('pinOn'):t('pinOff');b.title=t('pinTip');
 }
+/* sbloccando, la pagina resta dove stavi leggendo (niente salti) */
+function pinKeep(card,fn){
+  var best=null,area=0,H=window.innerHeight;
+  document.querySelectorAll('.wrap .card').forEach(function(e){
+    if(e===card||e.classList.contains('pinned'))return;
+    var q=e.getBoundingClientRect(),v=Math.min(q.bottom,H)-Math.max(q.top,0);if(v<=0||!q.width)return;
+    v*=e.closest('.col-l')?1000:1;if(v>area){area=v;best=e;}});
+  var root=document.documentElement,y=best?best.getBoundingClientRect().top:0;root.style.overflowAnchor='none';
+  fn();
+  if(best){var d=best.getBoundingClientRect().top-y;if(Math.abs(d)>1)window.scrollBy(0,d);}
+  requestAnimationFrame(function(){requestAnimationFrame(function(){root.style.overflowAnchor='';});});
+}
+/* telefono e tablet: griglia in alto e barra in basso stanno insieme solo se resta spazio per leggere la TAB;
+   altrimenti resta bloccata l'ultima scelta. keep: 'grid' oppure 'bar' */
+function pinFit(keep){
+  if(!gridPinned||!(spPinned||bbPinned))return;
+  var g=document.getElementById('gridCard'),c=document.getElementById(bbPinned?'bbCard':'spCard');
+  if(getComputedStyle(c).position!=='fixed')return;
+  if(window.innerHeight-g.offsetHeight-c.offsetHeight-(document.body.classList.contains('mt-pad')?74:0)-18>=170)return;
+  if(keep==='grid'){
+    pinKeep(c,pinBarOff);
+  }else pinKeep(g,function(){gridPinned=false;try{localStorage.setItem('hl_grid_pin','0');}catch(e){}pinUI();});
+}
+/* libera la barra (Brano o Base) che era bloccata */
+function pinBarOff(){
+  if(bbPinned){bbPinned=false;try{localStorage.setItem('hl_bb_pin','0');}catch(e){}bbPinUI();}
+  else if(spPinned){spPinned=false;try{localStorage.setItem('hl_sp_pin','0');}catch(e){}spPinUI();}
+}
 function togglePin(){
   gridPinned=!gridPinned;try{localStorage.setItem('hl_grid_pin',gridPinned?'1':'0');}catch(e){}
-  pinUI();
+  if(gridPinned){pinUI();pinFit('grid');}else pinKeep(document.getElementById('gridCard'),pinUI);
   if(gridPinned){var c=document.getElementById('gridCard'),r=c.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*0.5)c.scrollIntoView({block:'start',behavior:'smooth'});}
 }
 pinUI();
 /* Blocca il box Brano: su computer resta in cima alla colonna di destra, su telefono diventa una barra in fondo */
 var spPinned=false;try{spPinned=localStorage.getItem('hl_sp_pin')==='1';}catch(e){}
 var spPinRO=null;
+/* spazio in fondo alla pagina per la barra bloccata (Brano o Base), anche con il mini accordatore acceso */
 function spPinPad(){
-  var c=document.getElementById('spCard');if(!c)return;
-  var fixed=spPinned&&getComputedStyle(c).position==='fixed';
-  document.body.style.paddingBottom=fixed?(c.offsetHeight+24+(document.body.classList.contains('mt-pad')?74:0))+'px':'';
+  var c=document.getElementById(bbPinned?'bbCard':'spCard'),p='';if(!c)return;
+  if((bbPinned||spPinned)&&getComputedStyle(c).position==='fixed')p=(c.offsetHeight+24+(document.body.classList.contains('mt-pad')?74:0))+'px';
+  if(document.body.style.paddingBottom!==p)document.body.style.paddingBottom=p;
 }
 function spPinUI(){
   var c=document.getElementById('spCard'),b=document.getElementById('spPinBtn'),l=document.getElementById('spPinLbl');if(!c||!b)return;
@@ -2391,18 +2431,13 @@ function spPinUI(){
 }
 function toggleSpPin(){
   spPinned=!spPinned;try{localStorage.setItem('hl_sp_pin',spPinned?'1':'0');}catch(e){}
-  spPinUI();
-  if(!spPinned){var c=document.getElementById('spCard');c.scrollIntoView({block:'start',behavior:'smooth'});}
+  if(spPinned){spPinUI();pinFit('bar');}else pinKeep(document.getElementById('spCard'),spPinUI);
 }
 /* Base Blues: Blocca. Su computer resta ferma nella colonna di destra, accanto alla TAB; su telefono diventa una barra in fondo.
    Si blocca uno solo tra Brano e Base, così non si coprono. */
 var bbPinned=false;try{bbPinned=localStorage.getItem('hl_bb_pin')==='1';}catch(e){}
 var bbPinRO=null;
-function bbPinPad(){
-  var c=document.getElementById('bbCard');if(!c)return;
-  if(bbPinned&&getComputedStyle(c).position==='fixed')document.body.style.paddingBottom=(c.offsetHeight+24+(document.body.classList.contains('mt-pad')?74:0))+'px';
-  else if(!spPinned)document.body.style.paddingBottom='';
-}
+function bbPinPad(){spPinPad();}
 function bbPinUI(){
   var c=document.getElementById('bbCard'),b=document.getElementById('bbPinBtn'),l=document.getElementById('bbPinLbl');if(!c||!b)return;
   c.classList.toggle('pinned',bbPinned);b.classList.toggle('active',bbPinned);
@@ -2411,13 +2446,12 @@ function bbPinUI(){
   bbPinPad();
 }
 function toggleBbPin(){
+  if(!bbPinned&&spPinned)pinKeep(document.getElementById('spCard'),pinBarOff);
   bbPinned=!bbPinned;try{localStorage.setItem('hl_bb_pin',bbPinned?'1':'0');}catch(e){}
-  if(bbPinned&&spPinned){spPinned=false;try{localStorage.setItem('hl_sp_pin','0');}catch(e){}spPinUI();}
-  bbPinUI();
-  if(!bbPinned){document.getElementById('bbCard').scrollIntoView({block:'start',behavior:'smooth'});}
+  if(bbPinned){bbPinUI();pinFit('bar');}else pinKeep(document.getElementById('bbCard'),bbPinUI);
 }
 (function(){
-  var _tsp=toggleSpPin;toggleSpPin=function(){_tsp.apply(this,arguments);if(spPinned&&bbPinned){bbPinned=false;try{localStorage.setItem('hl_bb_pin','0');}catch(e){}bbPinUI();spPinPad();}};
+  var _tsp=toggleSpPin;toggleSpPin=function(){if(!spPinned&&bbPinned)pinKeep(document.getElementById('bbCard'),pinBarOff);_tsp.apply(this,arguments);};
   if(bbPinned&&spPinned){spPinned=false;spPinUI();}
   var _br=bbRender;bbRender=function(){_br.apply(this,arguments);bbPinUI();};
   bbPinUI();
@@ -2426,8 +2460,8 @@ function socUI(){[['socTitle','socTitle'],['socSite','socSite'],['socAcad','socA
 (function(){
   var pr=document.getElementById('spPitch');if(pr&&pr.closest('.sp-row'))pr.closest('.sp-row').classList.add('sp-pitchrow');
   var vr=document.getElementById('ytVol');if(vr&&vr.closest('.sp-row'))vr.closest('.sp-row').classList.add('yt-volrow');
-  window.addEventListener('resize',spPinPad);
-  spPinUI();socUI();
+  var _pw=window.innerWidth;window.addEventListener('resize',function(){spPinPad();if(window.innerWidth!==_pw){_pw=window.innerWidth;pinFit('bar');}});
+  spPinUI();socUI();setTimeout(function(){pinFit('bar');},0);
 })();
 try{if(window.innerWidth>=700)document.getElementById('legDet').open=true;}catch(e){}
 
