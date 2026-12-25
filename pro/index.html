@@ -188,6 +188,12 @@ body.dark .diap-box{border-color:var(--border)}
 .chip.chord .arr{color:var(--purple)}
 .chip.chord .hn{color:var(--purple)}
 .chip.separator{background:transparent;border:1.5px dashed var(--border);font-family:'Montserrat',sans-serif;font-size:1rem;min-width:24px;padding:6px 8px}
+.chip.separator.deg,.chip.separator.deg.sel{background:var(--gold) !important;border:1.5px solid var(--gold);min-width:42px;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.chip.separator.deg span{font-family:'Anton',sans-serif;font-style:italic;font-size:1.3rem;line-height:1;color:#111}
+.chip.separator.deg.sel{outline:3px solid var(--red);outline-offset:2px}
+.deg-btns{display:inline-flex;gap:6px}
+.deg-btns .btn{min-width:46px;justify-content:center;border-color:var(--gold);font-family:'Anton',sans-serif;font-style:italic;font-size:1.05rem;letter-spacing:.02em}
+.degt{color:var(--text);font-weight:800;font-style:italic}
 .empty-msg{font-size:.8rem;color:var(--muted);padding:6px 0;font-family:'Montserrat',sans-serif}
 .txt-out{padding:10px 14px;background:var(--surface2);border-radius:8px;font-family:'Montserrat',sans-serif;font-size:.95rem;color:var(--text);letter-spacing:2px;word-break:break-all;min-height:40px;border:1px solid var(--border);user-select:all;margin-bottom:10px}
 .btm-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
@@ -967,6 +973,7 @@ body.gate-on #hlGate{display:flex}
     <button class="btn" id="trillBtn" onclick="toggleTrillPanel()"><svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg> <span id="trillLbl"></span></button>
     <button class="btn" id="dualBtn" onclick="toggleDualPanel()"><svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="6" height="14" rx="1.5"/><rect x="14" y="5" width="6" height="14" rx="1.5"/></svg> <span id="dualLbl"></span></button>
     <button class="btn" id="octBtn" onclick="toggleOctPanel()">8<sup>va</sup> <span id="octLbl"></span></button>
+    <span class="deg-btns" id="degBtns" role="group"><button class="btn" type="button" onclick="addDeg(1)">I</button><button class="btn" type="button" onclick="addDeg(4)">IV</button><button class="btn" type="button" onclick="addDeg(5)">V</button></span>
    </div>
    <div class="tb-group">
     <button class="btn" id="longBtn" onclick="toggleLong()"><svg class="tbi ln" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h15"/><path d="M14 7l5 5-5 5"/></svg> <span id="longLbl"></span></button>
@@ -1245,7 +1252,7 @@ body.gate-on #hlGate{display:flex}
 <script>
 var lang='it';
 var TX={
-  it:{sub:'Armonica diatonica in',tbHelp:'Cosa fanno i segni',hChord:'più fori suonati insieme in un unico segno',hTrill:'alternanza veloce tra due fori (es. 4~5)',hDual:'due fori suonati insieme, soffiati o aspirati',hOct:'due fori a un\'ottava di distanza, con quelli in mezzo coperti dalla lingua',hLong:'segna la nota come lunga (barra dopo la nota)',hTB:'tongue block: la nota si suona con la lingua appoggiata sui fori',vib:'Vibrato',trem:'Tremolo',wah:'Wah-wah',hVib:'throat vibrato: onda ampia sotto la nota, il suono oscilla con la gola',hTrem:'throat tremolo: onda leggera sotto la nota, il volume pulsa piano',hWah:'wah-wah: + mano chiusa, o mano aperta; di guancia, con la mano o tutti e due',hSep:'aggiunge la stanghetta | di fine battuta',hNl:'manda la tablatura a capo, su una nuova riga',tsLbl:'Ultime note',tsGo:'vai alla tablatura',draftBack:'Bozza ripristinata',key:'Scegli la tonalità',stepMic:'Accendi il microfono',grid:'Griglia note',tab:'Tablatura',
+  it:{sub:'Armonica diatonica in',tbHelp:'Cosa fanno i segni',hChord:'più fori suonati insieme in un unico segno',hTrill:'alternanza veloce tra due fori (es. 4~5)',hDual:'due fori suonati insieme, soffiati o aspirati',hOct:'due fori a un\'ottava di distanza, con quelli in mezzo coperti dalla lingua',hLong:'segna la nota come lunga (barra dopo la nota)',hTB:'tongue block: la nota si suona con la lingua appoggiata sui fori',vib:'Vibrato',trem:'Tremolo',wah:'Wah-wah',hVib:'throat vibrato: onda ampia sotto la nota, il suono oscilla con la gola',hTrem:'throat tremolo: onda leggera sotto la nota, il volume pulsa piano',hWah:'wah-wah: + mano chiusa, o mano aperta; di guancia, con la mano o tutti e due',degN:'Gradi del blues',hDeg:'primo, quarto e quinto grado: segna in quale punto del giro si suona quel riff, come nella Base Blues 12 battute. Per metterlo davanti a una nota gi\u00e0 scritta, tocca prima la nota',hSep:'aggiunge la stanghetta | di fine battuta',hNl:'manda la tablatura a capo, su una nuova riga',tsLbl:'Ultime note',tsGo:'vai alla tablatura',draftBack:'Bozza ripristinata',key:'Scegli la tonalità',stepMic:'Accendi il microfono',grid:'Griglia note',tab:'Tablatura',
     micOn:'Attiva microfono',micOff:'Stop',idle:'in attesa',silence:'silenzio',intune:'in tune',
     high:'troppo alta',low:'troppo bassa',blowbend:'blow bend',drawbend:'bend rilevato',
     overblow:'overblow',overdraw:'overdraw',oob:'fuori range',
@@ -1263,7 +1270,7 @@ var TX={
     copied:'Copiato!',pdfLeg:'Legenda',pdfGraph:'Tablatura grafica',pdfTxt:'Tablatura testo',pdfFoot:'Generato con Harmonica Lab Tool Pro',
     gridHint:'Clicca una nota per aggiungerla alla tablatura',diap:'Diapason',legSum:'Legenda colori',pinOn:'Bloccato',pinOff:'Blocca',pinTip:'Tieni la griglia sempre in vista mentre scorri la pagina',posLbl:'pos.',posTitle:'Posizione',spPinOff:'Blocca',spPinOn:'Bloccato',spPinTip:'Tieni il lettore del brano sempre a portata di mano mentre scrivi la tablatura',socTitle:'Seguici',btTitle:'Cerchi una base su cui suonare?',btText:'Scegli una Backing Track HL, copia il link e incollalo qui sotto.',btCta:'Apri la playlist',socSite:'Sito',socAcad:'Academy',posOrd:['1ª','2ª','3ª'],scaleNone:'Nessuna',scaleMajor:'Maggiore',scalePenta:'Pentatonica',scaleBlues:'Blues',scaleMinor:'Minore nat.',scaleMixo:'Misolidia',scaleDorian:'Dorica',diapHint:'Diapason attivo: tocca una nota per ascoltarla (non viene scritta in tablatura)',diapPick:'Tocca una nota',
     ytHist:'I tuoi link più usati',ytUses:'volte',ytUse1:'volta',ytRm:'Togli dalla lista',chord:'Accordo',chordOn:'Accordo ON',addChord:'Aggiungi accordo',cofTitle:'Circolo delle quinte',bbTitle:'Base Blues 12 battute',bbPinTip:'Tieni la base sempre a portata di mano mentre leggi la tablatura',bbSub:'Un giro blues che suona in loop: improvvisa sopra con l\'armonica. La tonalità segue l\'armonica scelta in alto.',bbPosL:'Posizione:',bbQuick:'Quick change (IV alla battuta 2)',bbVolAll:'Generale',bbVolDrums:'Batteria',bbVolBass:'Basso',bbVolChords:'Accordi',bbHint:'BPM e feel sono gli stessi del metronomo. Quando parte la base il metronomo si ferma: il tempo lo tiene la batteria.',bbStartT:'Avvia la base',bbStopT:'Ferma',bbHarp:'Armonica in',bbBlues:'Blues in',bbNm:'Armonica a minore naturale: blues minore, posizione fissa.',cofSub:'In che tonalità è il brano? Tocca la lettera rossa all\'esterno e vedi quale armonica usare. Se il brano è minore (Am, Em…), tocca le lettere rosse piccole all\'interno.',ytOr:'oppure',ytVol:'Volume',ytFixed:'Questo video accetta solo le velocità fisse: ho scelto la più vicina.',ytPh:'Incolla qui un link YouTube',ytGo:'Apri',ytSpeed:'Velocità',ytLoop:'Loop A-B',ytBad:'Link non valido: incolla un indirizzo di un video YouTube.',ytLoading:'Carico il video…',ytNet:'Non riesco a collegarmi a YouTube. Controlla la connessione.',ytEmbed:'Questo video non si può riprodurre fuori da YouTube (lo ha bloccato chi lo ha caricato). Prova un altro video o carica il file.',ytGone:'Video non trovato o privato.',ytNote:'Con un link YouTube hai velocità, loop A-B e salti di 5 secondi. Intonazione, riconoscimento della tonalità e forma d\'onda funzionano solo caricando un file. Se registri, il brano entra solo attraverso le casse.',spTitle:'Brano · Tempo, intonazione e loop',spKeyOrig:'Tonalità del brano',spKeyNow:'Tonalità ora',spKeyEst:'stimata, puoi correggerla',spKeyAnalyzing:'analizzo…',spKeyMaj:'maggiore',spKeyMin:'minore',spHarpTitle:'Armonica consigliata',spPos1:'1ª posizione',spPos2:'2ª posizione (cross harp, blues)',spPos3:'3ª posizione (minore)',spUse:'Usa',spInUse:'in uso',spChoose:'Scegli un file audio',spHint:'MP3, WAV, M4A e video MP4 (si usa solo l\'audio). Il brano resta sul tuo dispositivo: non viene caricato su internet.',spTempo:'Tempo',spPitch:'Intonazione',spLoop:'Loop',spSnap:'Scatta a semitono',spLoading:'Carico il brano…',spTapAgain:'se non senti nulla, premi di nuovo Play',spErr:'Non riesco a leggere questo file. Se è un video, prova con un MP4 o esporta l\'audio in MP3.',recSync:'Sincronizza',recSyncL:'◀ Anticipa armonica',recSyncR:'Ritarda armonica ▶',recSyncHint:'Al centro (0) la registrazione resta com\'è. Se l\'armonica arriva dopo il brano sposta il cursore a sinistra, se arriva prima spostalo a destra. Con cuffie Bluetooth di solito serve molto più anticipo (250-600 ms).',recMix:'Includi il brano nella registrazione',recMixHint:'Usa le cuffie, così il microfono non registra anche il brano che esce dalle casse.',recTitle:'Registra audio',recStart:'Registra',recStop:'Stop',recHint:'Suona e registrati: puoi riascoltarti e scaricare l\'audio. Le registrazioni restano qui finché non chiudi o ricarichi la pagina, quindi scaricale per tenerle.',recTake:'Registrazione',recPrep:'Preparo l\'MP3',recName:'Nome della registrazione',recDownload:'Scarica',recDelete:'Elimina',recErr:'Microfono non disponibile.',autoHint:'Modalità Auto: suona e tieni la nota per almeno 1-2 secondi per inserirla.',lng:'Nota lunga',dual:'2 fori',addDual:'Aggiungi 2 fori',dualChip:'due fori',oct:'Ottava',addOct:'Aggiungi ottava',octLow:'Foro basso',octHigh:'Foro alto',octClosed:'Chiusi con la lingua:',octSpan:'Scegli due fori con almeno un foro in mezzo da chiudere con la lingua.',trill:'Trillo',addTrill:'Aggiungi trillo',trillA:'Foro A',trillB:'Foro B',trillBlow:'Soffiata ↑',trillDraw:'Aspirata ↓',trillSame:'Scegli due fori diversi per il trillo.',dualSame:'Scegli due fori diversi.'},
-  en:{sub:'Diatonic harmonica in',tbHelp:'What the marks do',hChord:'several holes played together as one mark',hTrill:'fast alternation between two holes (e.g. 4~5)',hDual:'two holes played together, blow or draw',hOct:'two holes an octave apart, with the ones in between blocked by the tongue',hLong:'marks the note as long (bar after the note)',hTB:'tongue block: the note is played with the tongue resting on the holes',vib:'Vibrato',trem:'Tremolo',wah:'Wah-wah',hVib:'throat vibrato: wide wave under the note, the sound wavers from the throat',hTrem:'throat tremolo: gentle wave under the note, the volume pulses softly',hWah:'wah-wah: + hand closed, o hand open; with the cheek, the hand or both',hSep:'adds the | bar line',hNl:'moves the tablature to a new line',tsLbl:'Last notes',tsGo:'go to tablature',draftBack:'Draft restored',key:'Choose your key',stepMic:'Turn on the microphone',grid:'Note grid',tab:'Tab',
+  en:{sub:'Diatonic harmonica in',tbHelp:'What the marks do',hChord:'several holes played together as one mark',hTrill:'fast alternation between two holes (e.g. 4~5)',hDual:'two holes played together, blow or draw',hOct:'two holes an octave apart, with the ones in between blocked by the tongue',hLong:'marks the note as long (bar after the note)',hTB:'tongue block: the note is played with the tongue resting on the holes',vib:'Vibrato',trem:'Tremolo',wah:'Wah-wah',hVib:'throat vibrato: wide wave under the note, the sound wavers from the throat',hTrem:'throat tremolo: gentle wave under the note, the volume pulses softly',hWah:'wah-wah: + hand closed, o hand open; with the cheek, the hand or both',degN:'Blues degrees',hDeg:'first, fourth and fifth degree: shows where in the 12-bar blues that riff is played, as in the 12-bar blues backing. To put it before a note already written, tap the note first',hSep:'adds the | bar line',hNl:'moves the tablature to a new line',tsLbl:'Last notes',tsGo:'go to tablature',draftBack:'Draft restored',key:'Choose your key',stepMic:'Turn on the microphone',grid:'Note grid',tab:'Tab',
     micOn:'Enable microphone',micOff:'Stop',idle:'waiting',silence:'silence',intune:'in tune',
     high:'too sharp',low:'too flat',blowbend:'blow bend',drawbend:'bend detected',
     overblow:'overblow',overdraw:'overdraw',oob:'out of range',
@@ -2762,6 +2769,22 @@ function replaceNote(){
   if(!curMatch&&!lastStableMatch){var h=document.getElementById('selHint');if(h){h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash');}return;}
   var idx=Array.from(selected)[0],old=tabList[idx],nw=copyNote(curMatch||lastStableMatch);if(old&&old.long)nw.long=true;if(old&&old.tb)nw.tb=true;if(old&&old.vib)nw.vib=true;if(old&&old.trem)nw.trem=true;if(old&&old.wah)nw.wah=true;snap();tabList[idx]=nw;selected.clear();render();setAddBtn(!!(curMatch||lastStableMatch),curMatch||lastStableMatch);
 }
+var DEG={1:'I',4:'IV',5:'V'};
+function noteCount(l){return l.filter(function(n){return n.type!=='newline'&&n.type!=='separator';}).length;}
+function sepTxt(n){return DEG[n.deg]?DEG[n.deg]+':':'|';}
+function sepHtml(n){return DEG[n.deg]?'<span class="degt">'+DEG[n.deg]+':</span>':'|';}
+/* I, IV, V: in fondo alla TAB, oppure davanti alla nota selezionata; su un grado gia' messo lo cambia */
+function addDeg(d){
+  snap();var it={type:'separator',deg:d};
+  if(selected.size){
+    var i=Math.min.apply(null,Array.from(selected)),o=tabList[i];
+    if(o&&o.type==='separator'&&o.deg)tabList[i]=it;
+    else if(selected.size===1&&insMode==='after')tabList.splice(i+1,0,it);
+    else tabList.splice(i,0,it);
+    selected.clear();
+  }else tabList.push(it);
+  render();
+}
 function addSeparator(){snap();placeItem({type:'separator'});render();}
 function addNewline(){snap();placeItem({type:'newline'});render();}
 function toggleSel(i){if(selected.has(i))selected.delete(i);else selected.add(i);render();setAddBtn(!!(curMatch||lastStableMatch),curMatch||lastStableMatch);}
@@ -2871,6 +2894,7 @@ function fillTbHelp(){
     var b=document.getElementById(r[0]),nm=r[1]?((document.getElementById(r[1])||{}).textContent||''):'TB';
     if(b)b.title=nm+': '+t(r[2]);
     h+='<dt>'+nm.replace(/[<>&]/g,'')+'</dt><dd>'+t(r[2])+'</dd>';
+    if(r[0]==='octBtn'){h+='<dt>I \u00b7 IV \u00b7 V</dt><dd>'+t('hDeg')+'</dd>';var dg=document.getElementById('degBtns');if(dg){dg.setAttribute('aria-label',t('degN'));dg.title=t('degN')+': '+t('hDeg');}}
   });
   var s=document.getElementById('tbHelpSum');if(s)s.textContent=t('tbHelp');
   var d=document.getElementById('tbHelpList');if(d)d.innerHTML=h;
@@ -2900,7 +2924,7 @@ function tabSideEffects(){
   if(!has){document.getElementById('tsNotes').innerHTML='';return;}
   var items=tabList.filter(function(n){return n.type!=='newline';}).slice(-8),h='';
   items.forEach(function(n){
-    if(n.type==='separator'){h+='<span class="ts-sep">|</span>';return;}
+    if(n.type==='separator'){h+='<span class="ts-sep">'+sepHtml(n)+'</span>';return;}
     var d=n.dir||'';var tx=itemTxt(n);
     h+='<span class="ts-n cn '+d+'">'+String(tx).replace(/[<>&]/g,'')+'</span>';
   });
@@ -2927,7 +2951,7 @@ function render(){
     if(n.type==='newline'){lines.push([]);str+='\n';strH+='\n';}
     else{
       lines[lines.length-1].push({n:n,i:i});
-      if(n.type==='separator'){str+='| ';strH+='| ';}
+      if(n.type==='separator'){str+=sepTxt(n)+' ';strH+=sepHtml(n)+' ';}
       else{str+=itemTxt(n)+' ';strH+=itemHtml(n)+' ';}
     }
   }
@@ -2938,8 +2962,8 @@ function render(){
       var item=line[c],n=item.n,idx=item.i;
       var chip=document.createElement('div');
       if(n.type==='separator'){
-        chip.className='chip separator'+(selected.has(idx)?' sel':'');
-        chip.innerHTML='<span style="pointer-events:none">|</span>';
+        chip.className='chip separator'+(DEG[n.deg]?' deg':'')+(selected.has(idx)?' sel':'');
+        chip.innerHTML='<span style="pointer-events:none">'+(DEG[n.deg]||'|')+'</span>';
       }else if(n.type==='chord'){
         chip.className='chip chord'+(selected.has(idx)?' sel':'');
         var notes=n.notes||[];
@@ -2989,7 +3013,7 @@ function saveSess(){localStorage.setItem('harp_v4',JSON.stringify(sessions));}
 function saveSession(){
   if(!tabList.length){alert(t('noSave'));return;}
   var str=tabList.filter(function(n){return n.type!=='newline';}).map(function(n){
-    if(n.type==='separator')return '|';
+    if(n.type==='separator')return sepTxt(n);
     return itemTxt(n);
   }).join(' ');
   if(activeSess!==null){
@@ -3031,7 +3055,7 @@ function renderSess(){
       var d=new Date(s.updated);
       var ds=d.toLocaleDateString(lang==='it'?'it-IT':'en-GB',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString(lang==='it'?'it-IT':'en-GB',{hour:'2-digit',minute:'2-digit'});
       row.innerHTML='<div class="sess-name" ondblclick="startRename('+idx+',this,event)">'+s.name+'</div>'+
-        '<div class="sess-meta">'+(s.key||'C')+' · '+s.notes.length+' '+(lang==='it'?'note':'notes')+' · '+ds+'</div>'+
+        '<div class="sess-meta">'+(s.key||'C')+' · '+noteCount(s.notes)+' '+(lang==='it'?'note':'notes')+' · '+ds+'</div>'+
         '<button class="sess-del" onclick="deleteSession('+idx+',event)">✕</button>';
       list.appendChild(row);
     })(i);
@@ -3051,7 +3075,9 @@ function exportPDF(){
     var cells=[];
     for(var c=0;c<line.length;c++){
       var n=line[c];
-      if(n.type==='separator'){
+      if(n.type==='separator'&&DEG[n.deg]){
+        cells.push('<td style="padding:6px 12px;text-align:center;border-radius:12px;background:#BF8C3A;border:1px solid #BF8C3A;color:#111"><div style="font-family:Anton,sans-serif;font-style:italic;font-weight:400;font-size:24px;line-height:1.1">'+DEG[n.deg]+'</div></td>');
+      }else if(n.type==='separator'){
         cells.push('<td style="padding:6px 8px;text-align:center;font-family:Montserrat,sans-serif;font-weight:700;border-radius:12px;border:1.5px dashed #aaa"><div style="font-size:18px;font-weight:700">|</div></td>');
       }else if(n.type==='chord'){
         var notes=n.notes||[];
@@ -3076,10 +3102,10 @@ function exportPDF(){
     noteRows.push('<div class="prow">'+cells.map(function(c){return c.replace(/^<td/,'<div class="pc"').replace(/<\/td>$/,'</div>');}).join('')+'</div>');
   }
   var tabTxt=tabList.filter(function(n){return n.type!=='newline';}).map(function(n){
-    if(n.type==='separator')return '|';
+    if(n.type==='separator')return sepTxt(n);
     return itemTxt(n);
   }).join(' ');
-  var tabTxtH=tabList.map(function(n){return n.type==='newline'?'<br>':(n.type==='separator'?'|':itemHtml(n));}).join(' ');
+  var tabTxtH=tabList.map(function(n){return n.type==='newline'?'<br>':(n.type==='separator'?sepHtml(n):itemHtml(n));}).join(' ');
   var logoSrc=(document.querySelector('.hl-logo')||{}).src||'';
   var lg=function(c,bg,l){return '<div class="li"><div class="ls" style="border-color:'+c+';background:'+bg+'"></div>'+l+'</div>';};
   var legend=lg('#0f9d76','rgba(15,157,118,.12)',t('legBlow'))+lg('#B07F2A','rgba(176,127,42,.14)',t('legDraw'))+lg('#e88c32','rgba(232,140,50,.12)',t('legB1'))+lg('#e84a4a','rgba(232,74,74,.12)',t('legB2'))+lg('#8b5a2b','rgba(139,90,43,.12)',t('legB3'))+lg('#9933ee','rgba(153,51,238,.12)',t('legOB'))+lg('#2299dd','rgba(34,153,221,.12)',t('legOD'))+lg('#C47A12','rgba(214,140,40,.12)',t('legMB'));
@@ -3092,11 +3118,11 @@ function exportPDF(){
    +'.sec h2{font-size:10px;font-weight:800;font-style:italic;color:#6f6a60;text-transform:uppercase;letter-spacing:.14em;margin:0 0 12px}'
    +'.prow{display:flex;flex-wrap:wrap;gap:6px 5px;margin-bottom:12px;align-items:stretch}.pc{flex:0 0 auto;min-width:40px;max-width:130px;break-inside:avoid;page-break-inside:avoid;display:flex;flex-direction:column;justify-content:center}'
    +'table{border-collapse:separate;border-spacing:0}.txt{font-family:Montserrat,sans-serif;font-size:14px;background:#F2EEE6;border-radius:12px;padding:12px 16px;word-break:break-word;letter-spacing:2px;line-height:1.8;border:1px solid rgba(17,17,17,.12)}'
-   +'.cn.blow{color:#0f9d76}.cn.draw{color:#B07F2A}.cn.drawbend1,.cn.blowbend1{color:#e88c32}.cn.drawbend2,.cn.blowbend2{color:#e84a4a}.cn.drawbend3{color:#8b5a2b}.cn.overblow{color:#9933ee}.cn.overdraw{color:#2299dd}.lgarrow{color:#A02818}.eft{display:inline-block;vertical-align:middle;margin-left:3px;color:#A02818}.eft .wv{width:26px;height:9px;display:block}'
+   +'.degt{color:#8A5F1E;font-weight:800;font-style:italic}.cn.blow{color:#0f9d76}.cn.draw{color:#B07F2A}.cn.drawbend1,.cn.blowbend1{color:#e88c32}.cn.drawbend2,.cn.blowbend2{color:#e84a4a}.cn.drawbend3{color:#8b5a2b}.cn.overblow{color:#9933ee}.cn.overdraw{color:#2299dd}.lgarrow{color:#A02818}.eft{display:inline-block;vertical-align:middle;margin-left:3px;color:#A02818}.eft .wv{width:26px;height:9px;display:block}'
    +'.leg{display:flex;gap:14px;flex-wrap:wrap}.li{display:flex;align-items:center;gap:6px;font-size:11px;color:#444}.ls{width:12px;height:12px;border-radius:4px;border:1.5px solid}'
    +'.foot{margin-top:22px;font-size:10px;color:#6f6a60;text-align:center;line-height:1.6}.foot span{color:#A9741F}';
   var html='<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+sessName+'</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,700;0,800;1,700;1,800&display=swap" rel="stylesheet"><style>'+css+'</style></head><body>'
-   +'<div class="head">'+(logoSrc?'<img src="'+logoSrc+'" alt="Harmonica Lab">':'')+'<div><div class="brand">Harmonica Lab <b>Tool Pro</b></div><h1>'+sessName+'</h1><div class="sub">'+t('sub')+' '+currentKey.name+' · '+tabList.length+' '+(lang==='it'?'note':'notes')+' · '+date+'</div></div></div>'
+   +'<div class="head">'+(logoSrc?'<img src="'+logoSrc+'" alt="Harmonica Lab">':'')+'<div><div class="brand">Harmonica Lab <b>Tool Pro</b></div><h1>'+sessName+'</h1><div class="sub">'+t('sub')+' '+currentKey.name+' · '+noteCount(tabList)+' '+(lang==='it'?'note':'notes')+' · '+date+'</div></div></div>'
    +'<div class="sec"><h2>'+t('pdfGraph')+'</h2>'+noteRows.join('')+'</div>'
    +'<div class="sec"><h2>'+t('pdfTxt')+'</h2><div class="txt">'+tabTxtH+'</div></div>'
    +'<div class="sec"><h2>'+t('pdfLeg')+'</h2><div class="leg">'+legend+'</div></div>'
