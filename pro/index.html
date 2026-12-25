@@ -188,7 +188,7 @@ body.dark .diap-box{border-color:var(--border)}
 .chip.chord .arr{color:var(--purple)}
 .chip.chord .hn{color:var(--purple)}
 .chip.separator{background:transparent;border:1.5px dashed var(--border);font-family:'Montserrat',sans-serif;font-size:1rem;min-width:24px;padding:6px 8px}
-.chip.separator.deg,.chip.separator.deg.sel{background:var(--gold) !important;border:1.5px solid var(--gold);min-width:42px;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.chip.separator.deg,.chip.separator.deg.sel{background:var(--cta) !important;border:0 !important;box-shadow:0 4px 12px rgba(185,143,46,.3),inset 0 1px 0 rgba(255,255,255,.5);min-width:42px;align-self:stretch;display:flex;align-items:center;justify-content:center}
 .chip.separator.deg span{font-family:'Anton',sans-serif;font-style:italic;font-size:1.3rem;line-height:1;color:#111}
 .chip.separator.deg.sel{outline:3px solid var(--red);outline-offset:2px}
 .deg-btns{display:inline-flex;gap:6px}
@@ -769,7 +769,7 @@ body:not(.dark) header h1{color:#9A6E26 !important;-webkit-text-fill-color:#9A6E
 .bb-bar .n{position:absolute;top:5px;left:9px;font-size:.6rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
 .bb-bar .d{font-family:'Anton',sans-serif;font-style:italic;font-size:1.7rem;line-height:1.05;color:var(--text)}
 .bb-bar .c{font-family:'Montserrat',sans-serif;font-size:.8rem;font-weight:800;color:var(--red)}
-.bb-bar.on{background:var(--gold);border-color:var(--gold);transform:scale(1.05);box-shadow:0 8px 20px rgba(191,140,58,.38)}
+.bb-bar.on{background:var(--cta) border-box;border-color:transparent;transform:scale(1.05);box-shadow:0 6px 18px rgba(185,143,46,.35),inset 0 1px 0 rgba(255,255,255,.5)}
 .bb-bar.on .d,.bb-bar.on .c,.bb-bar.on .n{color:#111}
 .bb-count{position:absolute;inset:-4px;display:flex;align-items:center;justify-content:center;font-family:'Anton',sans-serif;font-style:italic;font-size:5.5rem;color:var(--red);background:rgba(242,238,230,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:20px;opacity:0;pointer-events:none;transition:opacity .08s}
 body.dark .bb-count{background:rgba(20,18,16,.72)}
@@ -3076,7 +3076,7 @@ function exportPDF(){
     for(var c=0;c<line.length;c++){
       var n=line[c];
       if(n.type==='separator'&&DEG[n.deg]){
-        cells.push('<td style="padding:6px 12px;text-align:center;border-radius:12px;background:#BF8C3A;border:1px solid #BF8C3A;color:#111"><div style="font-family:Anton,sans-serif;font-style:italic;font-weight:400;font-size:24px;line-height:1.1">'+DEG[n.deg]+'</div></td>');
+        cells.push('<td style="padding:6px 12px;text-align:center;border-radius:12px;background:linear-gradient(180deg,#E3BF63,#B98F2E);color:#111"><div style="font-family:Anton,sans-serif;font-style:italic;font-weight:400;font-size:24px;line-height:1.1">'+DEG[n.deg]+'</div></td>');
       }else if(n.type==='separator'){
         cells.push('<td style="padding:6px 8px;text-align:center;font-family:Montserrat,sans-serif;font-weight:700;border-radius:12px;border:1.5px dashed #aaa"><div style="font-size:18px;font-weight:700">|</div></td>');
       }else if(n.type==='chord'){
