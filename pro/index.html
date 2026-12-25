@@ -884,6 +884,11 @@ body.gate-on #hlGate{display:flex}
     it:{lang:'EN',t:'Harmonica Lab Tool Pro',sub:'Riservato agli abbonati della Harmonica Lab Academy.',lbl:'Parola del mese',hint:'La trovi nel post riservato agli abbonati sul canale YouTube. Cambia ogni mese.',go:'Entra',err:'Parola sbagliata. Controlla quella di questo mese nel post per gli abbonati.',empty:'Scrivi la parola del mese.',no:'Non sei abbonato? Basta l\u2019abbonamento base da 4,99\u00a0\u20ac al mese per avere il Tool Pro.',acad:'Abbonati all\u2019Academy',free:'Usa la versione gratuita'},
     en:{lang:'IT',t:'Harmonica Lab Tool Pro',sub:'For Harmonica Lab Academy members.',lbl:'Word of the month',hint:'You\u2019ll find it in the members-only post on the YouTube channel. It changes every month.',go:'Enter',err:'Wrong word. Check this month\u2019s word in the members-only post.',empty:'Type the word of the month.',no:'Not a member yet? The basic membership at \u20ac4.99 a month gives you Tool Pro.',acad:'Join the Academy',free:'Use the free version'}
   };
+  /* REGALO DI NATALE 2026: fino alla mezzanotte del 31 dicembre cambiano solo i testi dell'ingresso; la parola resta quella di dicembre. */
+  if(new Date()<new Date(2027,0,1)){
+    Object.assign(TXG.it,{sub:'Il mio regalo di Natale: gratis per tutti fino al 31 dicembre.',lbl:'Parola d\u2019ordine',hint:'La trovi alla fine del video. Per gli abbonati \u00e8 la parola del mese.',err:'Parola sbagliata. Riguarda la fine del video.',empty:'Scrivi la parola d\u2019ordine.',no:'Dal 1\u00b0 gennaio il Tool Pro torna riservato agli abbonati, da 4,99\u00a0\u20ac al mese.'});
+    Object.assign(TXG.en,{sub:'My Christmas gift: free for everyone until December 31.',lbl:'Password',hint:'You\u2019ll find it at the end of the video. For members, it\u2019s the word of the month.',err:'Wrong word. Check the end of the video.',empty:'Type the password.',no:'From January 1 Tool Pro is for members only again, from \u20ac4.99 a month.'});
+  }
   var gl='it';
   function $(i){return document.getElementById(i);}
   function paint(){var x=TXG[gl];$('hgLang').textContent=x.lang;$('hgT').textContent=x.t;$('hgSub').textContent=x.sub;$('hgLbl').textContent=x.lbl;$('hgHint').textContent=x.hint;$('hgGo').textContent=x.go;$('hgNo').textContent=x.no;$('hgAcad').textContent=x.acad;$('hgFree').textContent=x.free;if($('hgErr').textContent)$('hgErr').textContent=x[$('hgErr').dataset.k||'err'];document.documentElement.lang=gl;}
@@ -2699,7 +2704,7 @@ function loop(){
       var ct=match.cents,pct=Math.min(Math.max((ct+50)/100,0),1);
       if(!autoCapture){
         var fill=document.getElementById('cFill');
-        if(ct>=0){fill.style.left='50%';fill.style.width=Math.min(pct*100,50)+'%';}
+        if(ct>=0){fill.style.left='50%';fill.style.width=((pct-0.5)*100)+'%';}
         else{var w=(0.5-pct)*100;fill.style.left=(50-w)+'%';fill.style.width=w+'%';}
         fill.style.background=Math.abs(ct)<=20?'#4ae8b4':'#e8c84a';
         document.getElementById('cLbl').textContent=(ct>=0?'+':'')+ct+' ct';
